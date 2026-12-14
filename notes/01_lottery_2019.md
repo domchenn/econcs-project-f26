@@ -68,14 +68,14 @@ All validation checks passed:
 ### Exact Probabilities for the Three Worst Teams
 
 | Draft pick | Rank 1 | Rank 2 | Rank 3 |
-|---|---:|---:|---:|
-| 1 | 14.00% | 14.00% | 14.00% |
-| 2 | 13.42% | 13.42% | 13.42% |
-| 3 | 12.75% | 12.75% | 12.75% |
-| 4 | 11.97% | 11.97% | 11.97% |
-| 5 | 47.86% | 27.84% | 14.84% |
-| 6 | 0% | 20.02% | 26.00% |
-| 7 | 0% | 0% | 7.02% |
+| ---------- | -----: | -----: | -----: |
+| 1          | 14.00% | 14.00% | 14.00% |
+| 2          | 13.42% | 13.42% | 13.42% |
+| 3          | 12.75% | 12.75% | 12.75% |
+| 4          | 11.97% | 11.97% | 11.97% |
+| 5          | 47.86% | 27.84% | 14.84% |
+| 6          |     0% | 20.02% | 26.00% |
+| 7          |     0% |     0% |  7.02% |
 
 ### Research Implications
 
@@ -99,3 +99,27 @@ Use the exact probability matrix for subsequent calculations under the 2019 mech
 - Implement the 2027 lottery mechanism.
 - Estimate draft-pick values.
 - Calculate expected draft value by record rank.
+
+## Heatmap Analysis
+
+[View the exact lottery probability heatmap](../figures/lottery_2019_heatmap.pdf)
+
+The heatmap visualizes the complete probability distribution of draft picks conditional on record rank.
+
+### Observations
+
+- The three worst teams have identical probabilities of receiving each of the first four picks but different probabilities of receiving subsequent picks.
+- The worst team receives greater protection against falling to later draft positions.
+- Teams can only improve upon their original record rank by winning one of the first four lottery draws.
+- Teams with better records are increasingly likely to retain their original draft positions, producing the darker diagonal toward the bottom-right corner.
+- Blank cells represent impossible outcomes. Some cells labeled 0.0 represent small positive probabilities rounded to one decimal place.
+
+### Research Implications
+
+The 2019 lottery reform equalizes first-pick odds among the three worst teams without equalizing their full draft-pick distributions.
+
+Consequently, incentives to lose may persist even between teams with identical first-pick odds. The magnitude of these incentives depends on the expected value of each draft position and the team's preference for future success.
+
+We will compare this heatmap against the 2027 mechanism to investigate whether the new lottery rules eliminate or redistribute these incentives.
+
+The heatmap describes allocation probabilities, not equilibrium behavior. Determining whether tanking is optimal requires the utility and equilibrium analysis.
