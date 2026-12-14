@@ -2,72 +2,48 @@
 
 ## Objective
 
-Compute the full probability distribution of draft picks for each lottery rank under the 2019–2026 NBA draft lottery mechanism.
+Compute the full probability distribution of draft picks for each lottery rank under the 2019–2026 NBA draft lottery mechanism and investigate its implications for tanking incentives.
 
 ## Methodology
 
+### Monte Carlo Simulation
+
 - Simulate 100,000 draft lotteries using weighted sampling without replacement.
-- Randomly determine the first four picks.
+- Randomly determine the first four picks using official lottery weights.
 - Assign the remaining picks in reverse standings order.
 - Use a fixed random seed of 42 for reproducibility.
-- Assume no tied-record adjustments.
 
-## Results
+### Exact Enumeration
 
-All validation checks passed. Every row and column of the probability matrix sums to 1, and the simulated first-pick probabilities closely match the official odds.
+- Enumerate all 24,024 possible ordered outcomes of the first four lottery picks.
+- Calculate each outcome's probability using conditional weighted probabilities.
+- Assign the remaining ten picks according to record rank.
+- Accumulate outcome probabilities into a 14 × 14 probability matrix.
 
-## Observations
+Both methods assume no tied-record adjustments. Exact enumeration is deterministic and does not introduce sampling error.
 
-- The worst team has approximately a 14.05% probability of receiving the first pick but a 47.85% probability of receiving the fifth pick.
-- Although the three worst teams have identical official first-pick odds, they have different distributions over later picks.
-- The worst team cannot fall below pick 5, while the second-worst team cannot fall below pick 6.
-- The tenth-worst team has approximately a 65.9% probability of retaining the tenth pick.
-- The fourteenth-worst team has approximately a 97.6% probability of retaining the final lottery pick.
-
-## Implications for Tanking
-
-Identical first-pick probabilities do not necessarily imply identical expected draft values. Teams may still benefit from losing because a worse record provides protection against falling to later draft positions.
-
-This motivates calculating expected draft value across the entire probability distribution rather than focusing exclusively on first-pick odds.
-
-We cannot yet determine whether tanking is individually optimal because we have not assigned values to draft positions.
-
-## Limitations
-
-- Monte Carlo results contain sampling error.
-- Tied standings are not yet modeled.
-- Draft-pick values have not yet been estimated.
-
-## Next Steps
-
-- Calculate exact probabilities through enumeration.
-- Compare exact and simulated probabilities.
-- Visualize the probability matrix.
-- Implement the 2027 lottery mechanism.
-
-## Related Files
-
-- `lottery_2019.py`
-- `results/lottery_2019_monte_carlo.csv`
-
-## Exact Enumeration
-
-To validate the Monte Carlo simulation, we enumerated all 24,024 possible ordered outcomes of the first four lottery picks. For each outcome, we calculated its probability using conditional weighted probabilities and assigned the remaining ten picks according to record rank.
-
-Unlike Monte Carlo simulation, exact enumeration is deterministic and does not introduce sampling error.
-
-### Validation Results
+## Validation
 
 All validation checks passed:
 
-- Every row and column sums to 1.
-- First-pick probabilities match the official lottery weights.
-- Mean absolute error relative to Monte Carlo: 0.00027163 (0.02716 percentage points).
-- Maximum absolute error: 0.00231724 (0.23172 percentage points).
+- Every row and column of both probability matrices sums to 1.
+- Exact first-pick probabilities match the official lottery weights.
+- Simulated first-pick probabilities closely match the official odds.
+
+| Monte Carlo Error      | Probability | Percentage Points |
+| ---------------------- | ----------: | ----------------: |
+| Mean absolute error    |  0.00027163 |           0.02716 |
+| Maximum absolute error |  0.00231724 |           0.23172 |
+
+The close agreement supports the accuracy of our Monte Carlo implementation.
+
+## Results
+
+[View the exact lottery probability heatmap](../figures/lottery_2019_heatmap.pdf)
 
 ### Exact Probabilities for the Three Worst Teams
 
-| Draft pick | Rank 1 | Rank 2 | Rank 3 |
+| Draft Pick | Rank 1 | Rank 2 | Rank 3 |
 | ---------- | -----: | -----: | -----: |
 | 1          | 14.00% | 14.00% | 14.00% |
 | 2          | 13.42% | 13.42% | 13.42% |
@@ -77,49 +53,47 @@ All validation checks passed:
 | 6          |     0% | 20.02% | 26.00% |
 | 7          |     0% |     0% |  7.02% |
 
-### Research Implications
-
-- Equalizing the top-four pick probabilities does not equalize expected draft value.
-- The worst team has greater protection against receiving a later pick.
-- Assuming earlier picks are more valuable, teams can still benefit from finishing with a worse record, even when their first-pick odds remain unchanged.
-- Whether this benefit outweighs the utility of winning remains to be determined.
-
-### Modeling Decision
-
-Use the exact probability matrix for subsequent calculations under the 2019 mechanism, assuming no tied-record adjustments. Retain the Monte Carlo implementation as a validation benchmark and as preparation for more computationally demanding lottery mechanisms.
-
-### Related Files
-
-- `lottery_2019_exact.py`
-- `results/lottery_2019_exact.csv`
-
-### Next Steps
-
-- Visualize the exact probability matrix.
-- Implement the 2027 lottery mechanism.
-- Estimate draft-pick values.
-- Calculate expected draft value by record rank.
-
-## Heatmap Analysis
-
-[View the exact lottery probability heatmap](../figures/lottery_2019_heatmap.pdf)
-
-The heatmap visualizes the complete probability distribution of draft picks conditional on record rank.
-
 ### Observations
 
-- The three worst teams have identical probabilities of receiving each of the first four picks but different probabilities of receiving subsequent picks.
-- The worst team receives greater protection against falling to later draft positions.
+- The three worst teams have identical probabilities of receiving each of the first four picks but different distributions over later picks.
+- The worst team has a 47.86% probability of receiving pick 5 and cannot fall any further.
+- The second- and third-worst teams can fall to picks 6 and 7, respectively.
 - Teams can only improve upon their original record rank by winning one of the first four lottery draws.
-- Teams with better records are increasingly likely to retain their original draft positions, producing the darker diagonal toward the bottom-right corner.
-- Blank cells represent impossible outcomes. Some cells labeled 0.0 represent small positive probabilities rounded to one decimal place.
+- Teams with better records generally become increasingly likely to retain their original draft positions, producing the darker diagonal toward the bottom-right corner of the heatmap.
+- The tenth-worst team has a 65.90% probability of retaining pick 10, while the fourteenth-worst team has a 97.59% probability of retaining pick 14.
+- Blank heatmap cells represent impossible outcomes. Cells labeled 0.0 represent small positive probabilities rounded to one decimal place.
 
-### Research Implications
+## Implications for Tanking
 
 The 2019 lottery reform equalizes first-pick odds among the three worst teams without equalizing their full draft-pick distributions.
 
-Consequently, incentives to lose may persist even between teams with identical first-pick odds. The magnitude of these incentives depends on the expected value of each draft position and the team's preference for future success.
+Assuming earlier picks are more valuable, teams may still benefit from finishing with a worse record because it provides greater protection against receiving later picks.
 
-We will compare this heatmap against the 2027 mechanism to investigate whether the new lottery rules eliminate or redistribute these incentives.
+This demonstrates why our model must account for expected draft value across every possible pick rather than focusing exclusively on first-pick odds.
 
-The heatmap describes allocation probabilities, not equilibrium behavior. Determining whether tanking is optimal requires the utility and equilibrium analysis.
+However, the probability distributions alone do not establish whether tanking is optimal. This depends on draft-pick valuations and how teams weigh current success against future success.
+
+## Modeling Decisions and Limitations
+
+- Use the exact probability matrix for subsequent calculations under the 2019 mechanism.
+- Retain Monte Carlo simulation as a validation benchmark and as preparation for more computationally demanding mechanisms.
+- Tied-record adjustments are not yet modeled.
+- Draft-pick values have not yet been estimated.
+- Equilibrium behavior has not yet been calculated.
+
+## Next Steps
+
+- Implement the 2027 lottery mechanism.
+- Compare probability distributions across both mechanisms.
+- Estimate draft-pick values.
+- Calculate expected draft value by record rank.
+- Evaluate tanking incentives and Nash equilibria.
+
+## Related Files
+
+- `lottery_2019.py`
+- `lottery_2019_exact.py`
+- `visualize_lottery_2019.py`
+- `results/lottery_2019_monte_carlo.csv`
+- `results/lottery_2019_exact.csv`
+- `figures/lottery_2019_heatmap.pdf`
