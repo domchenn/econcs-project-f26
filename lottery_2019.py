@@ -21,9 +21,9 @@ def simulate_lottery():
         p=probabilities
     )
 
-    remaining = [r for r in ranks if r not in top_four]
+    remaining_teams = [r for r in ranks if r not in top_four]
 
-    draft_order = np.concatenate((top_four, remaining))
+    draft_order = np.concatenate((top_four, remaining_teams))
 
     return draft_order
 
