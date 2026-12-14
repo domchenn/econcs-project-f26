@@ -55,3 +55,15 @@ np.savetxt(
     header=",".join(f"Pick_{k}" for k in ranks),
     comments=""
 )
+
+# Compare exact and Monte Carlo probabilities
+monte_carlo_matrix = np.loadtxt(
+    results_dir / "lottery_2019_monte_carlo.csv",
+    delimiter=",",
+    skiprows=1
+)
+
+absolute_error = np.abs(exact_matrix - monte_carlo_matrix)
+
+print("Mean absolute error:", absolute_error.mean())
+print("Maximum absolute error:", absolute_error.max())

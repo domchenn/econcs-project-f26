@@ -49,3 +49,53 @@ We cannot yet determine whether tanking is individually optimal because we have 
 
 - `lottery_2019.py`
 - `results/lottery_2019_monte_carlo.csv`
+
+## Exact Enumeration
+
+To validate the Monte Carlo simulation, we enumerated all 24,024 possible ordered outcomes of the first four lottery picks. For each outcome, we calculated its probability using conditional weighted probabilities and assigned the remaining ten picks according to record rank.
+
+Unlike Monte Carlo simulation, exact enumeration is deterministic and does not introduce sampling error.
+
+### Validation Results
+
+All validation checks passed:
+
+- Every row and column sums to 1.
+- First-pick probabilities match the official lottery weights.
+- Mean absolute error relative to Monte Carlo: 0.00027163 (0.02716 percentage points).
+- Maximum absolute error: 0.00231724 (0.23172 percentage points).
+
+### Exact Probabilities for the Three Worst Teams
+
+| Draft pick | Rank 1 | Rank 2 | Rank 3 |
+|---|---:|---:|---:|
+| 1 | 14.00% | 14.00% | 14.00% |
+| 2 | 13.42% | 13.42% | 13.42% |
+| 3 | 12.75% | 12.75% | 12.75% |
+| 4 | 11.97% | 11.97% | 11.97% |
+| 5 | 47.86% | 27.84% | 14.84% |
+| 6 | 0% | 20.02% | 26.00% |
+| 7 | 0% | 0% | 7.02% |
+
+### Research Implications
+
+- Equalizing the top-four pick probabilities does not equalize expected draft value.
+- The worst team has greater protection against receiving a later pick.
+- Assuming earlier picks are more valuable, teams can still benefit from finishing with a worse record, even when their first-pick odds remain unchanged.
+- Whether this benefit outweighs the utility of winning remains to be determined.
+
+### Modeling Decision
+
+Use the exact probability matrix for subsequent calculations under the 2019 mechanism, assuming no tied-record adjustments. Retain the Monte Carlo implementation as a validation benchmark and as preparation for more computationally demanding lottery mechanisms.
+
+### Related Files
+
+- `lottery_2019_exact.py`
+- `results/lottery_2019_exact.csv`
+
+### Next Steps
+
+- Visualize the exact probability matrix.
+- Implement the 2027 lottery mechanism.
+- Estimate draft-pick values.
+- Calculate expected draft value by record rank.
