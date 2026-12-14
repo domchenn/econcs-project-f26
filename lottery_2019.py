@@ -1,5 +1,7 @@
 import numpy as np
 
+np.random.seed(42)
+
 ranks = np.arange(1, 15)
 
 weights = np.array([
@@ -9,9 +11,8 @@ weights = np.array([
 
 probabilities = weights / weights.sum()
 
-print(probabilities)
-print(probabilities.sum())
 
+# Simulate one draft lottery
 def simulate_lottery():
     top_four = np.random.choice(
         ranks,
@@ -26,4 +27,33 @@ def simulate_lottery():
 
     return draft_order
 
-print(simulate_lottery())
+
+# Run Monte Carlo simulations
+num_simulations = 100_000
+counts = np.zeros((14, 14), dtype=int)
+
+for i in range(num_simulations):
+    draft_order = simulate_lottery()
+
+    for pick, rank in enumerate(draft_order, start=1):
+        counts[rank - 1, pick - 1] += 1
+
+
+# Construct probability matrix
+probability_matrix = counts / num_simulations
+
+print("Draft-pick probability matrix (%):")
+print(np.round(probability_matrix * 100, 1))
+
+
+# Validate simulation results
+print("Row sums:", probability_matrix.sum(axis=1))
+print("Column sums:", probability_matrix.sum(axis=0))
+print("Simulated first-pick odds:", probability_matrix[:, 0])
+print("Official first-pick odds:", probabilities)
+
+assert np.allclose(probability_matrix.sum(axis=1), 1)
+assert np.allclose(probability_matrix.sum(axis=0), 1)
+assert np.allclose(probability_matrix[:, 0], probabilities, atol=0.005)
+
+print("All validation checks passed.")
