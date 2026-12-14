@@ -97,3 +97,9 @@ However, the probability distributions alone do not establish whether tanking is
 - `results/lottery_2019_monte_carlo.csv`
 - `results/lottery_2019_exact.csv`
 - `figures/lottery_2019_heatmap.pdf`
+
+## Remaining external validation
+
+The exact and Monte Carlo implementations agree under standard untied weights. External validation remains: compare the full exact matrix with official untied pick-probability tables, then test realized historical lotteries using the actual odds and tie rules for each year. Because each year produces only one joint lottery outcome, historical frequencies are a noisy check rather than a substitute for exact enumeration. These results validate allocation probabilities, not team effort or tanking behavior.
+
+Next: implement and validate the 2027 mechanism, estimate historical draft-value curves with chronological holdout, then compare mechanisms in matched historical and synthetic states.
