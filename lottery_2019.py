@@ -1,3 +1,4 @@
+from pathlib import Path
 import numpy as np
 
 np.random.seed(42)
@@ -57,3 +58,16 @@ assert np.allclose(probability_matrix.sum(axis=0), 1)
 assert np.allclose(probability_matrix[:, 0], probabilities, atol=0.005)
 
 print("All validation checks passed.")
+
+# Save simulation results
+results_dir = Path(__file__).resolve().parent / "results"
+results_dir.mkdir(exist_ok=True)
+
+np.savetxt(
+    results_dir / "lottery_2019_monte_carlo.csv",
+    probability_matrix,
+    delimiter=",",
+    fmt="%.8f",
+    header=",".join(f"Pick_{k}" for k in ranks),
+    comments=""
+)
