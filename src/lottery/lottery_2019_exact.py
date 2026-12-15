@@ -2,6 +2,8 @@ import numpy as np
 from itertools import permutations
 from pathlib import Path
 
+base_dir = Path(__file__).resolve().parents[2]
+
 ranks = np.arange(1, 15)
 
 weights = np.array([
@@ -44,7 +46,7 @@ assert np.allclose(exact_matrix[:, 0], probabilities)
 print("All exact enumeration validation checks passed.")
 
 # Save results
-results_dir = Path(__file__).resolve().parent / "results"
+results_dir = base_dir / "results"
 results_dir.mkdir(exist_ok=True)
 
 np.savetxt(

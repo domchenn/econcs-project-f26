@@ -29,7 +29,7 @@ Team IDs represent eligibility categories rather than specific NBA franchises or
 
 ## Monte Carlo Methodology
 
-Implemented in `lottery_2027.py`.
+Implemented in `src/lottery/lottery_2027.py`.
 
 - Assign lottery weights according to record and Play-In eligibility.
 - Draw all 16 picks using weighted sampling without replacement.
@@ -100,7 +100,7 @@ The Monte Carlo heatmap is saved to `figures/lottery_2027_heatmap.pdf`.
 
 ## Exact Probability Calculation
 
-Implemented in `lottery_2027_exact.py`.
+Implemented in `src/lottery/lottery_2027_exact.py`.
 
 Direct enumeration of all unrestricted draft orders would require considering:
 
@@ -286,9 +286,9 @@ This allows subsequent analysis of:
 
 ### Implementation
 
-- `lottery_2027.py`
-- `lottery_2027_exact.py`
-- `visualize_lottery_2027.py`
+- `src/lottery/lottery_2027.py`
+- `src/lottery/lottery_2027_exact.py`
+- `src/visualization/visualize_lottery_2027.py`
 
 ### Results
 

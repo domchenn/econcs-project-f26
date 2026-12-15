@@ -1,6 +1,8 @@
 from pathlib import Path
 import numpy as np
 
+base_dir = Path(__file__).resolve().parents[2]
+
 np.random.seed(42)
 
 ranks = np.arange(1, 15)
@@ -60,7 +62,7 @@ assert np.allclose(probability_matrix[:, 0], probabilities, atol=0.005)
 print("All validation checks passed.")
 
 # Save simulation results
-results_dir = Path(__file__).resolve().parent / "results"
+results_dir = base_dir / "results"
 results_dir.mkdir(exist_ok=True)
 
 np.savetxt(

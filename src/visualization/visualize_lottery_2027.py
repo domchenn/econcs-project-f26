@@ -2,9 +2,11 @@ import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
 
+base_dir = Path(__file__).resolve().parents[2]
+
 # Load probability matrix
 probabilities = np.loadtxt(
-    "results/lottery_2027_exact.csv",
+    base_dir / "results" / "lottery_2027_exact.csv",
     delimiter=",",
     skiprows=1
 )
@@ -56,7 +58,7 @@ fig.colorbar(im, ax=ax, label="Probability (%)")
 fig.tight_layout()
 
 # Export figure
-figures_dir = Path("figures")
+figures_dir = base_dir / "figures"
 figures_dir.mkdir(exist_ok=True)
 
 fig.savefig(

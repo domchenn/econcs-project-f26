@@ -1,6 +1,8 @@
 import numpy as np
 from pathlib import Path
 
+base_dir = Path(__file__).resolve().parents[2]
+
 num_teams = 16
 
 weights = np.array([
@@ -98,7 +100,7 @@ print("All exact probability validation checks passed.")
 
 # Compare exact and Monte Carlo probabilities
 monte_carlo_matrix = np.loadtxt(
-    "results/lottery_2027_monte_carlo.csv",
+    base_dir / "results" / "lottery_2027_monte_carlo.csv",
     delimiter=",",
     skiprows=1
 )
@@ -116,7 +118,7 @@ assert np.all(absolute_error < 0.005)
 print("Monte Carlo comparison passed.")
 
 # Export exact probability matrix
-results_dir = Path("results")
+results_dir = base_dir / "results"
 results_dir.mkdir(exist_ok=True)
 
 header = ",".join(

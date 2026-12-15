@@ -91,9 +91,9 @@ However, the probability distributions alone do not establish whether tanking is
 
 ## Related Files
 
-- `lottery_2019.py`
-- `lottery_2019_exact.py`
-- `visualize_lottery_2019.py`
+- `src/lottery/lottery_2019.py`
+- `src/lottery/lottery_2019_exact.py`
+- `src/visualization/visualize_lottery_2019.py`
 - `results/lottery_2019_monte_carlo.csv`
 - `results/lottery_2019_exact.csv`
 - `figures/lottery_2019_heatmap.pdf`

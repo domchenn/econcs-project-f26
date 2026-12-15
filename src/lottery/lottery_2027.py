@@ -1,6 +1,8 @@
 import numpy as np
 from pathlib import Path
 
+base_dir = Path(__file__).resolve().parents[2]
+
 np.random.seed(42)
 
 teams = np.arange(1, 17)
@@ -177,7 +179,7 @@ print("Maximum first-pick probability error:",
       first_pick_error.max())
 
 # Export probability matrix
-results_dir = Path("results")
+results_dir = base_dir / "results"
 results_dir.mkdir(exist_ok=True)
 
 header = ",".join(
