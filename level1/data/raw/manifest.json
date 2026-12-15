@@ -1,0 +1,26 @@
+[
+  {
+    "file": "nba_games.csv",
+    "url": "https://raw.githubusercontent.com/piblop/nba-history-explorer/82d835cac6f6280d88fef54a524aac470ca1c16a/data/nba_games.csv",
+    "commit": "82d835cac6f6280d88fef54a524aac470ca1c16a",
+    "sha256": "998b70aaafd332d183aea103d251ac6073ebbe769a266b60a78e7f7de91bfaf9"
+  },
+  {
+    "file": "lottery.csv",
+    "url": "https://raw.githubusercontent.com/ismayc/draft-potential-by-team/e034da48b00c685aba39468b63d2e6363d350fa2/data/lottery.csv",
+    "commit": "e034da48b00c685aba39468b63d2e6363d350fa2",
+    "sha256": "e8cd01765e9de8937dd4eecba850fe61c1f3e608f4de1fc5630278dc05ede808"
+  },
+  {
+    "file": "draft_history.csv",
+    "url": "https://raw.githubusercontent.com/sumitrodatta/bball-reference-datasets/2193619c0ebb671b8a3ce495edfbeaa666726e5c/Data/Draft%20Pick%20History.csv",
+    "commit": "2193619c0ebb671b8a3ce495edfbeaa666726e5c",
+    "sha256": "2730ea9ca01bb2b06e43a1cf21326d784c44d892c3bc05565b9c27f75407a464"
+  },
+  {
+    "file": "player_advanced.csv",
+    "url": "https://raw.githubusercontent.com/sumitrodatta/bball-reference-datasets/2193619c0ebb671b8a3ce495edfbeaa666726e5c/Data/Advanced.csv",
+    "commit": "2193619c0ebb671b8a3ce495edfbeaa666726e5c",
+    "sha256": "e84b8ac8ddb8ab75395bef890a73bb9dc8e27f56bcebb713b785818e50114fbb"
+  }
+]

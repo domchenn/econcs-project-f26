@@ -1,0 +1,49 @@
+year,group,position,team_id,source_team_label,wins,losses,games,win_rate,source
+2019,bottom_three,1,NYK,NYK,17,65,82,0.2073170731707317,GitHub game log; see README
+2019,bottom_three,2,CLE,CLE,19,63,82,0.23170731707317074,GitHub game log; see README
+2019,bottom_three,3,PHO,PHO,19,63,82,0.23170731707317074,GitHub game log; see README
+2019,top_pick,1,NOP,New Orleans,33,49,82,0.4024390243902439,GitHub draft-potential-by-team lottery.csv
+2019,top_pick,2,MEM,Memphis,33,49,82,0.4024390243902439,GitHub draft-potential-by-team lottery.csv
+2019,top_pick,3,NYK,New York,17,65,82,0.2073170731707317,GitHub draft-potential-by-team lottery.csv
+2020,bottom_three,1,GSW,GSW,15,50,65,0.23076923076923078,GitHub game log; see README
+2020,bottom_three,2,CLE,CLE,19,46,65,0.2923076923076923,GitHub game log; see README
+2020,bottom_three,3,MIN,MIN,19,45,64,0.296875,GitHub game log; see README
+2020,top_pick,1,MIN,Minnesota,19,45,64,0.296875,GitHub draft-potential-by-team lottery.csv
+2020,top_pick,2,GSW,Golden State,15,50,65,0.23076923076923078,GitHub draft-potential-by-team lottery.csv
+2020,top_pick,3,CHO,Charlotte,23,42,65,0.35384615384615387,GitHub draft-potential-by-team lottery.csv
+2021,bottom_three,1,HOU,HOU,17,55,72,0.2361111111111111,GitHub game log; see README
+2021,bottom_three,2,DET,DET,20,52,72,0.2777777777777778,GitHub game log; see README
+2021,bottom_three,3,ORL,ORL,21,51,72,0.2916666666666667,GitHub game log; see README
+2021,top_pick,1,DET,Detroit,20,52,72,0.2777777777777778,GitHub draft-potential-by-team lottery.csv
+2021,top_pick,2,HOU,Houston,17,55,72,0.2361111111111111,GitHub draft-potential-by-team lottery.csv
+2021,top_pick,3,CLE,Cleveland,22,50,72,0.3055555555555556,GitHub draft-potential-by-team lottery.csv
+2022,bottom_three,1,HOU,HOU,20,62,82,0.24390243902439024,GitHub game log; see README
+2022,bottom_three,2,ORL,ORL,22,60,82,0.2682926829268293,GitHub game log; see README
+2022,bottom_three,3,DET,DET,23,59,82,0.2804878048780488,GitHub game log; see README
+2022,top_pick,1,ORL,Orlando,22,60,82,0.2682926829268293,GitHub draft-potential-by-team lottery.csv
+2022,top_pick,2,OKC,OK City,24,58,82,0.2926829268292683,GitHub draft-potential-by-team lottery.csv
+2022,top_pick,3,HOU,Houston,20,62,82,0.24390243902439024,GitHub draft-potential-by-team lottery.csv
+2023,bottom_three,1,DET,DET,17,65,82,0.2073170731707317,GitHub game log; see README
+2023,bottom_three,2,HOU,HOU,22,60,82,0.2682926829268293,GitHub game log; see README
+2023,bottom_three,3,SAS,SAS,22,60,82,0.2682926829268293,GitHub game log; see README
+2023,top_pick,1,SAS,San Antonio,22,60,82,0.2682926829268293,GitHub draft-potential-by-team lottery.csv
+2023,top_pick,2,CHO,Charlotte,27,55,82,0.32926829268292684,GitHub draft-potential-by-team lottery.csv
+2023,top_pick,3,POR,Portland,33,49,82,0.4024390243902439,GitHub draft-potential-by-team lottery.csv
+2024,bottom_three,1,DET,DET,14,68,82,0.17073170731707318,GitHub game log; see README
+2024,bottom_three,2,WAS,WAS,15,67,82,0.18292682926829268,GitHub game log; see README
+2024,bottom_three,3,CHO,CHO,21,61,82,0.25609756097560976,GitHub game log; see README
+2024,top_pick,1,ATL,Atlanta,36,46,82,0.43902439024390244,GitHub draft-potential-by-team lottery.csv
+2024,top_pick,2,WAS,Washington,15,67,82,0.18292682926829268,GitHub draft-potential-by-team lottery.csv
+2024,top_pick,3,BRK,Brooklyn,32,50,82,0.3902439024390244,GitHub draft-potential-by-team lottery.csv
+2025,bottom_three,1,UTA,UTA,17,65,82,0.2073170731707317,GitHub game log; see README
+2025,bottom_three,2,WAS,WAS,18,64,82,0.21951219512195122,GitHub game log; see README
+2025,bottom_three,3,CHO,CHO,19,63,82,0.23170731707317074,GitHub game log; see README
+2025,top_pick,1,DAL,Dallas,39,43,82,0.47560975609756095,GitHub draft-potential-by-team lottery.csv
+2025,top_pick,2,SAS,San Antonio,34,48,82,0.4146341463414634,GitHub draft-potential-by-team lottery.csv
+2025,top_pick,3,PHI,Philadelphia,24,58,82,0.2926829268292683,GitHub draft-potential-by-team lottery.csv
+2026,bottom_three,1,WAS,WAS,17,65,82,0.2073170731707317,GitHub game log; see README
+2026,bottom_three,2,IND,IND,19,63,82,0.23170731707317074,GitHub game log; see README
+2026,bottom_three,3,BRK,BRK,20,62,82,0.24390243902439024,GitHub game log; see README
+2026,top_pick,1,WAS,Washington,17,65,82,0.2073170731707317,https://pr.nba.com/2026-nba-draft-lottery-results/
+2026,top_pick,2,UTA,Utah,22,60,82,0.2682926829268293,https://pr.nba.com/2026-nba-draft-lottery-results/
+2026,top_pick,3,MEM,Memphis,25,57,82,0.3048780487804878,https://pr.nba.com/2026-nba-draft-lottery-results/
