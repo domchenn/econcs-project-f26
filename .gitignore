@@ -1,0 +1,16 @@
+# Raw third-party datasets
+data/raw/
+
+# Regenerable intermediate valuation data
+results/historical_draft_values.csv
+results/draft_value_bootstrap.csv
+
+# Python generated files
+__pycache__/
+*.pyc
+
+# Local virtual environments
+.venv/
+
+# macOS files
+.DS_Store

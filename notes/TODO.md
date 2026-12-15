@@ -25,53 +25,90 @@ Evaluate how NBA draft lottery mechanisms affect strategic incentives to tank an
 - [x] Generate exact 2027 probability heatmap.
 - [x] Document methodology, results, and assumptions.
 
-## Priority 2 — Draft-Pick Valuation
+## Priority 2 — Empirical Draft-Pick Valuation
 
-- [ ] Select and justify a draft-pick valuation function using historical data or academic literature.
+- [x] Acquire historical NBA draft and player statistics.
+- [x] Select and justify four-year cumulative Win Shares as the valuation metric.
+- [x] Implement player-season matching and handle aggregate statistics for traded players.
+- [x] Construct and validate the historical valuation matrix.
+- [x] Estimate empirical draft-pick values using 2000–2022 draft cohorts.
+- [x] Calculate descriptive statistics.
+- [x] Compare historical valuations across earlier and modern draft cohorts.
+- [x] Implement cohort-level bootstrap resampling with 10,000 samples.
+- [x] Calculate 95% bootstrap confidence intervals.
+- [x] Estimate uncertainty in historical era differences.
+- [x] Implement isotonic regression as an alternative monotonic valuation.
+- [x] Export valuation results and bootstrap samples locally.
+- [x] Generate and validate valuation figures.
+- [x] Document methodology, results, assumptions, and limitations.
+- [x] Finalize data reproducibility instructions and commit valuation milestone.
+
+## Priority 3 — Expected Lottery Rewards
+
+- [ ] Integrate empirical draft-pick valuations with exact lottery probability matrices.
 - [ ] Calculate expected draft values under both lottery mechanisms.
-- [ ] Compare draft values across standings and eligibility boundaries.
+- [ ] Calculate marginal draft-value benefits of losing.
+- [ ] Compare expected values across standings and eligibility boundaries.
+- [ ] Compare results using empirical, historical era, and isotonic valuations.
+- [ ] Propagate bootstrap uncertainty into expected lottery rewards and marginal benefits of losing.
 - [ ] Export results and generate comparison figures.
+- [ ] Document methodology and findings.
 
 Inputs:
 
 - `results/lottery_2019_exact.csv`
 - `results/lottery_2027_exact.csv`
+- `results/draft_pick_values.csv`
+- `results/draft_value_bootstrap.csv`
 
-## Priority 3 — Strategic Incentives and Nash Equilibria
+## Priority 4 — Strategic Incentives and Nash Equilibria
 
 - [ ] Integrate expected draft values into team utility functions.
 - [ ] Construct numerical payoff matrices.
 - [ ] Identify dominant strategies and NE under both mechanisms.
-- [ ] Examine incentives near important eligibility boundaries.
-- [ ] Perform sensitivity analysis over discount factors and draft valuations.
+- [ ] Examine incentives near important standings and eligibility boundaries, particularly 3/4 and 10/11.
+- [ ] Distinguish within-category incentives from incentives to cross eligibility boundaries.
+- [ ] Calculate critical discount factors for tanking incentives.
+- [ ] Perform sensitivity analysis over discount factors and valuation assumptions.
+- [ ] Evaluate robustness of equilibrium classifications using bootstrap valuation samples.
+- [ ] Export results and generate strategic incentive figures.
+- [ ] Document findings and economic implications.
 
-## Priority 4 — League Objectives and Mechanism Comparison
+## Priority 5 — League Objectives and Mechanism Comparison
 
 - [ ] Compare equilibrium effort across mechanisms.
 - [ ] Evaluate the allocation of draft value to weaker teams.
 - [ ] Analyze trade-offs between discouraging tanking and competitive balance.
+- [ ] Determine whether the 2027 mechanism eliminates or redistributes tanking incentives.
 - [ ] Evaluate a simple alternative lottery mechanism if time permits.
 
-## Priority 5 — Final Paper and Presentation
+## Priority 6 — Final Paper and Presentation
 
 - [ ] Integrate computational results into the LaTeX paper.
 - [ ] Explain figures and economic implications.
 - [ ] Document modeling assumptions and limitations.
-- [ ] Verify citations.
+- [ ] Explain uncertainty and robustness of results.
+- [ ] Discuss limitations of Win Shares as a valuation proxy.
+- [ ] Discuss draft-pick trades, protections, and swaps as future research.
+- [ ] Verify citations and data sources.
 - [ ] Consolidate individual contributions.
 - [ ] Include generative AI disclosure.
+- [ ] Update README with project structure and reproduction instructions.
 - [ ] Ensure final paper does not exceed 10 pages.
 - [ ] Prepare presentation.
 
-## Optional Extensions
+## Optional Extensions and Future Research
 
-Only pursue if the core analysis is complete.
+Only pursue additional implementation if the core analysis is complete.
 
 - Multi-season dynamic model
 - Historical behavioral validation
-- Machine learning for draft-pick valuation
+- Individual player forecasting using machine learning
 - Heterogeneous team preferences
 - Revenue and fan-demand modeling
+- Draft-pick ownership and conditional protections
+- Draft-pick swaps and interteam bargaining
+- Alternative lottery mechanism design
 
 ## Collaboration Guidelines
 

@@ -40,3 +40,16 @@
   an exact probability heatmap.
 - Documented computational complexity, findings, and
   modeling limitations.
+
+## Empirical Draft-Pick Valuation
+
+- Acquired historical NBA draft and advanced player statistics.
+- Implemented player-season matching and aggregate statistics handling to prevent double-counting traded players.
+- Constructed and validated a historical valuation matrix containing 368 draft selections from 2000–2022.
+- Estimated draft-pick values using four-year cumulative Win Shares.
+- Implemented descriptive statistics and historical era comparisons.
+- Implemented cohort-level bootstrap resampling with 10,000 samples and 95% confidence intervals.
+- Implemented isotonic regression as an economically motivated alternative valuation.
+- Exported valuation estimates, historical observations, and bootstrap samples.
+- Generated and validated three draft valuation figures.
+- Documented estimation methodology, modeling assumptions, limitations, and future research directions.
