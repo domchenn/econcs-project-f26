@@ -20,28 +20,55 @@ assert np.isclose(probabilities.sum(), 1)
 print("Initial lottery probabilities:")
 print(np.round(probabilities * 100, 2))
 
+# Historical draft positions
+previous_picks = {}
+two_years_ago_picks = {}
+
+def is_eligible(team, pick):
+    previous = previous_picks.get(team, 17)
+    two_years_ago = two_years_ago_picks.get(team, 17)
+
+    # Cannot receive first overall in consecutive drafts
+    if pick == 1 and previous == 1:
+        return False
+
+    # Cannot receive top-five picks in three consecutive drafts
+    if pick <= 5 and previous <= 5 and two_years_ago <= 5:
+        return False
+
+    return True
+
 # Simulate one constrained 2027 lottery
 def simulate_lottery():
-    remaining = list(teams)
+    remaining_teams = list(teams)
     draft_order = []
     relegated = {1, 2, 3}
 
     for pick in range(1, 17):
 
         # Identify unselected relegated teams
-        remaining_relegated = [
-            team for team in remaining
+        remaining_teams_relegated = [
+            team for team in remaining_teams
             if team in relegated
         ]
-
-        eligible = remaining.copy()
+        
+        eligible = [
+            team for team in remaining_teams
+            if is_eligible(team, pick)
+        ]
 
         # Enforce the top-12 restriction
         if pick <= 12:
             slots_left = 13 - pick
 
-            if len(remaining_relegated) == slots_left:
-                eligible = remaining_relegated
+            if len(remaining_teams_relegated) == slots_left:
+                eligible = [
+                    team for team in remaining_teams_relegated
+                    if is_eligible(team, pick)
+                ]
+                
+        if not eligible:
+            raise ValueError(f"No eligible teams for pick {pick}")
 
         # Calculate probabilities among eligible teams
         eligible_weights = np.array([
@@ -59,7 +86,7 @@ def simulate_lottery():
         )
 
         draft_order.append(selected)
-        remaining.remove(selected)
+        remaining_teams.remove(selected)
 
     return np.array(draft_order)
 
@@ -82,3 +109,36 @@ print("Draft order:", draft_order)
 for team in [1, 2, 3]:
     pick = np.where(draft_order == team)[0][0] + 1
     print(f"Team {team} received pick {pick}")
+
+# Test historical draft restrictions
+previous_picks[1] = 1
+two_years_ago_picks[1] = 3
+
+assert not is_eligible(1, 1)
+assert not is_eligible(1, 5)
+assert is_eligible(1, 6)
+assert is_eligible(2, 1)
+
+print("All historical eligibility checks passed.")
+
+# Reset hypothetical draft history after testing
+previous_picks.clear()
+two_years_ago_picks.clear()
+
+# Test integrated lottery restrictions
+previous_picks[1] = 1
+two_years_ago_picks[1] = 3
+
+for _ in range(1000):
+    draft_order = simulate_lottery()
+
+    assert len(set(draft_order)) == 16
+    assert all(team in draft_order[:12] for team in [1, 2, 3])
+
+    # Team 1 cannot receive a top-five pick
+    assert 1 not in draft_order[:5]
+
+print("All combined restriction checks passed.")
+
+previous_picks.clear()
+two_years_ago_picks.clear()
