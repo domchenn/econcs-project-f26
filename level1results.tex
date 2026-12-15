@@ -1,0 +1,299 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
+\usepackage[T1]{fontenc}
+\title{NBA Draft Lottery Incentives\\Level 1 Results}
+\author{Economics and Computation Final Project}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\section{Question and main finding}
+We ask whether one team benefits from choosing to tank rather than compete,
+with the other 29 teams' records held fixed. We compare the 2019 lottery
+model with the project's modeled 2027 mechanism. A team gains a possible
+future draft benefit by sacrificing expected wins today. The calculation
+weighs these two effects in the same utility units.
+
+At the illustrative baseline parameters, competing has higher expected
+utility in all three scenarios under both mechanisms. The 2027 model makes
+tanking less attractive in two scenarios and slightly more attractive in
+the Play-In boundary scenario. These are results for the specified fixed
+environments. Level 1 cannot establish a dominant strategy or a Nash
+equilibrium, and it does not measure the NBA's revenue or viewership.
+
+\section{Data assembled}
+\subsection{Historical weak-team benchmarks}
+For each season ending in 2019--2026, we calculate each team's win rate
+as wins divided by games played. We average team-season rates with equal
+weight. The bottom-three group is the three worst regular-season records
+by win rate, with team ID breaking ties. The comparison group consists of
+the teams whose original picks became picks 1--3, including when a pick
+was traded. A team can enter both groups.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Group & Team-seasons & Mean win rate\\
+\midrule
+Bottom three by record & 24 & 24.10\%\\
+Original teams of picks 1--3 & 24 & 31.22\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first figure motivates the illustrative weak-team strength of 0.241.
+The second describes the records behind actual top picks. It is higher
+because a lottery can award top picks to teams outside the bottom three.
+Neither is a direct estimate of a team's counterfactual win probability
+when competing without tanking. Historical records can already reflect
+roster decisions and tanking.
+
+The standings are reconstructed from the GitHub game log, excluding
+postseason games and NBA Cup finals. Shortened seasons use actual games
+played. The source lottery records for 2019--2025 are checked against
+reconstructed records for the top three picks. The 2026 top-pick records
+are supplemented from the NBA's
+\href{https://pr.nba.com/2026-nba-draft-lottery-results/}{lottery results}
+and \href{https://pr.nba.com/2026-nba-draft-tiebreakers/}{standings release}.
+The source labels and reconstruction rules should be checked again if the
+sample is expanded. The complete rows are in
+\texttt{level1/data/processed/historical\_standings.csv} and
+\texttt{historical\_weak\_teams.csv}, with group means in
+\texttt{weak\_team\_summary.csv} in the same directory.
+
+\subsection{Draft value}
+Let $d_p$ be the estimated mean sum of a player's Win Shares over the
+first four seasons after being drafted at pick $p$. The reconstruction
+uses draft classes 2000--2022 and NBA player statistics. A season without
+an NBA appearance contributes zero. Traded-player aggregate rows are used
+to avoid double counting. The first 16 empirical means match the original
+project table within numerical tolerance. Picks 17--30 extend the table
+using available observations, so sample sizes can differ by pick.
+
+For example, empirical four-year values are 21.67, 12.62, and 18.34
+Win Shares for picks 1, 2, and 3. These are historical player averages,
+and need not decrease at every pick. A player's Win Shares are a proxy
+for contribution, not a causal estimate of additional team wins.
+Alternative curves use early classes (2000--2010), modern classes
+(2011--2022), or a nonincreasing isotonic fit. The isotonic extension
+holds the first 16 values fixed and pools later increases.
+See \texttt{level1/data/processed/draft\_values\_30.csv} and
+\texttt{historical\_draft\_values.csv} for values and observations.
+
+\subsection{Lottery rewards}
+Let $\pi_M(p\mid r)$ be the probability of pick $p$ for eligibility state
+$r$ under mechanism $M$. The expected draft value in that state is
+\[
+ d_M(r)=\sum_p \pi_M(p\mid r)d_p.
+\]
+The 2019 model uses the 14-team lottery and its first four draws, followed
+by record order for the remaining lottery teams. The project's modeled
+2027 system uses 16 lottery positions and eligibility categories. Its
+probabilities depend on the project's weighted-draw procedure, including
+its assumed enforcement of the bottom-three top-12 restriction.
+The baseline assumes no binding historical draft restrictions. These
+results are conditional on that implementation. Review
+\texttt{notes/01\_lottery\_2019.md} and
+\texttt{notes/02\_lottery\_2027.md} before interpreting the comparison as
+an official-rule forecast. The prepared probability and reward tables are
+\path|level1/data/processed/lottery_probabilities.csv| and
+\texttt{lottery\_rewards.csv}.
+
+\section{Model and calculation}
+Let $a\in\{0,1\}$ denote competing ($C$) or tanking ($T$), and let $s$
+be the team's per-game win probability when competing. With proportional
+tanking effect $\tau$,
+\[
+ p(s,a)=s(1-\tau a),\qquad
+ W\mid a\sim\operatorname{Binomial}(n,p(s,a))+w_0,
+\]
+where $w_0$ is wins already recorded and $n$ is games remaining. The
+binomial assumes independent games with a common probability. The other
+teams' final records are fixed synthetic inputs. Final wins determine
+league and conference ranks, and the assumed postseason outcomes determine
+lottery eligibility. Ties involving the target are averaged over uniform
+insertions. Other tied teams use a stable ID order. This approximates
+NBA tiebreaking.
+
+In the 2019 scenario, conference seeds 1--8 make the playoffs. In the
+2027 scenario, each conference's 7/8 Play-In loser is assumed to be seed
+8. Nonlottery teams receive their record-ordered first-round pick. The
+same underlying standings are used for both mechanisms. The target's
+changing record does not adjust other teams' records, so these scenarios
+do not enforce league-wide win-loss accounting.
+
+Write $r_M(w)$ for the eligibility state implied by wins $w$, including
+the tie resolution. Let $D_M$ be the resulting draft-value reward.
+The code sums over possible wins, ties and picks:
+\begin{align*}
+ \mathbb E[D_M\mid a]
+ &=\sum_w \Pr(W=w\mid a)\,\mathbb E[d_M(r_M(w))\mid w],\\
+ U^M(a)&=\mathbb E[W\mid a]+\lambda\eta\mathbb E[D_M\mid a],\\
+ \Delta U_M&=U^M(T)-U^M(C).
+\end{align*}
+Here $\eta$ converts player Win Shares to team utility in win equivalents,
+and $\lambda$ discounts the aggregate future reward once. The baseline
+sets $\tau=0.20$, $\lambda=0.90$ and $\eta=0.50$, using empirical
+values. These are illustrative assumptions. The model does not estimate
+them from observed tanking or team decisions. It also omits revenue,
+playoff utility, trades, second-round picks, and separate yearly discounting.
+
+If $\Delta U_M>0$, tanking is preferred. If it is negative, competing
+is preferred. Zero indicates indifference. Equivalently,
+\[
+ \Delta U_M=-ns\tau+\lambda\eta
+ \bigl(\mathbb E[D_M\mid T]-\mathbb E[D_M\mid C]\bigr).
+\]
+The first term is the expected cost of tanking in current wins. The
+second is its discounted draft gain, which can be negative. If the gain
+is positive and $\eta>0$, the break-even discount factor is
+$\lambda^*=ns\tau/(\eta\,[\mathbb E[D_M\mid T]-\mathbb E[D_M\mid C]])$.
+A value above one means no discount factor in $[0,1]$ makes tanking
+preferable under those assumptions. The output leaves it blank when the
+draft gain is nonpositive or the conversion is zero.
+
+\section{Baseline results}
+The full-season scenario has $w_0=0$, $n=82$, $s=0.2410$. The
+bottom-three boundary has $w_0=17$, $n=8$, $s=0.2410$. The Play-In
+boundary has $w_0=32$, $n=8$, $s=0.45$. These are synthetic scenarios,
+not observed teams or forecasts. Fixed opponent records are listed in
+\texttt{level1/config/scenarios.json}.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Scenario & $\mathbb E[W\mid C]$ & $\mathbb E[W\mid T]$ & Wins lost\\
+\midrule
+Full season & 19.762 & 15.810 & 3.952\\
+Bottom-three boundary & 18.928 & 18.542 & 0.386\\
+Play-In boundary & 35.600 & 34.880 & 0.720\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Scenario & Model & Draft $C$ & Draft $T$ & $\Delta U$ & $\lambda^*$\\
+\midrule
+Full season & 2019 & 14.044 & 14.655 & $-3.677$ & 12.94\\
+ & 2027 & 11.715 & 11.487 & $-4.055$ & ---\\
+Bottom-three & 2019 & 14.569 & 14.615 & $-0.365$ & 16.87\\
+ & 2027 & 11.538 & 11.483 & $-0.410$ & ---\\
+Play-In & 2019 & 9.770 & 9.820 & $-0.698$ & 28.96\\
+ & 2027 & 11.015 & 11.089 & $-0.687$ & 19.65\\
+\bottomrule
+\end{tabular}
+\end{center}
+Draft columns are expected four-year player Win Shares. Utility differences
+are in win-equivalent units. For example, the 2019 full-season draft gain
+is about $0.611$ Win Shares. After multiplying by $0.90\times0.50$,
+it offsets only about $0.275$ of the $3.952$ expected wins lost.
+In the modeled 2027 full-season case, the draft gain is negative, so
+tanking loses both current wins and expected draft value.
+
+Define the reform effect as $\Delta U_{2027}-\Delta U_{2019}$. It is
+$-0.378$ for the full season, $-0.045$ at the bottom-three boundary,
+and $+0.011$ at the Play-In boundary. A negative value makes tanking
+less attractive relative to competing. A positive value makes it more
+attractive, even if competing still wins. The result is not a claim that
+the reform eliminates every tanking incentive.
+
+\section{Sensitivity and uncertainty}
+The parameter grid varies $s$, $\tau$, $\lambda$, $\eta$, the valuation
+curve, the scenario, and the mechanism. Strength ranges from 0.15 to 0.50,
+tanking effects from 0 to 0.60, discounts from 0.50 to 1.00, and
+conversion values from 0 to 1.00. The grid contains 11,520 comparisons.
+At $\tau=0$, the actions are identical. Across the full grid, the 2019
+model favors competing in 4,585 cases and tanking in 23, with 1,152
+indifferent cases. The 2027 model favors competing in 4,608 cases and
+has 1,152 indifferent cases. Grid counts are not probabilities of real
+teams choosing an action. They depend on the selected grid and assumptions.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{level1/figures/utility_difference.pdf}
+\caption{Utility difference $\Delta U$ across strength and tanking effect.
+Columns are strength and rows are $\tau$. Negative values favor competing.
+The plots hold $\lambda=0.90$, $\eta=0.50$ and the empirical valuation
+fixed. Panel scenarios share the fixed standings described above.}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{level1/figures/preferred_action.pdf}
+\caption{Preferred action on the same grid. C means compete, T means
+tank, and = means indifferent. The grid does not vary preferences in
+this figure.}
+\end{figure}
+
+The bootstrap resamples 23 draft cohorts with replacement 10,000 times,
+preserving relationships between picks within each cohort. Each draw
+recomputes the action difference using the same sampled values for both
+actions. The central 95\% percentile ranges at baseline are shown below.
+These describe uncertainty in the historical valuation estimates,
+conditional on the model and parameter assumptions.
+
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+Scenario & Model & Lower & Upper\\
+\midrule
+Full season & 2019 & $-4.013$ & $-3.340$\\
+Full season & 2027 & $-4.176$ & $-3.925$\\
+Bottom-three & 2019 & $-0.409$ & $-0.322$\\
+Bottom-three & 2027 & $-0.439$ & $-0.379$\\
+Play-In & 2019 & $-0.883$ & $-0.524$\\
+Play-In & 2027 & $-0.698$ & $-0.676$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 10,000 draws favor competing in each baseline case. This does not
+validate the assumed tanking effect or conversion of player production
+into team utility. The bootstrap also does not capture uncertainty about
+the lottery procedure or other teams' behavior.
+
+\section{Reading and reproducing the outputs}
+From the repository root, run the following commands in order.
+\begin{verbatim}
+python3 level1/src/aggregate_data.py
+python3 level1/src/run_level1.py
+python3 level1/src/sensitivity.py
+python3 level1/src/plot_sensitivity.py
+\end{verbatim}
+The raw snapshots are included. To fetch them again, run
+\texttt{python3 level1/src/fetch\_data.py} first. The raw manifest records
+pinned GitHub URLs and SHA-256 hashes. See \texttt{level1/README.md} for
+provenance and assumptions.
+
+In \texttt{level1/results/}, start with \texttt{action\_comparison.csv}
+for utilities and break-even values, then \texttt{mechanism\_comparison.csv}
+for the reform effect. \texttt{win\_distributions.csv} shows the win
+probabilities, and \texttt{eligibility\_by\_wins.csv} maps final wins and
+tie resolutions to draft rewards. \texttt{sensitivity\_results.csv} holds
+the full grid, and \texttt{bootstrap\_summary.csv} holds the percentile
+ranges and action fractions. The figures are in \texttt{level1/figures/}.
+
+\section{Remaining Level 1 work and next steps}
+\begin{enumerate}
+\item Verify the modeled 2027 drawing and historical restrictions against
+the source rules. Test alternative enforcement of the top-12 constraint
+and binding draft histories. Recompute rewards if the implementation
+changes. Check whether the comparison needs traded-pick ownership.
+\item Calibrate or bound $\tau$, $\eta$ and $\lambda$. Consider discounting
+each of the four career-season contributions separately and adding a
+team-level estimate of how player production changes wins. The current
+conversion is an assumption. Include playoff utility or explain its
+omission, especially near the Play-In boundary.
+\item Check robustness to real historical standings, alternative fixed
+postseason outcomes and tie rules. Review the 23 2019 tank-favoring grid
+cases individually to identify the parameter combinations that matter.
+Recheck the weak-team benchmark with alternative tie handling and $K$.
+\item Once these inputs are defensible, build Level 2 with two strategic
+teams. Calculate both teams' payoffs for $(C,C),(C,T),(T,C),(T,T)$.
+Use shared head-to-head outcomes or compare them against an independent
+benchmark. Check best responses, dominance and Nash equilibria under both
+mechanisms. A single fixed-environment best action cannot establish
+dominance.
+\end{enumerate}
+
+\end{document}

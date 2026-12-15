@@ -1,0 +1,295 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\title{Modeling Tanking Incentives under the NBA Draft Lottery}
+\author{Starting Point for the Final Project}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section{The 2019 Draft Lottery}
+
+The 2019 NBA Draft Lottery applies to the 14 teams that miss the playoffs. These teams are ranked by regular-season record, from the worst record (lottery rank 1) to the best record among the 14 lottery teams (lottery rank 14).
+
+The lottery determines the order of the first four picks. After those picks have been assigned, the remaining lottery teams select in reverse order of their regular-season records. Consequently, a lottery team can move up into the top four through the lottery, but it cannot fall below the position it would have received based on its record.
+\footnote{NBA, ``NBA Draft FAQ,'' \url{https://www.nba.com/news/nba-draft-faq}.}
+
+Each lottery team receives a share of the chances to win the No. 1 pick based on its lottery rank:
+\begin{itemize}[nosep]
+    \item Ranks 1--3: 14\% each;
+    \item Rank 4: 12.5\%;
+    \item Rank 5: 10.5\%;
+    \item Rank 6: 9\%;
+    \item Rank 7: 7.5\%;
+    \item Rank 8: 6\%;
+    \item Rank 9: 4.5\%;
+    \item Rank 10: 3\%;
+    \item Rank 11: 2\%;
+    \item Rank 12: 1.5\%;
+    \item Rank 13: 1\%;
+    \item Rank 14: 0.5\%.
+\end{itemize}
+These percentages describe the probability of receiving pick 1. They do not give a team's probability of receiving each of picks 1 through 4.
+\footnote{NBA, ``Ties Broken for Selection Order in 2019 NBA Draft,'' \url{https://www.nba.com/news/draft-lottery-odds-order-decided-official-release}.}
+
+The lottery implements these odds using combinations of 14 numbered balls. There are 1,001 possible combinations of four balls; 1,000 are assigned to teams, with more combinations assigned to teams with worse records. The first accepted draw awards pick 1. The process is repeated to award picks 2, 3, and 4, skipping or redrawing combinations belonging to a team that has already won a pick. Any lottery teams remaining after those four draws are ordered by their regular-season records. The model therefore requires the full lottery procedure, or its resulting probability distribution over all 14 picks, rather than only the odds of receiving pick 1.
+\footnote{NBA, ``NBA Draft FAQ,'' \url{https://www.nba.com/news/nba-draft-faq}.}
+
+\section{Model Setup}
+
+The model follows a team from its strategy choice through its season results and draft lottery outcome to its expected strength next season:
+\[
+\text{strategy}
+\longrightarrow W_t
+\longrightarrow \text{lottery rank}
+\longrightarrow \Pr(P_t=p)
+\longrightarrow q(P_t)
+\longrightarrow s_{t+1}.
+\]
+
+\subsection{Strategy and game outcomes}
+
+Let $s_t\in[0,1]$ be team $t$'s baseline expected win rate if it competes. The team's strategy is represented by $a_t$:
+\[
+a_t=
+\begin{cases}
+0 & \text{if the team competes},\\
+1 & \text{if the team tanks}.
+\end{cases}
+\]
+Let $\tau\in[0,1]$ be the assumed proportional reduction in per-game win probability associated with tanking. The team's probability of winning an individual game is
+\[
+p_t(s_t,a_t)=s_t(1-\tau a_t).
+\]
+Thus, when the team competes ($a_t=0$), its win probability is $s_t$; when it tanks ($a_t=1$), its win probability is reduced by the proportion $\tau$ of its baseline rate.
+
+For game $g$, let $\varepsilon_{t,g}\sim\operatorname{Uniform}(0,1)$ be a random draw. Define the win indicator
+\[
+Y_{t,g}=
+\begin{cases}
+1 & \text{if }\varepsilon_{t,g}\leq p_t(s_t,a_t),\\
+0 & \text{otherwise.}
+\end{cases}
+\]
+The team's total wins in the 82-game season are
+\[
+W_t=\sum_{g=1}^{82}Y_{t,g}.
+\]
+Thus, $W_t$ is random, and its conditional expectation is
+\[
+\mathbb{E}[W_t\mid s_t,a_t]=82p_t(s_t,a_t).
+\]
+
+\subsection{Lottery rank and lottery rule}
+
+Let $\mathbf{W}_{-t}$ denote the records of the other lottery teams. In the initial simplified model, these records are held fixed. Team $t$'s final lottery rank is determined by comparing its wins $W_t$ with those fixed records. A lower win total will generally correspond to a worse record rank and better lottery odds, provided the team remains among the 14 lottery teams.
+
+Let $L_{2019}$ denote the 2019 lottery rule, including the 14-team odds and the drawing procedure described in Section 1.
+
+\subsection{Lottery pick}
+
+Let $P_t\in\{1,\ldots,14\}$ denote the team's eventual pick number. The pick is random because the lottery draw is random. Its full probability distribution can be written as
+\[
+\Pr\!\left(P_t=p\mid W_t,\mathbf{W}_{-t};L_{2019}\right),
+\qquad p\in\{1,\ldots,14\}.
+\]
+This expression gives the probability that team $t$ receives pick $p$, conditional on its wins, the other teams' fixed records, and the 2019 lottery rule. $L_{2019}$ denotes the rule that generates the probabilities; $P_t$ is the actual pick received; and $\Pr(P_t=p\mid\cdots)$ is the probability of each possible pick.
+
+For a given win total and set of other teams' records, the model determines the team's lottery rank. The lottery procedure then determines probabilities for picks 1 through 14. The 14\% figure gives only the probability of pick 1 for lottery ranks 1--3. To calculate probabilities for all possible picks, the model must implement the full lottery procedure.
+
+\subsection{Pick value and next-season strength}
+
+Let $q(P_t)\in[0,1]$ map the pick number to the expected first-season contribution of a player selected at that draft position, normalized to a common scale. Generally, an earlier pick has a larger expected value, although the outcome for any individual player is uncertain. The function $q$ should be estimated from rookie performance by draft position, rather than treating all first-round picks as equivalent. Estimates of draft-pick value can differ substantially depending on the performance measure used.
+\footnote{Ryan, O'Connell, and Kwasnica, ``Exploring Various NBA Draft Value Curves,'' Wharton Sports Analytics and Business Initiative, 2024, \url{https://wsb.wharton.upenn.edu/wp-content/uploads/2024/12/NBA_draft_curves-6.pdf}.}
+
+Prior evidence suggests that an elite pick can produce meaningful rookie value, but it does not justify treating a player's contribution as an equal increase in the drafting team's win rate. Price et al. estimate that the first overall pick produced an average of 7.2 wins in his first season in their 1992--2007 sample; this is an estimate of player contribution, not a causal estimate of the team's total change in wins. A separate fixed-effects study of 549 NBA team seasons from 1995--2013 finds that having more or higher picks did not generally predict improved team performance after accounting for other factors. These findings motivate modeling expected rookie contribution separately from the team's full year-to-year record.
+\footnote{Joseph Price, Brian P. Soebbing, David Berri, and Brad R. Humphreys, ``Tournament Incentives, League Policy, and NBA Team Performance Revisited,'' \emph{Journal of Sports Economics} 11, no. 2 (2010): 117--135, \url{https://doi.org/10.1177/1527002510363103}; Akihiro Motomura, Michael A. Leeds, and Daniel Leeds, ``Does It Pay to Build Through the Draft in the National Basketball Association?'' \emph{Journal of Sports Economics} (2016), \url{https://doi.org/10.1177/1527002516641169}.}
+
+Let $\bar{s}_{t+1}(s_t)$ denote the team's expected win rate next season before adding the draft pick. The simplest initial assumption is that the existing roster stays equally strong absent the new pick:
+\[
+\bar{s}_{t+1}(s_t)=s_t.
+\]
+Let $\kappa\in[0,1]$ scale the expected contribution of the pick, with $\kappa q(P_t)\in[0,1]$. Next season's baseline expected win rate is
+\[
+s_{t+1}=\bar{s}_{t+1}(s_t)+\kappa q(P_t)\left(1-\bar{s}_{t+1}(s_t)\right),
+\]
+where $\kappa q(P_t)$ is the share of the remaining distance to a win rate of 1 that the pick is assumed to close. This makes the same pick contribute less to a team with a higher pre-pick win rate. Since $P_t$ is random, $s_{t+1}$ is random as well.
+
+For example, if $\kappa q(P_t)=0.10$, then a team with a pre-pick rate of $0.20$ gains $0.08$, while a team with a pre-pick rate of $0.70$ gains $0.03$. These figures illustrate the functional form; they are not empirical estimates. The scale $\kappa$ must be calibrated or explored in sensitivity analysis.
+
+This is a simplifying transition. It assumes that the roster does not otherwise change through aging, trades, free agency, or player development.
+
+\subsection{Revenue and current-season utility}
+
+Define a simple revenue index by
+\[
+R_t=r_0+\gamma_s s_t+\gamma_w\frac{W_t}{82},
+\]
+where $r_0$ is baseline revenue, $\gamma_s$ captures preseason roster strength or appeal, and $\gamma_w$ captures realized win rate.
+
+The team's current-season utility is
+\[
+u_t=\alpha W_t+\beta R_t,
+\]
+where $\alpha$ weights wins and $\beta$ weights the revenue index. The working assumption is that $\beta$ is small relative to $\alpha$, although neither weight has been calibrated yet.
+
+\subsection{Total value over seasons}
+
+Let $V_t(s_t)$ denote the team's expected total value from season $t$ onward, given its current state. The recursive value function is
+\[
+V_t(s_t)=
+\max_{a_t\in\{0,1\}}
+\mathbb{E}\!\left[
+    u_t+\lambda V_{t+1}(s_{t+1})
+    \mid s_t,a_t
+\right],
+\]
+where $\lambda$ is the discount factor applied to future value. The expectation includes uncertainty in game results and the lottery outcome. The team chooses the strategy that maximizes its expected total value. The symbol $\lambda$ is used for the discount factor to distinguish it from $\tau$, which denotes tanking's proportional effect on win probability.
+
+\section{Interpretation}
+
+Tanking proportionally lowers the team's current per-game win probability under the assumed strategy effect. It can raise future value only through the full sequence
+\[
+a_t
+\longrightarrow W_t
+\longrightarrow \text{lottery rank}
+\longrightarrow \Pr(P_t=p)
+\longrightarrow q(P_t)
+\longrightarrow s_{t+1}.
+\]
+Tanking does not automatically increase next season's strength. It may reduce current wins, which may improve the team's lottery rank and change its distribution of possible picks. The lottery produces a random pick; that pick has an expected player value; and the player may improve the team's expected win rate in the following season.
+
+\section{From Season Wins to Lottery Picks}
+
+The next formal step is to connect season wins to lottery rank and then to the probability distribution over draft picks. In the initial simplified model, the records of the other lottery teams are held fixed.
+
+Let $\mathcal{L}$ denote the set of 14 lottery teams. Assume initially that no teams have tied records. Team $t$'s lottery rank is
+\[
+r_t=1+\sum_{\substack{j\in\mathcal{L}\\j\neq t}}\mathbf{1}[W_j<W_t],
+\]
+where $\mathbf{1}[W_j<W_t]$ equals one when team $j$ has fewer wins than team $t$, and zero otherwise. Since rank 1 corresponds to the worst record, this expression counts the teams with fewer wins than team $t$ and adds one. If ties are included later, the model will need to incorporate the NBA's applicable tie-breaking procedure.
+
+Let $\pi_{2019}(p\mid r_t)$ denote the probability that a team with lottery rank $r_t$ receives pick $p$ under the 2019 lottery rule:
+\[
+\pi_{2019}(p\mid r_t)
+=\Pr(P_t=p\mid r_t,L_{2019}),
+\qquad p\in\{1,\ldots,14\}.
+\]
+Here, $L_{2019}$ denotes the lottery procedure, while $\pi_{2019}$ denotes the resulting probability distribution over picks. The distribution is determined by the full lottery process, not only by the probability of receiving pick 1.
+
+Because each game has the same win probability $p_t$ in the simplified model, and game outcomes are treated as independent, the season win total can equivalently be represented as
+\[
+W_t\sim\operatorname{Binomial}(82,p_t).
+\]
+This representation can be used to calculate or simulate the probability of each possible season win total under each strategy.
+
+The expected value of a strategy can then be written as a sum over possible season win totals and possible draft picks:
+\begin{align*}
+&\mathbb{E}\!\left[u_t+\lambda V_{t+1}(s_{t+1})\mid s_t,a_t\right]\\
+&\quad=\sum_w \Pr(W_t=w\mid s_t,a_t)
+\sum_{p=1}^{14}\pi_{2019}\!\left(p\mid r_t(w)\right)
+\left[u_t(w)+\lambda V_{t+1}\!\left(s_{t+1}(p)\right)\right],
+\end{align*}
+where $r_t(w)$ is the lottery rank implied by the win total $w$ and the fixed records of the other lottery teams; $u_t(w)$ is current-season utility when the team wins $w$ games; and $s_{t+1}(p)$ is next season's state given pick $p$. This expression makes the chain explicit: the strategy affects the distribution of wins, wins affect lottery rank, rank affects pick probabilities, and the pick affects future state and value.
+
+\subsection{Scope and dominant strategies}
+
+Holding other teams' records fixed allows the model to measure whether this team benefits from tanking relative to competing, given a fixed set of other records. By itself, this does not establish that tanking is a dominant strategy. A dominant-strategy claim requires checking whether tanking is better across the other teams' possible strategies as well. The fixed-record model is therefore a useful first version; a later extension could give at least one other team a strategic choice and compare the resulting payoffs.
+
+\section{Research Inputs and Model Scope}
+
+\subsection{Operational definition of a weak team}
+
+The literature reviewed so far does not prescribe a single win-rate cutoff for a ``weak'' NBA team. We therefore define the baseline team strength from historical standings rather than selecting a cutoff without evidence. Let $\mathcal{B}_{K,y}$ be the teams among the $K$ worst records in the lottery field in season $y$, and let $G_y$ be the number of games played that season. Define
+\[
+\mathcal{B}_K=\{(i,y):i\in\mathcal{B}_{K,y}\},
+\qquad
+\widehat{s}_{\mathrm{weak}}^{(K)}
+=\frac{1}{|\mathcal{B}_K|}
+\sum_{(i,y)\in\mathcal{B}_K}\frac{W_{i,y}}{G_y}.
+\]
+The baseline model can use $K=3$ to represent teams with the weakest records, with other values of $K$ used for sensitivity analysis. The specific historical seasons and the resulting estimate remain to be selected and calculated from team standings data.
+
+As a descriptive comparison, we can also calculate the previous-season win rate of teams that actually received picks 1--3. These groups should not be conflated: the draft lottery can award an early pick to a team with a better record than the teams that entered the lottery with the worst records. For defining a weak team's baseline strength, the record-ranked group is preferred; actual top-pick recipients can be reported as a robustness comparison.
+
+\subsection{Dependence between two teams' win totals}
+
+For the first simulation, we may approximate the two modeled teams' season win totals as independent conditional on their strategies:
+\[
+W_i\sim\operatorname{Binomial}\!\left(82,\ s_i(1-\tau a_i)\right),
+\qquad i\in\{1,2\}.
+\]
+This is a transparent approximation, but it is not literally true in an NBA season. The teams can play each other, and each head-to-head result is a win for one team and a loss for the other. League-wide records also obey the schedule's win-loss accounting. Because the lottery rank depends on the two teams' relative records, independence could affect the estimated probabilities of each rank and pick.
+
+The recommended sequence is to use independent win totals as the first benchmark and then add a dependence check for head-to-head games. If the teams play $H$ head-to-head games, one possible extension is
+\[
+W_1=X_1+\sum_{g=1}^{H}Z_g,
+\qquad
+W_2=X_2+H-\sum_{g=1}^{H}Z_g,
+\]
+where $X_i$ represents team $i$'s wins in its other games, and $Z_g=1$ if team 1 wins head-to-head game $g$ (zero otherwise). The head-to-head win probability must be specified as a function of both teams' strengths and actions. Comparing results from the independent and coupled versions will show whether the simplifying assumption changes the strategic conclusion.
+
+To expand beyond two strategic teams, the model can simulate the full game schedule. Each game then produces one winner and one loser, making team records internally consistent. A later many-team analysis can estimate best responses or equilibria from simulated strategy profiles instead of enumerating all $2^{30}$ compete-or-tank profiles.
+
+\subsection{Multi-season draft-pick value evidence}
+
+Draft position should be mapped to expected player contribution by pick number, not represented only by an indicator for whether a team has any first-round pick. The available research separates a player's production from the overall change in the drafting team's record.
+
+Price et al. report the average wins produced by the first three picks over the first five career seasons (or the entire career for players who played fewer than five seasons) in their 1977--2003 sample. Their Table 1 reports 44.9 wins for the first pick, 25.9 for the second pick, and 34.7 for the third pick. Their separate analysis of the first season reports 7.2, 3.3, and 4.7 wins produced for picks one, two, and three, respectively, using a 1992--2007 sample. The estimates are player-level productivity, not causal increases in the drafting team's total wins, and the second- versus third-pick ordering is not monotonic in these samples.
+\footnote{Joseph Price, Brian P. Soebbing, David Berri, and Brad R. Humphreys, ``Tournament Incentives, League Policy, and NBA Team Performance Revisited,'' \emph{Journal of Sports Economics} 11, no. 2 (2010): 117--135, \url{https://doi.org/10.1177/1527002510363103}.}
+
+Motomura, Leeds, and Leeds analyze 549 NBA team seasons from 1995--2013 and evaluate performance over a four-year rookie-contract window. After accounting for other factors, they find that having more or higher picks did not generally promote team improvement. This is a team-level result and cautions against treating the player's expected production as an identical increase in team win rate.
+\footnote{Akihiro Motomura, Michael A. Leeds, and Daniel Leeds, ``Does It Pay to Build Through the Draft in the National Basketball Association?'' \emph{Journal of Sports Economics} (2016), \url{https://doi.org/10.1177/1527002516641169}.}
+
+Bewtra and Brill compare draft-value curves for picks 1--60 using several player-performance measures, including BPM, RAPTOR, and WAR. They find that the shape and relative value of the curves depend substantially on the chosen metric and aggregation method.
+\footnote{Joseph Bewtra and Ryan S. Brill, ``Exploring Various NBA Draft Value Curves,'' \emph{Wharton Sports Analytics Journal}, Fall 2024, \url{https://wsb.wharton.upenn.edu/wp-content/uploads/2024/12/NBA_draft_curves-6.pdf}.}
+
+For a multi-season version of this project, define $D_k(p)$ as the expected player contribution in rookie career season $k$ for a player selected at draft position $p$. A first empirical target is the pick-position curve for $D_k(p)$ over the first four seasons, with a longer window considered if data permit. The existing one-season state transition uses the first-season component; a multi-season transition should allow later rookie contributions to enter in their corresponding seasons. The mapping from individual player production to the team's win rate remains a separate parameterized step and must be treated as an assumption or estimated from team-level data.
+
+\section{Plan for the Remaining Analysis}
+
+The remaining work proceeds in three levels. The first establishes when tanking maximizes utility for one team. The second allows two teams to respond to one another. The third extends the analysis to a subset of teams that may have an incentive to tank. Each level uses the same lottery rules and draft valuations so that comparisons remain interpretable.
+
+\subsection{Level 1: One strategic team}
+
+Fix the records or specify a distribution of records for the other teams. Allow one team to choose between competing and tanking. For each action, calculate the distribution of season wins, the resulting lottery eligibility, and the expected draft reward under each mechanism. Resolve tied records explicitly and specify the postseason conditions needed to determine 2027 eligibility.
+
+For an initial model, measure current utility in win equivalents and use the estimated four-year player production as a future reward proxy. Let $D_M$ be the expected draft reward under mechanism $M$ at the team's resulting eligibility state. Let $\eta$ convert player Win Shares into team utility and $\lambda$ discount the future reward. The simplified payoff is
+\[
+U_i^M(a)=\mathbb{E}[W_i\mid a]
+ +\lambda\eta\,\mathbb{E}[D_M\mid a].
+\]
+This approximation treats the four-year value as a single future reward. Its conversion and discounting should be varied in sensitivity analysis. A model with separate career-season values can discount each season individually.
+
+For each team strength and standings scenario, calculate
+\[
+\Delta U_i^M=U_i^M(T)-U_i^M(C).
+\]
+A positive difference favors tanking, a negative difference favors competing, and zero indicates indifference. Repeat the comparison over plausible strengths, tanking effects, and preferences for future rewards. Record where the preferred action changes under each mechanism. Historical bottom-three win rates can motivate the strength range, with actual top-pick recipients providing a separate descriptive comparison.
+
+\subsection{Level 2: Two strategic teams}
+
+Allow two teams to choose between competing and tanking simultaneously. Each team's final record and lottery eligibility can depend on the other team's action. For games between the two teams, use a shared outcome so that one team's win is the other's loss. Other games may initially be modeled independently conditional on the teams' actions.
+
+For each mechanism, calculate both teams' expected utilities for the four action profiles $(C,C)$, $(C,T)$, $(T,C)$ and $(T,T)$. Compare each team's actions for each possible action of its opponent. An action is strictly dominant when it gives higher utility against every opponent action. It is weakly dominant when it gives at least as much utility against every opponent action and more against at least one.
+
+Identify Nash equilibria by finding action profiles in which neither team can improve its utility by switching alone. Examine equally strong teams, teams with different strengths, and teams near feasible lottery eligibility boundaries. Compare how often the preferred action depends on the opponent's choice across the two mechanisms.
+
+\subsection{Level 3: Several strategic teams}
+
+Extend the model by allowing $K$ potentially strategic teams to choose between competing and tanking. The remaining teams compete under the baseline assumption. All teams still contribute to standings and postseason qualification. There are $2^K$ action profiles, so a small set of candidates can make enumeration practical.
+
+Use historical weak-team benchmarks to select initial candidates. Where possible, exclude tanking for a team only after establishing that competing gives higher utility for every relevant combination of other teams' actions. A preference for competing when all others compete alone does not establish dominance. Report the cutoff and examine whether conclusions change when more teams are allowed to choose.
+
+For each retained profile, calculate standings and expected draft rewards consistently across teams. Shared games should produce one winner and one loser. Search for profiles in which no team benefits from a unilateral switch. Compare the number of teams tanking and the expected draft value directed to weak teams under the two mechanisms. If multiple equilibria exist, report their range of outcomes.
+
+The first priority is to complete Levels 1 and 2 and their sensitivity analysis. Level 3 is an extension if time permits. Conclusions about league-wide incentives should be limited to the teams and actions included in the model.
+
+\end{document}
