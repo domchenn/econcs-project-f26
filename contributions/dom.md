@@ -66,3 +66,17 @@
 - Generated comparative expected reward, marginal reward, and uncertainty figures.
 - Analyzed the distinction between monotonic draft-pick valuations and expected lottery rewards.
 - Documented preliminary strategic implications, modeling assumptions, and limitations.
+
+### Computational Game-Theoretic Analysis
+
+- Implemented the reusable two-team simultaneous-game engine.
+- Incorporated normal performance shocks and an effort effectiveness parameter.
+- Integrated empirical draft rewards into team utility functions.
+- Implemented numerical payoff matrices, best responses, dominant strategies, and pure-strategy NE.
+- Derived and implemented critical discount factors.
+- Validated numerical predictions against analytical conditions across 6,720 configurations.
+- Exported 1,680 strategic configurations and 132 representative payoff matrices.
+- Propagated historical valuation uncertainty through 84,840,000 bootstrap strategy classifications.
+- Implemented a normalized competitive effort metric.
+- Generated strategic incentive, equilibrium uncertainty, and equilibrium effort figures.
+- Documented results, theoretical implications, validation checks, and limitations.
