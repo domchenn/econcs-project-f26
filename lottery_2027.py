@@ -92,7 +92,7 @@ def simulate_lottery():
 
 
 # Test the pick-floor restriction
-for _ in range(1000):
+for i in range(1000):
     draft_order = simulate_lottery()
 
     assert len(set(draft_order)) == 16
@@ -129,7 +129,7 @@ two_years_ago_picks.clear()
 previous_picks[1] = 1
 two_years_ago_picks[1] = 3
 
-for _ in range(1000):
+for i in range(1000):
     draft_order = simulate_lottery()
 
     assert len(set(draft_order)) == 16
@@ -142,3 +142,55 @@ print("All combined restriction checks passed.")
 
 previous_picks.clear()
 two_years_ago_picks.clear()
+
+# Monte Carlo simulation
+num_simulations = 100_000
+counts = np.zeros((16, 16), dtype=int)
+
+np.random.seed(42)
+
+for i in range(num_simulations):
+    draft_order = simulate_lottery()
+
+    for pick, team in enumerate(draft_order):
+        counts[team - 1, pick] += 1
+
+probability_matrix = counts / num_simulations
+
+print("\n2027 lottery probability matrix (%):")
+print(np.round(probability_matrix * 100, 2))
+
+# Validate the probability matrix
+assert np.allclose(probability_matrix.sum(axis=1), 1)
+assert np.allclose(probability_matrix.sum(axis=0), 1)
+assert np.all(probability_matrix[:3, 12:] == 0)
+
+# Compare simulated first-pick probabilities to theoretical values
+first_pick_error = np.abs(
+    probability_matrix[:, 0] - probabilities
+)
+
+assert np.all(first_pick_error < 0.005)
+
+print("\nAll probability matrix validation checks passed.")
+print("Maximum first-pick probability error:",
+      first_pick_error.max())
+
+# Export probability matrix
+results_dir = Path("results")
+results_dir.mkdir(exist_ok=True)
+
+header = ",".join(
+    f"Pick_{pick}" for pick in range(1, 17)
+)
+
+np.savetxt(
+    results_dir / "lottery_2027_monte_carlo.csv",
+    probability_matrix,
+    delimiter=",",
+    header=header,
+    comments="",
+    fmt="%.8f"
+)
+
+print("2027 probability matrix saved to CSV.")

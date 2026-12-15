@@ -39,10 +39,31 @@ historical configuration.
 - All 1,000 integrated test lotteries satisfied both the top-12
   constraint and the tested historical restriction.
 
+    ## Monte Carlo Results
+
+- Simulated 100,000 complete lotteries.
+- Generated a 16 × 16 probability matrix.
+- All row and column sums equal 1 within numerical tolerance.
+- All impossible bottom-three outcomes have zero probability.
+- Maximum first-pick probability error: 0.00161892
+  (approximately 0.162 percentage points).
+- Exported results to results/lottery_2027_monte_carlo.csv.
+
+## Preliminary Observations
+
+- Teams 4–10 have higher first-overall probabilities than
+  the three worst teams.
+- Teams within the same eligibility category exhibit
+  nearly identical probability distributions.
+- The three worst teams have approximately a 25% chance
+  of receiving pick 12 under the modeled drawing procedure.
+- The concentration of probability at picks 11 and 12
+  may depend on our implementation of the pick-floor rule.
+- Lottery probabilities alone do not establish whether
+  tanking is strategically optimal.
+
 ## Next Steps
 
-- Construct the full probability matrix.
-- Validate and export results.
 - Generate a heatmap.
 - Compare findings against the 2019 mechanism.
 
