@@ -4,7 +4,7 @@ from pathlib import Path
 
 # Load probability matrix
 probabilities = np.loadtxt(
-    "results/lottery_2027_monte_carlo.csv",
+    "results/lottery_2027_exact.csv",
     delimiter=",",
     skiprows=1
 )
@@ -30,7 +30,7 @@ ax.set_yticklabels(np.arange(1, 17))
 
 ax.set_xlabel("Draft Pick")
 ax.set_ylabel("Team ID")
-ax.set_title("2027 NBA Draft Lottery - Baseline Monte Carlo Estimates")
+ax.set_title("2027 NBA Draft Lottery - Exact Baseline Probabilities")
 
 # Annotate nonzero probabilities
 for i in range(16):
@@ -60,7 +60,7 @@ figures_dir = Path("figures")
 figures_dir.mkdir(exist_ok=True)
 
 fig.savefig(
-    figures_dir / "lottery_2027_heatmap.pdf",
+    figures_dir / "lottery_2027_exact_heatmap.pdf",
     bbox_inches="tight"
 )
 

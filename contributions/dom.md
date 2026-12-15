@@ -31,3 +31,12 @@
 - Documented implementation assumptions and preliminary observations.
 - Generated a probability heatmap to visualize draft-pick
   distributions across the four eligibility categories.
+  - Developed a subset-based dynamic programming algorithm
+  for exact 2027 lottery probabilities.
+- Reduced the computational state space from 16! ordered
+  outcomes to at most 2^16 subset states.
+- Validated exact probabilities against Monte Carlo results.
+- Exported exact probability distributions and generated
+  an exact probability heatmap.
+- Documented computational complexity, findings, and
+  modeling limitations.
