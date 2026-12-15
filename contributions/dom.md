@@ -29,3 +29,5 @@
 - Generated and validated a 16 × 16 probability matrix using 100,000 simulations.
 - Exported simulation results to CSV.
 - Documented implementation assumptions and preliminary observations.
+- Generated a probability heatmap to visualize draft-pick
+  distributions across the four eligibility categories.

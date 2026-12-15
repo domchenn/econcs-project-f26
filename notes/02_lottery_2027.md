@@ -39,7 +39,7 @@ historical configuration.
 - All 1,000 integrated test lotteries satisfied both the top-12
   constraint and the tested historical restriction.
 
-    ## Monte Carlo Results
+## Monte Carlo Results
 
 - Simulated 100,000 complete lotteries.
 - Generated a 16 × 16 probability matrix.
@@ -48,6 +48,9 @@ historical configuration.
 - Maximum first-pick probability error: 0.00161892
   (approximately 0.162 percentage points).
 - Exported results to results/lottery_2027_monte_carlo.csv.
+- Generated an annotated probability heatmap with horizontal
+  boundaries separating the four eligibility categories.
+- Saved visualization to figures/lottery_2027_heatmap.pdf.
 
 ## Preliminary Observations
 
