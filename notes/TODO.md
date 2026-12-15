@@ -45,14 +45,14 @@ Evaluate how NBA draft lottery mechanisms affect strategic incentives to tank an
 
 ## Priority 3 — Expected Lottery Rewards
 
-- [ ] Integrate empirical draft-pick valuations with exact lottery probability matrices.
-- [ ] Calculate expected draft values under both lottery mechanisms.
-- [ ] Calculate marginal draft-value benefits of losing.
-- [ ] Compare expected values across standings and eligibility boundaries.
-- [ ] Compare results using empirical, historical era, and isotonic valuations.
-- [ ] Propagate bootstrap uncertainty into expected lottery rewards and marginal benefits of losing.
-- [ ] Export results and generate comparison figures.
-- [ ] Document methodology and findings.
+- [x] Integrate empirical draft-pick valuations with exact lottery probability matrices.
+- [x] Calculate expected draft values under both lottery mechanisms.
+- [x] Calculate marginal draft-value benefits of losing.
+- [x] Compare expected values across standings and eligibility boundaries.
+- [x] Compare results using empirical, historical era, and isotonic valuations.
+- [x] Propagate bootstrap uncertainty into expected lottery rewards and marginal benefits of losing.
+- [x] Export results and generate comparison figures.
+- [x] Document methodology and findings.
 
 Inputs:
 

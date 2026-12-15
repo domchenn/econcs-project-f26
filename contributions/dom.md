@@ -53,3 +53,16 @@
 - Exported valuation estimates, historical observations, and bootstrap samples.
 - Generated and validated three draft valuation figures.
 - Documented estimation methodology, modeling assumptions, limitations, and future research directions.
+
+### Expected Draft Rewards and Marginal Incentives
+
+- Integrated exact lottery probability matrices with four empirical draft-pick valuation specifications.
+- Implemented expected draft reward calculations for both lottery mechanisms.
+- Calculated marginal draft rewards across adjacent standings ranks and eligibility indices.
+- Propagated 10,000 bootstrap valuation samples through both mechanisms.
+- Calculated pointwise confidence intervals and bootstrap standard errors.
+- Implemented mathematical and computational validation checks.
+- Exported expected and marginal draft reward results into reusable CSV files.
+- Generated comparative expected reward, marginal reward, and uncertainty figures.
+- Analyzed the distinction between monotonic draft-pick valuations and expected lottery rewards.
+- Documented preliminary strategic implications, modeling assumptions, and limitations.
