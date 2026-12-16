@@ -1,0 +1,121 @@
+scenario,conference,rank_at_mean_wins,team,projected_wins
+Compete,East,1,NYK,51.5
+Compete,East,2,BOS,49.3
+Compete,East,3,DET,48.5
+Compete,East,4,TOR,46.7
+Compete,East,5,MIA,45.0
+Compete,East,6,CLE,44.4
+Compete,East,7,ATL,43.3
+Compete,East,8,ORL,42.5
+Compete,East,9,PHI,42.0
+Compete,East,10,CHA,40.9
+Compete,East,11,IND,35.2
+Compete,East,12,CHI,34.2
+Compete,East,13,MIL,32.3
+Compete,East,14,BKN,29.0
+Compete,East,15,WAS,28.1
+Compete,West,1,OKC,56.1
+Compete,West,2,SAS,53.3
+Compete,West,3,HOU,49.6
+Compete,West,4,DEN,46.4
+Compete,West,5,MIN,43.3
+Compete,West,6,GSW,43.0
+Compete,West,7,POR,42.9
+Compete,West,8,LAL,40.9
+Compete,West,9,PHX,40.7
+Compete,West,10,LAC,37.4
+Compete,West,11,NOP,35.1
+Compete,West,12,DAL,33.7
+Compete,West,13,MEM,33.7
+Compete,West,14,UTA,32.4
+Compete,West,15,SAC,28.6
+Tank 30%,East,1,NYK,51.5
+Tank 30%,East,2,BOS,49.3
+Tank 30%,East,3,DET,48.5
+Tank 30%,East,4,TOR,46.7
+Tank 30%,East,5,MIA,45.0
+Tank 30%,East,6,CLE,44.4
+Tank 30%,East,7,ATL,43.3
+Tank 30%,East,8,ORL,42.5
+Tank 30%,East,9,PHI,42.0
+Tank 30%,East,10,CHA,40.9
+Tank 30%,East,11,IND,35.2
+Tank 30%,East,12,CHI,34.2
+Tank 30%,East,13,MIL,32.3
+Tank 30%,East,14,BKN,29.0
+Tank 30%,East,15,WAS,28.1
+Tank 30%,West,1,OKC,56.1
+Tank 30%,West,2,SAS,53.3
+Tank 30%,West,3,HOU,49.6
+Tank 30%,West,4,DEN,46.4
+Tank 30%,West,5,MIN,43.3
+Tank 30%,West,6,POR,42.9
+Tank 30%,West,7,LAL,40.9
+Tank 30%,West,8,PHX,40.7
+Tank 30%,West,9,LAC,37.4
+Tank 30%,West,10,NOP,35.1
+Tank 30%,West,11,DAL,33.7
+Tank 30%,West,12,MEM,33.7
+Tank 30%,West,13,UTA,32.4
+Tank 30%,West,14,SAC,28.6
+Tank 30%,West,15,GSW,24.599999999999998
+Tank 20%,East,1,NYK,51.5
+Tank 20%,East,2,BOS,49.3
+Tank 20%,East,3,DET,48.5
+Tank 20%,East,4,TOR,46.7
+Tank 20%,East,5,MIA,45.0
+Tank 20%,East,6,CLE,44.4
+Tank 20%,East,7,ATL,43.3
+Tank 20%,East,8,ORL,42.5
+Tank 20%,East,9,PHI,42.0
+Tank 20%,East,10,CHA,40.9
+Tank 20%,East,11,IND,35.2
+Tank 20%,East,12,CHI,34.2
+Tank 20%,East,13,MIL,32.3
+Tank 20%,East,14,BKN,29.0
+Tank 20%,East,15,WAS,28.1
+Tank 20%,West,1,OKC,56.1
+Tank 20%,West,2,SAS,53.3
+Tank 20%,West,3,HOU,49.6
+Tank 20%,West,4,DEN,46.4
+Tank 20%,West,5,MIN,43.3
+Tank 20%,West,6,POR,42.9
+Tank 20%,West,7,LAL,40.9
+Tank 20%,West,8,PHX,40.7
+Tank 20%,West,9,LAC,37.4
+Tank 20%,West,10,NOP,35.1
+Tank 20%,West,11,DAL,33.7
+Tank 20%,West,12,MEM,33.7
+Tank 20%,West,13,UTA,32.4
+Tank 20%,West,14,SAC,28.6
+Tank 20%,West,15,GSW,16.400000000000002
+Tank 10%,East,1,NYK,51.5
+Tank 10%,East,2,BOS,49.3
+Tank 10%,East,3,DET,48.5
+Tank 10%,East,4,TOR,46.7
+Tank 10%,East,5,MIA,45.0
+Tank 10%,East,6,CLE,44.4
+Tank 10%,East,7,ATL,43.3
+Tank 10%,East,8,ORL,42.5
+Tank 10%,East,9,PHI,42.0
+Tank 10%,East,10,CHA,40.9
+Tank 10%,East,11,IND,35.2
+Tank 10%,East,12,CHI,34.2
+Tank 10%,East,13,MIL,32.3
+Tank 10%,East,14,BKN,29.0
+Tank 10%,East,15,WAS,28.1
+Tank 10%,West,1,OKC,56.1
+Tank 10%,West,2,SAS,53.3
+Tank 10%,West,3,HOU,49.6
+Tank 10%,West,4,DEN,46.4
+Tank 10%,West,5,MIN,43.3
+Tank 10%,West,6,POR,42.9
+Tank 10%,West,7,LAL,40.9
+Tank 10%,West,8,PHX,40.7
+Tank 10%,West,9,LAC,37.4
+Tank 10%,West,10,NOP,35.1
+Tank 10%,West,11,DAL,33.7
+Tank 10%,West,12,MEM,33.7
+Tank 10%,West,13,UTA,32.4
+Tank 10%,West,14,SAC,28.6
+Tank 10%,West,15,GSW,8.200000000000001

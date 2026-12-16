@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "method": "Exact summation; no Monte Carlo sampling error",
+  "checks": [
+    "83 win outcomes integrated",
+    "64 joint Play-In paths per ranking",
+    "16 playoff and 14 lottery teams in every outcome",
+    "all pick distributions sum to one",
+    "playoff mass equals probability of picks 15-30",
+    "Play-In enumeration matches seed qualification probabilities",
+    "zero tanking effect gives identical actions",
+    "utility comparisons match break-even thresholds"
+  ],
+  "scope": "Checks numerical implementation, not empirical validity of assumptions"
+}

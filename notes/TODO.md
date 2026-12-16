@@ -1,119 +1,59 @@
 # Remaining Project Tasks
 
-## Research Objective
+## Current Scope
 
-Evaluate how NBA draft lottery mechanisms affect strategic incentives to tank and whether alternative mechanisms can improve incentives while preserving competitive balance.
+The completed revised analysis consists of two one-team preseason studies:
 
-**Deadline: December 16, 5:00 PM.
+1. The Warriors base model calibrated to 43 expected competing wins.
+2. The hypothetical team-strength base model with 25, 35, 43 and 50 expected competing wins.
 
-## Completed
+Both use the eta-only playoff/draft utility and counterfactual 2019 lottery rules.
+The revised two-team season model has NOT been implemented. Do not start it
+until Dominic explicitly asks. Historical single-game work is a separate model.
 
-- [x] Initial literature review and research question
-- [x] Baseline two-team game-theoretic framework
-- [x] 2019 Monte Carlo simulation
-- [x] 2019 exact probability calculation
-- [x] 2019 probability heatmap
-- [x] 2027 Monte Carlo simulation
-- [x] 2027 historical eligibility implementation and initial testing
-- [x] 2027 Monte Carlo probability heatmap
-- [x] 2027 exact probability calculation using subset DP
+## Warriors One-Team Base Model — Completed
 
-## Priority 1 — Finalize Lottery Calculations
+- [x] Calibrate competing probability from the 43-win preseason projection.
+- [x] Evaluate p_T=.10, .20 and .30, with implied tau documented.
+- [x] Enumerate season win totals and joint Play-In outcomes.
+- [x] Calculate playoff probabilities, all 30 pick probabilities and draft rewards.
+- [x] Calculate break-even eta and illustrative utility comparisons.
+- [x] Explain the 72.9% playoff calculation and assumptions.
+- [x] Generate full pick-distribution plots (PDF and PNG).
+- [x] Generate projected-standings and draft-outlook plots (PDF and PNG).
+- [x] Document sources, input hashes, validation and limitations in note 06.
 
-- [x] Validate 2027 exact probabilities against Monte Carlo results.
-- [x] Export exact probability matrix.
-- [x] Generate exact 2027 probability heatmap.
-- [x] Document methodology, results, and assumptions.
+## Team-Strength One-Team Base Model — Completed
 
-## Priority 2 — Empirical Draft-Pick Valuation
+- [x] Evaluate 25, 35, 43 and 50 expected competing wins against three p_T values.
+- [x] Export all 12 payoff comparisons and underlying pick distributions.
+- [x] Validate thresholds and reproduce the Warriors case at 43 wins.
+- [x] Document changing implied tau and the small action difference at 25 wins/p_T=.30.
+- [x] Generate playoff-probability and break-even-threshold plots (PDF and PNG).
+- [x] Document results and conditional interpretation in note 07.
 
-- [x] Acquire historical NBA draft and player statistics.
-- [x] Select and justify four-year cumulative Win Shares as the valuation metric.
-- [x] Implement player-season matching and handle aggregate statistics for traded players.
-- [x] Construct and validate the historical valuation matrix.
-- [x] Estimate empirical draft-pick values using 2000–2022 draft cohorts.
-- [x] Calculate descriptive statistics.
-- [x] Compare historical valuations across earlier and modern draft cohorts.
-- [x] Implement cohort-level bootstrap resampling with 10,000 samples.
-- [x] Calculate 95% bootstrap confidence intervals.
-- [x] Estimate uncertainty in historical era differences.
-- [x] Implement isotonic regression as an alternative monotonic valuation.
-- [x] Export valuation results and bootstrap samples locally.
-- [x] Generate and validate valuation figures.
-- [x] Document methodology, results, assumptions, and limitations.
-- [x] Finalize data reproducibility instructions and commit valuation milestone.
+## Current Writeup and Review
 
-## Priority 3 — Expected Lottery Rewards
+- [ ] Incorporate the strength results and its new figure into the working Overleaf draft.
+- [ ] Check the draft against notes 06 and 07; remove outdated statements about synthetic-only inputs, old utility weights and completed two-team analysis.
+- [ ] Decide which explanatory plots to retain in the final paper versus the working writeup.
+- [ ] Verify citations and acknowledge assumptions and generative AI assistance.
+- [ ] Keep the final paper within the assignment's page limit.
 
-- [x] Integrate empirical draft-pick valuations with exact lottery probability matrices.
-- [x] Calculate expected draft values under both lottery mechanisms.
-- [x] Calculate marginal draft-value benefits of losing.
-- [x] Compare expected values across standings and eligibility boundaries.
-- [x] Compare results using empirical, historical era, and isotonic valuations.
-- [x] Propagate bootstrap uncertainty into expected lottery rewards and marginal benefits of losing.
-- [x] Export results and generate comparison figures.
-- [x] Document methodology and findings.
+## Deferred — Await Explicit Instruction
 
-Inputs:
+- [ ] Revised two-team season model, including shared games and joint standings.
+- [ ] Payoff profiles, best responses and Nash equilibria under the revised utility.
+- [ ] Season-level 2027 mechanism comparison.
+- [ ] Valuation uncertainty, matched-tau experiments and other robustness extensions.
 
-- `results/lottery_2019_exact.csv`
-- `results/lottery_2027_exact.csv`
-- `results/draft_pick_values.csv`
-- `results/draft_value_bootstrap.csv`
+These are pending work, not completed results or authorization to implement them.
+Midseason, late-season, dynamic switching and multi-season models are also outside
+the completed preseason implementation.
 
-## Priority 4 — Strategic Incentives and Nash Equilibria
+## Historical Planning
 
-- [ ] Integrate expected draft values into team utility functions.
-- [ ] Construct numerical payoff matrices.
-- [ ] Identify dominant strategies and NE under both mechanisms.
-- [ ] Examine incentives near important standings and eligibility boundaries, particularly 3/4 and 10/11.
-- [ ] Distinguish within-category incentives from incentives to cross eligibility boundaries.
-- [ ] Calculate critical discount factors for tanking incentives.
-- [ ] Perform sensitivity analysis over discount factors and valuation assumptions.
-- [ ] Evaluate robustness of equilibrium classifications using bootstrap valuation samples.
-- [ ] Export results and generate strategic incentive figures.
-- [ ] Document findings and economic implications.
-
-## Priority 5 — League Objectives and Mechanism Comparison
-
-- [ ] Compare equilibrium effort across mechanisms.
-- [ ] Evaluate the allocation of draft value to weaker teams.
-- [ ] Analyze trade-offs between discouraging tanking and competitive balance.
-- [ ] Determine whether the 2027 mechanism eliminates or redistributes tanking incentives.
-- [ ] Evaluate a simple alternative lottery mechanism if time permits.
-
-## Priority 6 — Final Paper and Presentation
-
-- [ ] Integrate computational results into the LaTeX paper.
-- [ ] Explain figures and economic implications.
-- [ ] Document modeling assumptions and limitations.
-- [ ] Explain uncertainty and robustness of results.
-- [ ] Discuss limitations of Win Shares as a valuation proxy.
-- [ ] Discuss draft-pick trades, protections, and swaps as future research.
-- [ ] Verify citations and data sources.
-- [ ] Consolidate individual contributions.
-- [ ] Include generative AI disclosure.
-- [ ] Update README with project structure and reproduction instructions.
-- [ ] Ensure final paper does not exceed 10 pages.
-- [ ] Prepare presentation.
-
-## Optional Extensions and Future Research
-
-Only pursue additional implementation if the core analysis is complete.
-
-- Multi-season dynamic model
-- Historical behavioral validation
-- Individual player forecasting using machine learning
-- Heterogeneous team preferences
-- Revenue and fan-demand modeling
-- Draft-pick ownership and conditional protections
-- Draft-pick swaps and interteam bargaining
-- Alternative lottery mechanism design
-
-## Collaboration Guidelines
-
-- Communicate ongoing work to avoid duplication.
-- Commit completed milestones separately.
-- Document assumptions and results in `notes/`.
-- Update individual contribution files in `contributions/`.
-- Prioritize the central research question over additional extensions.
+The previous mixed task list is preserved in
+[archive/TODO_before_one_team_cleanup.md](archive/TODO_before_one_team_cleanup.md).
+It contains prior proposals and single-game milestones and is not the current checklist.
+See [README.md](README.md) for the note index and model-status distinctions.

@@ -9,6 +9,9 @@ results/draft_value_bootstrap.csv
 __pycache__/
 *.pyc
 
+# Local plotting cache for the preseason workflow
+results/season/.matplotlib/
+
 # Local virtual environments
 .venv/
 

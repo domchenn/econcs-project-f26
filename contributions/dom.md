@@ -1,12 +1,20 @@
 # Dominic Chen — Individual Contributions
 
+## Current Model Status
+
+Completed revised season work: the Warriors one-team preseason base model
+and the hypothetical team-strength one-team base model, including results,
+plots and notes. The revised two-team season game is not implemented and
+will begin only when explicitly requested. Contributions below concerning
+two-team equilibria refer to the earlier single-game model, not this revision.
+
 ## Research and Project Development
 
 - Researched NBA draft lottery mechanisms and their relationship to strategic tanking.
 - Investigated academic literature on draft design, competitive balance, and strategic incentives.
 - Contributed to developing the research question, project scope, and computational methodology.
 
-## Game-Theoretic Modeling
+## Earlier Single-Game Modeling
 
 - Contributed to developing the two-team strategic game of competing versus tanking.
 - Developed the relationship between lottery probabilities, expected draft value, and team utility.
@@ -67,7 +75,7 @@
 - Analyzed the distinction between monotonic draft-pick valuations and expected lottery rewards.
 - Documented preliminary strategic implications, modeling assumptions, and limitations.
 
-### Computational Game-Theoretic Analysis
+### Historical Single-Game Computational Analysis
 
 - Implemented the reusable two-team simultaneous-game engine.
 - Incorporated normal performance shocks and an effort effectiveness parameter.
@@ -80,3 +88,24 @@
 - Implemented a normalized competitive effort metric.
 - Generated strategic incentive, equilibrium uncertainty, and equilibrium effort figures.
 - Documented results, theoretical implications, validation checks, and limitations.
+
+### Earlier Consolidated Model Discussion — Superseded Proposal
+
+- Consolidated the research scope, variable definitions with delta for discounting, data interpretation, utility proposal, and checkpoint design in a two-page LaTeX model brief.
+- Distinguished reusable lottery, valuation, and equilibrium components from proposed one-team and two-team season-model changes.
+- Recorded open modeling decisions and validation requirements without changing the simulation implementation.
+
+### Preseason Playoff and Draft Opportunity Analysis
+
+- Developed the revised one-team decision model comparing current-season playoff probability with eta-weighted expected draft production.
+- Integrated the existing exact 2019 lottery matrix and the Level 1 pipeline's 30-pick valuation estimates, retaining provenance for those reused inputs.
+- Calibrated a Warriors preseason illustration from published expected-win projections, applying the 2019 mechanism counterfactually.
+- Evaluated assumed tanking win probabilities of .10, .20 and .30 and documented their implied relative reductions.
+- Enumerated possible season win totals and joint Play-In outcomes to calculate consistent playoff and draft exposure.
+- Calculated complete first-round pick distributions, expected draft rewards, preference-weight sensitivity and break-even eta thresholds.
+- Generated pick-distribution and standings-at-mean illustrations, distinguishing averaged probabilities from a single season realization.
+- Extended the calculation to 12 hypothetical competitive-strength comparisons and documented the changing implied tanking effects.
+- Generated a team-strength figure showing competing playoff probabilities and the twelve break-even weights.
+- Validated probability mass, postseason/draft consistency, threshold indifference and reproduction of the initial Warriors results.
+- Organized reproducible code, inputs, results, figures and numbered methodology notes in the repository.
+- Developed the implementation and documentation with Codex assistance; the numerical results remain conditional on the stated assumptions.

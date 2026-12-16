@@ -1,5 +1,11 @@
 # Expected and Marginal Draft Rewards
 
+This is the earlier draft-reward foundation. Its matrix/valuation calculations
+remain reusable. The wins-based strategic condition later in this note belongs
+to the original model; the current playoff/draft condition and completed
+one-team experiments are in notes 06 and 07. No revised two-team season
+analysis is completed.
+
 ## Objective
 
 Combine the exact lottery probability matrices with the empirical draft-pick valuation functions to quantify the draft-related incentives created by the 2019 and 2027 lottery mechanisms.

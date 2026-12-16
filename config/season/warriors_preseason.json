@@ -1,0 +1,32 @@
+{
+  "season": "2026-27",
+  "checkpoint": "Preseason: 0 games played, 82 games remaining",
+  "target": "GSW",
+  "source_url": "https://theanalyst.com/articles/2026-27-nba-predictions-win-totals-finals-chances",
+  "source_date": "2026-10-14",
+  "forecast_measure": "Opta projected regular-season wins",
+  "target_compete_probability": 0.524390243902439,
+  "tank_win_probabilities": [0.1, 0.2, 0.3],
+  "eta_examples": [0.0, 0.05, 0.1, 0.2, 0.5, 1.0],
+  "postseason": "Top six qualify; seeds 7-10 play three independent fair games per conference",
+  "lottery": "Counterfactual 2019 rules, not the actual 2027 lottery",
+  "opponents": "Other 29 teams held at fractional preseason projected wins as rank thresholds",
+  "pick_ownership": "Target retains its own first-round pick; no trades modeled",
+  "teams": [
+    ["NYK", "East", 51.5], ["BOS", "East", 49.3],
+    ["DET", "East", 48.5], ["TOR", "East", 46.7],
+    ["MIA", "East", 45.0], ["CLE", "East", 44.4],
+    ["ATL", "East", 43.3], ["ORL", "East", 42.5],
+    ["PHI", "East", 42.0], ["CHA", "East", 40.9],
+    ["IND", "East", 35.2], ["CHI", "East", 34.2],
+    ["MIL", "East", 32.3], ["BKN", "East", 29.0],
+    ["WAS", "East", 28.1], ["OKC", "West", 56.1],
+    ["SAS", "West", 53.3], ["HOU", "West", 49.6],
+    ["DEN", "West", 46.4], ["MIN", "West", 43.3],
+    ["POR", "West", 42.9], ["GSW", "West", 43.0],
+    ["LAL", "West", 40.9], ["PHX", "West", 40.7],
+    ["LAC", "West", 37.4], ["NOP", "West", 35.1],
+    ["DAL", "West", 33.7], ["MEM", "West", 33.7],
+    ["UTA", "West", 32.4], ["SAC", "West", 28.6]
+  ]
+}

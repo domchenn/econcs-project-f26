@@ -1,5 +1,11 @@
 # Two-Team Single-Game Strategic Analysis
 
+This note records the earlier final-game model and its original notation.
+The revised preseason playoff/draft utility and current one-team results are
+documented in `notes/06_preseason_season_model.md` and
+`notes/07_team_strength_sensitivity.md`. Season-level two-team equilibria
+under that revised utility have not yet been computed.
+
 ## Objective
 
 Evaluate strategic incentives to compete or tank under the 2019 and modeled 2027 NBA draft lottery mechanisms.
@@ -19,11 +25,11 @@ Evaluate strategic incentives to compete or tank under the 2019 and modeled 2027
 
 Team performance:
 
-Z_i = alpha_i + eta * e_i + epsilon_i
+Z_i = alpha_i + eta \* e_i + epsilon_i
 
 Win probability:
 
-p_i = Phi((alpha_i - alpha_j + eta * (e_i - e_j)) / sqrt(2))
+p_i = Phi((alpha_i - alpha_j + eta \* (e_i - e_j)) / sqrt(2))
 
 The parameter eta represents effort effectiveness.
 
@@ -31,7 +37,7 @@ Both teams choosing the same effort produces the same relative performance diffe
 
 ## Team Utility
 
-U_i = w_i + p_i + delta_i * lambda * [p_i * D_W + (1 - p_i) * D_L]
+U*i = w_i + p_i + delta_i * lambda \_ [p_i * D_W + (1 - p_i) * D_L]
 
 where:
 
@@ -48,15 +54,15 @@ Define Delta_i = D_L - D_W.
 
 The utility difference between competing and tanking is:
 
-U_i(C, e_j) - U_i(T, e_j) = (p_C - p_T) * (1 - delta_i * lambda * Delta_i)
+U*i(C, e_j) - U_i(T, e_j) = (p_C - p_T) * (1 - delta*i * lambda \* Delta_i)
 
 For positive effort effectiveness:
 
-- Competing is strictly dominant when delta_i * lambda * Delta_i < 1.
-- Tanking is strictly dominant when delta_i * lambda * Delta_i > 1.
-- Both actions are equally valuable when delta_i * lambda * Delta_i = 1.
+- Competing is strictly dominant when delta*i * lambda \_ Delta_i < 1.
+- Tanking is strictly dominant when delta*i * lambda \_ Delta_i > 1.
+- Both actions are equally valuable when delta*i * lambda \_ Delta_i = 1.
 
-For positive lambda * Delta_i, the critical discount factor is:
+For positive lambda \* Delta_i, the critical discount factor is:
 
 delta* = 1 / (lambda * Delta_i)
 
@@ -120,11 +126,11 @@ This is not an estimate of the probability that actual teams intentionally tank.
 Using the empirical valuation and lambda = 1:
 
 | Mechanism | Boundary | Critical Discount |
-|---|---|---:|
-| 2019 | 9/10 | 0.777 |
-| 2019 | 10/11 | 0.863 |
-| 2027 | 10/11 | 0.929 |
-| 2027 | 14/15 | 0.607 |
+| --------- | -------- | ----------------: |
+| 2019      | 9/10     |             0.777 |
+| 2019      | 10/11    |             0.863 |
+| 2027      | 10/11    |             0.929 |
+| 2027      | 14/15    |             0.607 |
 
 Under the modeled 2027 mechanism, competing is strictly dominant within eligibility categories for positive effort effectiveness.
 
@@ -162,23 +168,28 @@ The metric represents modeled strategic effort rather than empirically measured 
 ## Generated Files
 
 Game engine:
+
 - src/game/two_team_game.py
 
 Analysis:
+
 - src/analysis/strategic_incentives.py
 - src/analysis/payoff_analysis.py
 - src/analysis/strategic_uncertainty.py
 
 Visualization:
+
 - src/visualization/visualize_strategic_incentives.py
 
 Results:
+
 - results/strategic_incentives_2019.csv
 - results/strategic_incentives_2027.csv
 - results/payoff_matrices.csv
 - results/strategic_uncertainty.csv
 
 Figures:
+
 - figures/strategic_incentives.pdf
 - figures/equilibrium_uncertainty.pdf
 - figures/equilibrium_effort.pdf

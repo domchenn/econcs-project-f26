@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "comparisons": 12,
+  "checks": [
+    "all probabilities integrate to one",
+    "playoff mass matches picks 15-30",
+    "positive draft gains and nonnegative playoff sacrifices",
+    "indifference at each threshold and correct choices above/below",
+    "43-win results reproduce the earlier Warriors benchmark"
+  ],
+  "scope": "Conditional on the existing environment and simplifications"
+}

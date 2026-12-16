@@ -1,0 +1,7 @@
+{
+  "compete_expected_wins": [25, 35, 43, 50],
+  "tank_win_probabilities": [0.10, 0.20, 0.30],
+  "interpretation": "Hypothetical strengths in the Warriors' Western Conference slot; only the 43-win case uses the Warriors forecast",
+  "holding_fixed": "Other 29 preseason projections, 2019 lottery, historical draft values, fair Play-In probabilities and tie approximation",
+  "comparison": "Each cell is a separate binary compete-versus-tank decision; implied tau differs across cells"
+}

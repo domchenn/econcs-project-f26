@@ -1,5 +1,11 @@
 # Level 1 — one strategic team
 
+**Earlier specification:** this workflow retains its wins/revenue utility.
+The completed revised Warriors and team-strength one-team studies use the
+playoff/draft utility in `src/season/`; see
+[the current note index](../notes/README.md). This folder is preserved as
+foundation work and does not implement the revised two-team season model.
+
 Run the complete analysis from the repository root:
 
 ```bash
