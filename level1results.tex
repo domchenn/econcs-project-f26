@@ -1,625 +1,454 @@
 \documentclass[11pt]{article}
-\usepackage[margin=0.85in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,array,enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\setlist{nosep}
-\title{NBA Draft Lottery Incentives\\A Guided Explanation of Level 1}
+\setlength{\emergencystretch}{3em}
+\title{Understanding Level 1\\One Team's Draft Incentives under the 2019 Lottery}
 \author{Economics and Computation Final Project}
 \date{December 2026}
 \begin{document}
 \maketitle
 
-\noindent\textbf{How to use this document.} This is a teaching guide to
-the Level 1 files and results. It introduces the question, defines each
-symbol in plain language, walks through one calculation, and then explains
-what we can and cannot conclude. You do not need to read the code first.
-The final sections point to the files and describe the work still needed.
+\noindent This document explains the current model and its saved results.
+It follows the foundation writeup's notation, distinguishes
+empirical draft values from uncertain lottery outcomes, and walks through
+the calculations before interpreting the parameter groups.
 
 \tableofcontents
 \newpage
 
-\section{The question in ordinary language}
-Imagine one NBA team can choose how hard to compete for the rest of a
-season. We compare two simplified actions. The team can \emph{compete},
-which gives it its baseline chance of winning each game, or \emph{tank},
-which lowers that chance by an assumed proportion. Winning more games is
-valuable now. Losing more games may leave the team with a better position
-in the draft, which can be valuable later.
+\section{What question are we answering?}
+We study one team at the beginning of an 82-game season. The team chooses
+between competing and tanking for that season. Competing gives it its
+baseline probability of winning each game. Tanking reduces that probability
+by an assumed proportion. We ask whether the resulting improvement in
+expected draft value compensates for the loss in current-season utility.
 
-The question for Level 1 is:
-\begin{quote}
-Given a particular team strength, number of games left, assumed effect
-of tanking, draft lottery rule, and value assigned to future draft
-production, which action has higher expected utility in this particular
-environment?
-\end{quote}
-The other teams' final records are held fixed. This isolates one team's
-choice so we can understand the calculation. It does not yet model how
-other teams react to this team.
+The final records of the other 29 teams are held fixed. The lottery rule
+is the 2019 NBA Draft Lottery. This allows us to trace one team's decision
+from game outcomes through standings and draft picks to a value comparison.
 
-\subsection{Three ideas that sound similar but mean different things}
-\begin{description}[leftmargin=1.6in,style=nextline]
-\item[Best action in this model] The action with the greater calculated
-utility for one specified set of assumptions and other-team records.
-Level 1 calculates this.
-\item[Dominant strategy] An action that gives a team at least as much
-utility for every possible action its opponents could take, and more for
-at least one opponent situation. This needs a strategic game with
-opponents' actions. Level 1 cannot establish it.
-\item[Nash equilibrium] A set of actions where no team can gain by
-changing its own action alone, given the other teams' actions. This also
-requires a strategic game. It is a later step.
-\end{description}
+The saved run evaluates 49 parameter cases. Competing has higher modeled
+value in 48 cases. The remaining case sets the tanking effect to zero,
+so the two actions have the same value. These cases include repeated
+parameter combinations across groups. The counts summarize our chosen
+inputs and are not estimates of the proportion of real teams that should
+compete.
 
-\subsection{Main result, before the details}
-With the illustrative baseline assumptions used in the code, competing
-has the higher calculated utility in all six comparisons: three team
-scenarios, each evaluated under two lottery models. This means that the
-modeled draft reward from tanking does not offset the modeled loss in
-current wins in those six cases. It does not mean that tanking can never
-be worthwhile. The result depends on assumptions that still need
-validation, especially how much tanking changes winning probability and
-how much rookie production benefits the team.
-
-\section{A glossary for the model}
-The notation below is used in the code and tables. The action indicator
-$a$ is a number, while $C$ and $T$ are the human-readable action labels.
-\begin{center}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.19\textwidth}p{0.73\textwidth}}
-\toprule
-Symbol or term & Meaning in this analysis\\
-\midrule
-$C$, $T$ & Compete and tank.\\
-$a$ & Action indicator. $a=0$ means compete and $a=1$ means tank.\\
-$s$ & Baseline per-game probability of winning when competing. For example, $s=0.241$ means a 24.1\% win chance in each game in this simplified model.\\
-$\tau$ & Assumed proportional reduction to the win chance when tanking. The baseline $\tau=0.20$ means a 20\% reduction of $s$, not a reduction of 20 percentage points.\\
-$p(s,a)$ & Per-game win probability under strength $s$ and action $a$.\\
-$w_0$ & Wins already recorded at the point of the action.\\
-$n$ & Number of games still to play.\\
-$W$ & Final season wins. It is random before the remaining games are played.\\
-$r$ & Lottery eligibility category or record rank assigned after standings and postseason assumptions.\\
-$M$ & Lottery mechanism being evaluated, here the 2019 model or the project's modeled 2027 mechanism.\\
-$P$ & Draft pick number received, where 1 is the first overall pick. In lottery states, $P$ is random.\\
-$d_p$ & Historical average four-year player Win Shares for pick $p$.\\
-$D_M$ & Draft reward under mechanism $M$. It is the four-year value associated with the pick the team receives.\\
-$\lambda$ & Discount factor applied to future draft reward. Baseline $0.90$ means a 10\% discount in this simplified one-reward calculation.\\
-$\eta$ & Conversion factor from player Win Shares to team utility measured in win-equivalent units. Baseline $0.50$ is illustrative.\\
-$U^M(a)$ & Expected utility from action $a$ under lottery model $M$.\\
-$\Delta U_M$ & Utility from tanking minus utility from competing. Positive favors tanking, negative favors competing.\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\section{Where the historical inputs come from}
-\subsection{What is meant by a ``weak team'' here?}
-We use two historical groups to describe weak teams. They answer related,
-but different, questions.
+\section{The symbols and the order of the calculation}
+The subscript $t$ follows the notation used for the modeled team in the
+foundation writeup. The model follows this sequence:
 \begin{enumerate}
-\item \textbf{Bottom three by record.} In each regular season from 2019
-through 2026, rank all 30 teams by win rate. Keep the three lowest. There
-are eight seasons and three teams per season, so this gives 24
-team-season observations. Their average win rate is $0.2410$, or 24.10\%.
-\item \textbf{Teams behind picks 1--3.} In each of those seasons, identify
-the original teams whose draft picks ended up as picks 1, 2, or 3. Use
-those teams' regular-season records, including when a pick was traded.
-This also gives 24 observations. Their average win rate is $0.3122$, or
-31.22\%.
-\end{enumerate}
-The first group's average is used as the model's illustrative weak-team
-strength, $s=0.241$. The second average is higher because the lottery can
-move a team with a better record into the top three. It is a useful
-description of actual top-pick recipients, but it is not the best direct
-definition of the weakest teams by record.
-
-These averages describe observed season records. They do not reveal how
-many games a team would have won if it had chosen a different strategy.
-They also do not prove that all 24 teams had the same strength. The value
-$s=0.241$ is a baseline for an illustrative model, not a precisely
-estimated causal effect of competing.
-
-The standings were reconstructed from a pinned GitHub game log. The
-aggregation excludes postseason games and NBA Cup finals, and divides
-wins by actual games played. For 2019--2025, top-pick records are checked
-against the reconstructed standings. NBA releases supplement the 2026
-records\footnote{NBA, \href{https://pr.nba.com/2026-nba-draft-lottery-results/}{2026 NBA Draft Lottery Results} and \href{https://pr.nba.com/2026-nba-draft-tiebreakers/}{2026 NBA Draft Tiebreakers}.}.
-The full files are in
-\path|level1/data/processed/historical_standings.csv|,
-\path|level1/data/processed/historical_weak_teams.csv|, and
-\path|level1/data/processed/weak_team_summary.csv|.
-
-\subsection{What does a draft pick's value mean?}
-For each draft position $p$, the data calculate an average of the player's
-Win Shares in the first four NBA seasons after the draft. Win Shares is a
-statistical estimate of a player's contribution to wins. The four-year
-sum is a proxy for how much production is historically associated with a
-pick position.
-
-The estimates use draft classes 2000--2022. If a player did not appear in
-the NBA in one of the first four career seasons, that season contributes
-zero. If the player changed teams mid-season, their total-season record
-is counted once. The empirical average is not guaranteed to fall smoothly
-with pick number. For example, the reconstructed averages for picks 1,
-2, and 3 are 21.67, 12.62, and 18.34 four-year Win Shares. Differences
-between picks 2 and 3 can occur due to the small historical sample and
-variation in player outcomes.
-
-Most importantly, player Win Shares are not the same as extra wins caused
-for the drafting team. A rookie's value may replace or complement other
-players' contributions. That is why the model includes a conversion
-factor $\eta$ instead of claiming that one Win Share automatically
-creates one team win. The first 16 reconstructed empirical values match
-the existing project table. Picks 17--30 were extended using the
-available classes. Alternative curves use early-era, modern-era, or
-isotonic values. These data are in
-\path|level1/data/processed/draft_values_30.csv| and
-\path|level1/data/processed/historical_draft_values.csv|.
-
-\subsection{How does a lottery become an expected draft reward?}
-Suppose a team has a particular record and thus a particular lottery
-eligibility category. The lottery may give it several possible picks,
-each with a probability. An \emph{expected value} is the probability-
-weighted average of the values for those possible picks.
-
-For example, if a team had a 10\% chance of pick 1 worth 20 Win Shares
-and a 90\% chance of pick 10 worth 10 Win Shares, its expected reward
-would be $0.10(20)+0.90(10)=11$ Win Shares. The team does not literally
-receive pick 11. The expected value averages across many possible lottery
-draws to summarize the team's prospects before the draw.
-
-In notation, $\pi_M(p\mid r)$ means the probability of receiving pick
-$p$, given eligibility state $r$ and mechanism $M$. The expected reward
-in that state is
-\[
- d_M(r)=\sum_p \pi_M(p\mid r)d_p.
-\]
-Here $d_p$ is the historical player value at pick $p$. The probability
-table and expected reward files are in
-\path|level1/data/processed/|.
-
-The 2019 model draws picks 1--4 among 14 lottery teams, then orders the
-remaining lottery teams by record. The 2027 columns use this repository's
-modeled 16-team mechanism, with four eligibility categories and its
-assumed bottom-three top-12 restriction. The 2027 values in this report
-are conditional on those code and notes assumptions, including the
-baseline assumption that historical pick restrictions do not bind. Before
-calling them official-rule predictions, the project's 2027 procedure
-needs to be compared with authoritative rule details. The existing
-mechanism notes are
-\path|notes/01_lottery_2019.md| and \path|notes/02_lottery_2027.md|.
-
-\section{The model, one piece at a time}
-\subsection{Step 1: Turn an action into a chance of winning}
-The model assumes that a competing team wins each game with probability
-$s$. Tanking reduces that probability by a fraction $\tau$:
-\[
- p(s,a)=s(1-\tau a),\qquad a=0\text{ for }C,\quad a=1\text{ for }T.
-\]
-Under the baseline $s=0.241$ and $\tau=0.20$:
-\[
- p(s,C)=0.241,\qquad p(s,T)=0.241(1-0.20)=0.1928.
-\]
-So the per-game win probability falls by $0.0482$, which is a 20\%
-relative reduction from $0.241$. The model does not claim that real
-tanking has exactly this effect. The parameter $\tau$ is a scenario
-input to vary.
-
-\subsection{Step 2: Turn game chances into season wins}
-If $n$ games remain and each has the same win chance $p$, the number of
-wins in those games is modeled as a binomial random variable. Add the
-wins already recorded, $w_0$:
-\[
- W=w_0+X,\qquad X\sim\operatorname{Binomial}(n,p).
-\]
-The word \emph{random} matters. Before the games happen, the team does
-not know whether it will finish with 18, 19, or 20 wins. The code accounts
-for every possible final win total and its probability. The average
-number of final wins is
-\[
- \mathbb E[W\mid a]=w_0+n p(s,a).
-\]
-The binomial model assumes game results are independent and the same
-win probability applies throughout. Real schedules violate those
-assumptions in several ways, which is one reason this is a first model.
-
-\subsection{Step 3: Turn wins into standings and lottery eligibility}
-For each possible final win total, the model inserts the target team into
-a fixed list of other teams' records. The rank in the league and
-conference, plus stated postseason assumptions, determine whether the
-team is in a lottery and which lottery category it enters.
-
-If the target ties another team, the model averages over positions in
-that tie, treating each insertion position as equally likely. Other
-teams tied with one another are ordered by a stable team label. The NBA's
-actual tiebreaking can allocate lottery odds differently, so this is a
-computational approximation. The Play-In also makes 2027 postseason
-eligibility depend on outcomes beyond regular-season record. For
-tractability, this model fixes a particular outcome for the 7/8 Play-In
-game.
-
-The synthetic opponents' records and scenario setup are in
-\path|level1/config/scenarios.json|. They are held unchanged while the
-target team's wins vary. As a result, the model can sometimes describe a
-set of records that would not arise from a fully consistent league
-schedule. Later versions should simulate shared games and account for
-every team's wins and losses together.
-
-\subsection{Step 4: Turn lottery eligibility into a draft reward}
-For each possible final record, the lottery model supplies probabilities
-over draft picks. The reward is the expected four-year Win Shares for
-those picks. If the team falls outside a modeled lottery, the code assigns
-its deterministic record-ordered first-round pick. Thus, lottery
-eligibility does not automatically mean the team gets a high pick, and
-leaving the lottery does not mean its draft reward is zero.
-
-Write $D_M$ for the draft reward that results under mechanism $M$. It is
-random before the team's record and the lottery draw are known. The
-expected draft reward under an action averages over both sources of
-uncertainty:
-\[
- \mathbb E[D_M\mid a]
- =\sum_w \Pr(W=w\mid a)\;\mathbb E[D_M\mid W=w].
-\]
-The first part, $\Pr(W=w\mid a)$, says how likely each season record is.
-The second part says what expected draft reward that record produces.
-
-\subsection{Step 5: Put current wins and future draft value on one scale}
-The model's simplified payoff is
-\[
- U^M(a)=\underbrace{\mathbb E[W\mid a]}_{\text{current wins}}
- +\underbrace{\lambda\eta\,\mathbb E[D_M\mid a]}_{\text{discounted future draft reward}}.
-\]
-$U^M(a)$ is expected utility, not realized wins or money. The first term
-measures current-season wins. The second starts with player Win Shares,
-converts them into win-equivalent utility with $\eta$, and discounts that
-future contribution with $\lambda$.
-
-Baseline settings are $\lambda=0.90$ and $\eta=0.50$. These values were
-chosen for illustration. They have not been estimated from financial
-data or team decisions. The model therefore leaves out the revenue term
-from the earlier writeup, as well as playoff revenue, fan interest,
-future player development and front-office incentives. A future extension
-should define and justify these components if the project is to make
-claims about the NBA's interests or total team value.
-
-Finally, compare the two actions:
-\[
- \Delta U_M=U^M(T)-U^M(C).
-\]
-If $\Delta U_M>0$, tanking has more expected utility under the chosen
-inputs. If $\Delta U_M<0$, competing has more. If it equals zero, they
-are tied. This difference makes the decision easy to read, because the
-sign alone shows which action is preferred.
-
-\section{A complete worked example}
-Take the full-season weak-team scenario. No games have been played, so
-$w_0=0$. All 82 remain, so $n=82$. Set $s=0.241$ and $\tau=0.20$.
-\begin{enumerate}
-\item \textbf{Compute expected current wins.} Competing gives
-$82(0.241)=19.762$ expected wins. Tanking gives
-$82(0.1928)=15.8096$ expected wins. The expected cost of tanking is
-$19.762-15.8096=3.9524$ wins.
-\item \textbf{Compute expected draft rewards.} Averaging across all
-possible season records and lottery outcomes, the model produces
-$14.0437$ four-year Win Shares under competing and $14.6547$ under
-tanking in the 2019 model. Thus tanking raises the expected draft reward
-by only $14.6547-14.0437=0.6110$ Win Shares.
-\item \textbf{Convert and discount the draft gain.} The future reward is
-weighted by $\lambda\eta=0.90(0.50)=0.45$. Its utility gain from tanking
-is $0.45(0.6110)=0.2750$ win-equivalent units.
-\item \textbf{Compare total utilities.} The gain of about $0.275$ is
-smaller than the loss of $3.9524$ current wins. Therefore
-$\Delta U_{2019}=0.2750-3.9524=-3.6774$. The negative sign means
-competing has the higher utility in this modeled case.
-\end{enumerate}
-The actual utilities in the output are approximately $26.082$ for
-competing and $22.404$ for tanking. These are not literal season wins.
-They are values on the model's constructed utility scale, where the
-discounted player contribution has been converted into win-equivalent
-units.
-
-\subsection{Why the season-win cost has a simple formula}
-For a full remaining season, the expected-win loss from tanking is
-\[
- [w_0+n s]-[w_0+n s(1-\tau)]=n s\tau.
-\]
-The same expression works when some games have already been played,
-because $w_0$ cancels. For the full-season example it is
-$82(0.241)(0.20)=3.9524$. It is an expected difference. It does not
-mean the team will lose exactly 3.9524 more games in one realized season.
-
-\subsection{What is the break-even discount factor?}
-When tanking raises expected draft value, we can ask how much a team would
-have to value the future for tanking to break even. Define the draft gain
-$G_M=\mathbb E[D_M\mid T]-\mathbb E[D_M\mid C]$. If $G_M>0$ and
-$\eta>0$, then
-\[
- \lambda^*_M=\frac{n s\tau}{\eta G_M}.
-\]
-In the 2019 full-season example, this is about 12.94. Since the baseline
-discount factor is 0.90 and a conventional discount factor between zero
-and one cannot reach 12.94, no such discount factor can make tanking
-better under this utility formula and the other fixed assumptions. The
-large value does not mean future value is literally discounted by
-1294\%. It is a break-even threshold showing that the draft gain is too
-small relative to the current-wins cost.
-
-The output leaves this threshold blank when the draft gain is zero or
-negative. In those cases, there is no positive draft benefit for a
-discount factor to amplify.
-
-\section{Scenarios and results}
-The three rows below describe constructed examples. The first represents
-a weak team from the start of the season. The second puts that same
-strength near the bottom-three boundary with eight games left. The third
-puts a stronger team near a Play-In boundary, also with eight games left.
-The names are shorthand for the scenarios, not guarantees about where a
-real team's final record will land.
-
-\begin{center}
-\begin{tabular}{lrrrr}
-\toprule
-Scenario & Wins already $w_0$ & Games left $n$ & $s$ & $\mathbb E[W\mid C]$ / $\mathbb E[W\mid T]$\\
-\midrule
-Full-season weak & 0 & 82 & 0.241 & 19.762 / 15.810\\
-Bottom-three boundary & 17 & 8 & 0.241 & 18.928 / 18.542\\
-Play-In boundary & 32 & 8 & 0.450 & 35.600 / 34.880\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-The first season-average values use $82s$ or $w_0+ns$. For the second
-scenario, for example, competing yields $17+8(0.241)=18.928$ expected
-wins. Tanking yields $17+8(0.1928)=18.5424$. With only eight games
-left, the action has a smaller impact on expected wins than it has over
-a full season. The third scenario uses $s=0.45$, so its expected wins
-are higher.
-
-\begin{center}
-\small
-\begin{tabular}{llrrrrr}
-\toprule
-Scenario & Lottery model & Draft $C$ & Draft $T$ & $\Delta U$ & Preferred & $\lambda^*$\\
-\midrule
-Full season & 2019 & 14.044 & 14.655 & $-3.677$ & Compete & 12.94\\
- & modeled 2027 & 11.715 & 11.487 & $-4.055$ & Compete & ---\\
-Bottom-three & 2019 & 14.569 & 14.615 & $-0.365$ & Compete & 16.87\\
- & modeled 2027 & 11.538 & 11.483 & $-0.410$ & Compete & ---\\
-Play-In & 2019 & 9.770 & 9.820 & $-0.698$ & Compete & 28.96\\
- & modeled 2027 & 11.015 & 11.089 & $-0.687$ & Compete & 19.65\\
-\bottomrule
-\end{tabular}
-\end{center}
-The Draft columns show expected four-year Win Shares, not draft pick
-numbers. For example, a reward of 14.044 does not mean the team gets
-pick 14.044. It means the pick distribution has a probability-weighted
-average player value of 14.044.
-
-In the full-season 2027 case, tanking actually lowers the expected draft
-reward from 11.715 to 11.487. Under the modeled mechanism, the way the
-team's record changes its eligibility and draft lottery category means
-that worse performance is not guaranteed to improve expected pick value.
-Near the Play-In boundary, tanking slightly raises the draft reward under
-both models, but the gain is still too small after conversion and
-discounting to offset the current-win loss.
-
-\subsection{Comparing the lottery mechanisms}
-To isolate how the mechanisms affect incentives, compare each model's
-$\Delta U$. Define the difference as
-\[
- \text{mechanism effect}=\Delta U_{2027}-\Delta U_{2019}.
-\]
-A negative number means the modeled 2027 mechanism makes tanking less
-attractive relative to competing than the modeled 2019 mechanism does.
-It does not necessarily mean tanking is the preferred action.
-\begin{center}
-\begin{tabular}{lrrr}
-\toprule
-Scenario & $\Delta U_{2019}$ & $\Delta U_{2027}$ & Difference\\
-\midrule
-Full season & $-3.677$ & $-4.055$ & $-0.378$\\
-Bottom-three boundary & $-0.365$ & $-0.410$ & $-0.045$\\
-Play-In boundary & $-0.698$ & $-0.687$ & $+0.011$\\
-\bottomrule
-\end{tabular}
-\end{center}
-The differences are modest in the two eight-game situations. In every
-scenario, both modeled lottery systems still favor competing at baseline.
-These comparisons are only as trustworthy as the lottery probabilities,
-eligibility mapping, and utility assumptions used to build them.
-
-\section{Sensitivity figures: how to read them}
-The figures vary two inputs at once. Each panel is a scenario and lottery
-model. Columns vary team strength $s$. Rows vary tanking effect $\tau$.
-For each cell, the code recomputes $\Delta U$ while holding
-$\lambda=0.90$, $\eta=0.50$, and the empirical draft valuation fixed.
-This is a way to see where the preferred action changes when the team
-is stronger or tanking has a larger assumed effect.
-
-In the utility-difference figure, a negative cell favors competing, a
-positive cell favors tanking, and a value near zero means the two
-utilities are close. The number printed in a cell is the difference in
-win-equivalent units. In the action figure, C means compete, T means tank,
-and an equals sign means approximately indifferent. The figures do not
-show uncertainty in the lottery rules or the conversion factor. They
-hold those inputs fixed.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{level1/figures/utility_difference.pdf}
-\caption{Utility difference across strength and tanking effect. There are
-three scenario rows and two lottery-model columns. With the utility
-parameters and empirical draft curve held at their baseline values,
-negative numbers favor competing.}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{level1/figures/preferred_action.pdf}
-\caption{Preferred action on the same strength-by-tanking-effect grid.
-C means compete, T means tank, and = means indifferent.}
-\end{figure}
-
-\subsection{What does the sensitivity grid count tell us?}
-The grid computes 11,520 cases. For each lottery model, it combines
-three scenarios, six strength values, five tanking-effect values, four
-discount factors, four conversion factors, and four valuation curves.
-That is $3\cdot6\cdot5\cdot4\cdot4\cdot4=5,760$ cases per model.
-Across the 2019 grid, 4,585 favor competing, 23 favor tanking, and 1,152
-are indifferent. Across the modeled 2027 grid, 4,608 favor competing,
-none favor tanking, and 1,152 are indifferent.
-
-These counts are not probabilities. For example, ``23 out of 5,760''
-does not mean there is a 0.4\% chance that a real team should tank. The
-grid values were selected by us, not sampled from the distribution of
-real NBA teams or executive preferences. The counts only summarize the
-particular grid. They do show that under many of the inputs tested,
-competing has higher modeled utility, and that the tank-favoring cases
-are rare in this chosen grid.
-
-\section{Bootstrap: what uncertainty was measured?}
-The historical draft-value curve is estimated from a limited number of
-draft classes. A bootstrap asks how much the results change if the
-historical classes used to calculate the curve had been a different
-sample from a similar population.
-
-The analysis samples 23 draft years from 2000--2022 with replacement,
-10,000 times. Each sampled year contributes its full set of player values,
-which keeps the relationship between pick values from a given draft
-cohort. For each draw, the code recomputes the utility difference using
-that draft-value curve. The lower and upper numbers below are the 2.5th
-and 97.5th percentiles. They form a central 95\% bootstrap interval for
-the historical-value component, conditional on the model.
-
-\begin{center}
-\begin{tabular}{llrr}
-\toprule
-Scenario & Lottery model & Lower end & Upper end\\
-\midrule
-Full season & 2019 & $-4.013$ & $-3.340$\\
-Full season & modeled 2027 & $-4.176$ & $-3.925$\\
-Bottom-three & 2019 & $-0.409$ & $-0.322$\\
-Bottom-three & modeled 2027 & $-0.439$ & $-0.379$\\
-Play-In & 2019 & $-0.883$ & $-0.524$\\
-Play-In & modeled 2027 & $-0.698$ & $-0.676$\\
-\bottomrule
-\end{tabular}
-\end{center}
-All six intervals are below zero. In the 10,000 bootstrap draws, all
-also favor competing. This says that sampling variation in historical
-player values alone did not change the baseline conclusion. It does
-\emph{not} say there is a 95\% chance competing is truly best. The
-interval omits uncertainty about $\tau$, $\eta$, $\lambda$, the model
-of standings, and the lottery procedure. It is not a general uncertainty
-interval for the entire project conclusion.
-
-\section{What Level 1 has accomplished}
-The implementation now links the following sequence:
-\begin{center}
-\begin{tabular}{c}
-Action $\longrightarrow$ per-game win probability\\
-$\longrightarrow$ distribution of final wins\\
-$\longrightarrow$ standings and lottery eligibility\\
-$\longrightarrow$ expected pick reward\\
-$\longrightarrow$ expected utility difference
-\end{tabular}
-\end{center}
-It calculates expected season wins, draft rewards, and utilities for
-competing and tanking. It does this under two lottery models, three
-constructed standings scenarios, and a parameter grid. It includes
-bootstrap variation in empirical draft value estimates.
-
-This is a working analytical model. It should not yet be presented as a
-firm empirical finding about NBA teams. In particular:
-\begin{itemize}
-\item The tanking parameter $\tau$ is illustrative, not estimated.
-\item The future reward conversion $\eta$ and discount $\lambda$ are
-illustrative, not estimated.
-\item Player Win Shares are an imperfect proxy for what a pick adds to
-its drafting team's future wins.
-\item Other teams are held fixed, so their records do not respond and
-league-wide win-loss totals are not enforced.
-\item Standings, ties, postseason outcomes and the 2027 eligibility
-mapping are simplified.
-\item The utility does not yet include revenue or viewership, and there
-is no strategic interaction with another team.
-\end{itemize}
-
-\section{Next steps to finish Level 1}
-These are the remaining tasks before treating Level 1 as a defensible
-result. The order is intentional, because later results depend on earlier
-choices.
-\begin{enumerate}[label=\textbf{Step \arabic*.},leftmargin=*]
-\item \textbf{Validate the lottery mechanisms.} Compare the code and
-probability matrices with authoritative lottery procedures. In
-particular, confirm the 2027 category definitions, top-12 rule, all
-historical restrictions, and when those restrictions bind. Document any
-remaining implementation assumptions. Recompute the reward tables if
-the validation changes the procedure.
-\item \textbf{Decide the target environment.} Replace or justify the
-synthetic opponent records. Consider actual historical snapshots, and
-specify whether the target's record is changed while opponents' records
-are held fixed. Resolve ties and postseason eligibility consistently.
-Record which scenarios are illustrative and which are based on observed
-seasons.
-\item \textbf{Defend the win-probability assumptions.} Decide what
-$s$ represents and find evidence for a plausible range of $\tau$.
-The 24.10\% historical average describes bottom-three records, but it
-does not separately identify strength absent tanking. Treat the range
-as a sensitivity assumption unless there is evidence to estimate it.
-\item \textbf{Defend the rookie-value mapping.} Decide whether four-year
-Win Shares are an appropriate outcome. Find evidence to map pick or
-player value into the team's future win rate. Until then, report results
-over a justified range of $\eta$, and make clear that it is a conversion
-assumption. Consider separately discounting each of the four seasons.
-\item \textbf{Expand the robustness checks.} Inspect the 23 tank-favoring
-2019 grid cases and identify exactly which parameters generate them.
-Vary team strength, remaining games, tie treatment, postseason results,
-valuation curve, and lottery assumptions. Add cases where draft
-restrictions bind. Do not rely only on the total number of grid cells.
-\item \textbf{Finalize the Level 1 conclusion.} Once assumptions are
-defensible, state for which combinations competing or tanking is
-preferred under each mechanism. Describe this as a best response in a
-fixed environment, not a dominant strategy.
-\item \textbf{Then begin Level 2.} Give a second team a strategic choice.
-Calculate the payoff to each team for $(C,C)$, $(C,T)$, $(T,C)$, and
-$(T,T)$. Model head-to-head games as shared outcomes, or clearly compare
-that specification to an independent-wins benchmark. Then find best
-responses, test for dominant strategies, and identify Nash equilibria.
+\item Choose the team's action $a_t$ and competitive strength $s_t$.
+\item Calculate its per-game win probability $p_t(s_t,a_t)$.
+\item Calculate the distribution of total season wins $W_t$.
+\item Compare those wins with the other teams' fixed records to determine
+lottery eligibility and rank.
+\item Calculate the distribution of the pick received, $P_t$.
+\item Assign each possible pick its empirical player value $d_p$.
+\item Average over picks and compare current utility plus discounted draft reward.
 \end{enumerate}
 
-\section{How to navigate the repository}
-All new Level 1 material is in the \texttt{level1/} directory. The
-original foundation writeup is named \texttt{FinalProjectWriteup.tex}.
-This teaching document is named \texttt{level1results.tex}.
+\subsection{Action and strength}
+The variable $s_t\in[0,1]$ is the team's baseline per-game win probability
+when competing. The action indicator $a_t$ equals zero for competing and
+one for tanking. The parameter $\tau\in[0,1]$ is the proportional reduction
+in win probability associated with tanking. Thus
+\[
+p_t(s_t,a_t)=s_t(1-\tau a_t).
+\]
+For example, the saved baseline sets $s_t=0.241$ and $\tau=0.50$.
+Competing gives a 24.1\% win chance per game. Tanking gives
+$0.241(1-0.50)=0.1205$, or 12.05\%. This is a 50\% relative reduction
+of the initial probability. The parameter is an assumed effect, not an
+estimate obtained from NBA tanking behavior.
 
-The most useful outputs to open are:
-\begin{description}[leftmargin=2.4in,style=nextline]
-\item[\texttt{results/action\_comparison.csv}] The expected wins, draft
-rewards, utilities and action difference for each baseline case.
-\item[\texttt{results/mechanism\_comparison.csv}] The change in the
-utility difference between the two lottery models.
-\item[\texttt{results/win\_distributions.csv}] The probability of every
-possible season-win total under each action.
-\item[\texttt{results/eligibility\_by\_wins.csv}] How possible win totals
-map to modeled lottery categories and rewards.
-\item[\texttt{results/sensitivity\_results.csv}] All 11,520 parameter
-combinations.
-\item[\texttt{results/bootstrap\_summary.csv}] Percentile ranges and
-the action favored across the 10,000 valuation resamples.
-\item[\texttt{figures/}] PDF and SVG versions of the sensitivity figures.
-\item[\texttt{README.md}] Data provenance, reproduction instructions,
-and implementation assumptions.
-\end{description}
+\subsection{Individual games and total wins}
+For game $g$, the foundation writeup introduces a random draw
+$\varepsilon_{t,g}\sim\operatorname{Uniform}(0,1)$. Define $Y_{t,g}$,
+the indicator of a win, by
+\[
+Y_{t,g}=\begin{cases}
+1,&\varepsilon_{t,g}\leq p_t(s_t,a_t),\\
+0,&\varepsilon_{t,g}>p_t(s_t,a_t).
+\end{cases}
+\]
+Total season wins are
+\[
+W_t=\sum_{g=1}^{82}Y_{t,g}.
+\]
+Assuming independent games with a common win probability gives
+\[
+W_t\mid s_t,a_t\sim\operatorname{Binomial}\bigl(82,p_t(s_t,a_t)\bigr),
+\qquad \mathbb E[W_t\mid s_t,a_t]=82p_t(s_t,a_t).
+\]
+The symbol $\mathbb E$ means expectation, or probability-weighted average.
+An expectation of 19.762 wins is an average over possible seasons. A
+realized season still has a whole number of wins.
 
-To rebuild the analysis from the repository root, run:
+The code sums the binomial probabilities directly. It does not generate
+random seasons and average a finite number of simulations. This removes
+Monte Carlo sampling variation from the calculation, while the modeling
+assumptions remain subject to review.
+
+\section{From wins to lottery position}
+Let $\mathbf W_{-t}$ denote the other teams' fixed records. The target
+team is placed among those records for every possible value of $W_t$.
+Its conference position determines whether it makes the playoffs under
+the assumption that seeds 1--8 qualify in each conference.
+
+The 14 teams that miss the playoffs enter the lottery. Their lottery
+rank runs from 1 for the worst record to 14 for the best record among
+lottery teams. A lottery rank is different from the eventual draft pick.
+The lottery rule $L_{2019}$ determines a probability distribution over
+picks conditional on that rank.
+
+The 2019 procedure determines picks 1--4 through the lottery, then puts
+the unselected lottery teams in reverse record order. Ranks 1--3 each
+have a 14\% chance of pick 1. Their distributions over all picks can
+still differ because the remaining picks depend on record order.
+
+If the target ties other teams, the code averages uniformly over its
+possible insertion positions in that tied group. Other tied teams keep
+a stable label order. This is an approximation to official tie handling,
+which can split lottery combinations. If the target makes the playoffs,
+it receives a record-ordered pick in positions 15--30.
+
+\section{What does $d_p$ mean?}
+\subsection{The empirical value of a particular pick}
+The lowercase number $p$ denotes a particular pick, such as pick 1 or
+pick 10. The quantity $d_p$ is the historical mean player production
+associated with that draft position. This run uses the total of the
+player's Win Shares over the first four seasons after the draft.
+
+Win Shares is a statistic that attributes production to individual
+players. We use it as a proxy for player contribution. The data do not
+establish that obtaining a player with ten Win Shares causes the drafting
+team to win ten additional games. Replacement of existing players,
+minutes, roster changes, and other factors can affect team outcomes.
+
+Let $N_p$ be the number of observed players drafted at pick $p$ in the
+sample, and let $\mathrm{WS}_{j,k}$ be player $j$'s Win Shares in season
+$k$ after their draft. The four-season estimate is
+\[
+d_p=\frac{1}{N_p}\sum_{j:\,\mathrm{pick}(j)=p}\sum_{k=1}^{4}\mathrm{WS}_{j,k}.
+\]
+The sample uses draft classes 2000--2022. A season without an NBA
+appearance contributes zero. Total-season rows are used to avoid counting
+a traded player's production twice. Most positions have 23 observations,
+while pick 29 has 21. Each pick average uses the observations available
+for that position.
+
+For example, $d_1=21.665$, $d_2=12.622$ and $d_3=18.339$ in this run.
+The second and third picks illustrate sampling variation. The empirical
+curve is allowed to rise at some positions. These values are measured
+in player Win Shares and have not been normalized to the interval $[0,1]$.
+
+The configuration field \texttt{draft\_value\_seasons} selects four
+seasons by default. Setting it to one would estimate first-season
+production instead. A change of horizon changes the meaning and scale
+of $d_p$ and requires a new run.
+
+\subsection{The random pick and its expected value}
+The uppercase variable $P_t$ is the pick that the team eventually receives.
+Before season results and lottery outcomes are known, it is random.
+The quantity $d_{P_t}$ therefore depends on which pick the team receives.
+For example, $P_t=1$ implies a reward of $d_1$.
+
+For the 2019 lottery, write the pick probability as
+\[
+\Pr(P_t=p\mid s_t,a_t,\mathbf W_{-t};L_{2019}).
+\]
+This probability averages over possible season-win totals, tie positions,
+and lottery outcomes. The expected draft reward of an action is
+\[
+\mathbb E[d_{P_t}\mid s_t,a_t]
+=\sum_{p=1}^{30}\Pr(P_t=p\mid s_t,a_t,\mathbf W_{-t};L_{2019})d_p.
+\]
+The fixed records and lottery rule are understood when omitted from the
+conditioning notation below.
+
+As an illustrative calculation, suppose two possible picks have values
+20 and 10 and probabilities 0.10 and 0.90. Expected draft value is
+$0.10(20)+0.90(10)=11$. This does not predict that the team receives
+pick 11. It says its probability-weighted player reward is 11 units.
+
+\subsection{How does $d_p$ relate to $q(P_t)$ in the foundation writeup?}
+The foundation writeup also introduces $q(P_t)$ as a normalized first-season
+contribution for a possible transition to next season's team strength.
+That quantity has a different horizon and scale. The current Level 1
+calculation uses empirical $d_p$ and the expected reward
+$\mathbb E[d_{P_t}\mid s_t,a_t]$. It does not yet apply the strength
+transition involving $q(P_t)$ and $\kappa$.
+
+\section{From rewards to the team's decision}
+\subsection{Current-season utility}
+Current-season utility follows the foundation writeup:
+\[
+R_t=r_0+\gamma_s s_t+\gamma_w\frac{W_t}{82},
+\qquad u_t=\alpha W_t+\beta R_t.
+\]
+Here $R_t$ is a revenue index. Its baseline is $r_0$, its coefficient on
+team strength is $\gamma_s$, and its coefficient on season win rate is
+$\gamma_w$. The weight on wins is $\alpha$ and the weight on revenue
+is $\beta$. This run has $\alpha=1$ and $\beta=0$. Consequently,
+$u_t=W_t$ and current utility is measured in units of season wins.
+
+\subsection{Future value and its approximation}
+The foundation writeup describes the recursive value function
+\[
+V_t(s_t)=\max_{a_t\in\{0,1\}}
+\mathbb E[u_t+\lambda V_{t+1}(s_{t+1})\mid s_t,a_t].
+\]
+Here $\lambda$ discounts future value and $V_{t+1}(s_{t+1})$ includes
+later decisions and season outcomes. Level 1 approximates this continuation
+value with $\eta d_{P_t}$, a scaled draft reward.
+
+The parameter $\eta$ expresses the team's utility units per player Win
+Share. It combines how much the team benefits from production and how
+much weight it assigns to that production. It is an assumption requiring
+sensitivity analysis. It can exceed one. The parameter $\lambda$ applies
+one discount to the entire four-season reward, so this model does not
+separately discount production in each future year.
+
+Following the notation for the simplified payoff in the foundation
+writeup's remaining-analysis plan, define
+\[
+U_t^{2019}(a_t)=\mathbb E[u_t\mid s_t,a_t]
++\lambda\eta\mathbb E[d_{P_t}\mid s_t,a_t].
+\]
+This is the expected value conditional on one chosen action. It is the
+quantity saved as \texttt{action\_value}. The complete recursive
+$V_t$ has not been solved.
+
+Define the gain from tanking by
+\[
+\Delta U_t^{2019}=U_t^{2019}(1)-U_t^{2019}(0).
+\]
+A positive value favors tanking, a negative value favors competing,
+and zero indicates indifference. To explain the two sides of the choice,
+let $C_t$ be current utility sacrificed and $G_t$ be draft reward gained:
+\begin{align*}
+C_t&=\mathbb E[u_t\mid a_t=0]-\mathbb E[u_t\mid a_t=1],\\
+G_t&=\mathbb E[d_{P_t}\mid a_t=1]-\mathbb E[d_{P_t}\mid a_t=0],\\
+\Delta U_t^{2019}&=-C_t+\lambda\eta G_t.
+\end{align*}
+With $\alpha=1$ and $\beta=0$, current utility loss simplifies to
+$C_t=82s_t\tau$. The draft gain $G_t$ must be calculated using the
+full season and lottery distributions.
+
+\section{Which run supplies these results?}
+All numerical action results below come from the saved folder
+\begin{center}
+\small\texttt{level1/results/20261216T004400206110Z/}
+\end{center}
+Its \texttt{parameters.json} records a baseline of $s_t=0.241$,
+$\tau=0.50$, $\lambda=0.90$, $\eta=0.50$, $\alpha=1$ and $\beta=0$.
+The horizon is four seasons. The other teams' records are synthetic fixed
+inputs, and the target team is placed in the Eastern Conference.
+
+Historical benchmark files report a 24.10\% average win rate for bottom-three
+teams and 31.22\% for the original teams behind actual picks 1--3 over
+2019--2026. Each group has 24 team-season observations. The first average
+motivates $s_t=0.241$. Observed records can already include strategic
+roster decisions, so this benchmark does not identify strength absent
+tanking. The actual top-pick group is a separate descriptive comparison.
+
+\section{A complete baseline calculation}
+Competing has per-game win probability 0.241 and tanking has probability
+0.1205. Expected season wins are therefore
+\[
+\mathbb E[W_t\mid 0]=82(0.241)=19.762,\qquad
+\mathbb E[W_t\mid 1]=82(0.1205)=9.881.
+\]
+The current utility cost of tanking is $C_t=9.881$.
+Averaging over the possible records and picks gives expected draft rewards
+of 14.043697 under competing and 14.844001 under tanking, measured in
+four-season player Win Shares. Thus $G_t=0.800303$.
+
+The product of the future discount and conversion is
+$\lambda\eta=0.90(0.50)=0.45$. The discounted draft benefit of tanking
+is $0.45(0.800303)=0.360136$ utility units. The action difference is
+\[
+\Delta U_t^{2019}=-9.881+0.360136=-9.520864.
+\]
+Competing is preferred because the expected draft benefit offsets only
+a small part of the current utility loss.
+
+The total action values are 26.081664 for competing and 16.560800 for
+tanking. These are constructed utility values combining current wins and
+discounted player reward. They should not be interpreted as predicted
+season wins.
+
+\section{How the parameter groups work}
+A parameter group is a collection of comparisons using the same full-season
+standings environment. The runner changes only the parameters listed in
+a group. All other parameters retain their saved baseline values. Where
+a group lists two parameters, every value of one is paired with every
+value of the other.
+
+There is one baseline case, eight tanking-effect cases, sixteen
+strength cases, and twenty-four future-reward-weight cases, giving 49
+rows in \texttt{action\_comparison.csv}. Some combinations repeat across
+groups, which helps read each group on its own. The groups are not a
+single exhaustive grid across all parameters.
+
+\subsection{Varying the tanking effect $\tau$}
+The first group holds $s_t=0.241$, $\lambda=0.90$, and $\eta=0.50$
+fixed while changing the assumed reduction in win probability.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$\tau$ & Current utility lost $C_t$ & Draft gain $G_t$ & $\Delta U_t^{2019}$\\
+\midrule
+0.00 & 0.000 & 0.000 & 0.000\\
+0.05 & 0.988 & 0.209 & $-0.894$\\
+0.10 & 1.976 & 0.380 & $-1.805$\\
+0.20 & 3.952 & 0.611 & $-3.677$\\
+0.30 & 5.929 & 0.731 & $-5.600$\\
+0.40 & 7.905 & 0.782 & $-7.553$\\
+0.50 & 9.881 & 0.800 & $-9.521$\\
+0.60 & 11.857 & 0.805 & $-11.495$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Current wins lost increase linearly with $\tau$. The draft benefit grows
+much more slowly and approaches a limit. Once the team is already very
+likely to have one of the worst records, additional losses have little
+scope to improve the pick distribution further. Therefore a larger
+reduction in win probability does not necessarily make tanking attractive.
+In these cases it makes the utility difference more negative.
+
+\subsection{Varying competitive strength $s_t$}
+The second group asks whether conclusions change for a weaker or stronger
+team. It combines four strengths with four tanking effects. The following
+table reports $\Delta U_t^{2019}$; each negative entry favors competing.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$s_t$ & $\tau=0.10$ & $\tau=0.20$ & $\tau=0.40$ & $\tau=0.50$\\
+\midrule
+0.150 & $-1.222$ & $-2.448$ & $-4.906$ & $-6.136$\\
+0.200 & $-1.582$ & $-3.190$ & $-6.450$ & $-8.088$\\
+0.241 & $-1.805$ & $-3.677$ & $-7.553$ & $-9.521$\\
+0.300 & $-2.096$ & $-4.254$ & $-8.874$ & $-11.294$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A stronger team loses more expected wins for the same proportional
+reduction $\tau$, because the reduction is applied to a larger starting
+win probability. It can also gain more draft value by falling in the
+standings. Both effects enter the calculation. In this fixed environment,
+competing is preferred in every strength case tested.
+
+\subsection{Varying future reward conversion $\eta$}
+The third group holds $s_t=0.241$ and $\lambda=0.90$ fixed and varies
+how many utility units the team assigns to a player Win Share. Larger
+$\eta$ increases the importance of the draft gain. This range is a
+sensitivity assumption rather than an empirically calibrated estimate.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$\eta$ & $\tau=0.10$ & $\tau=0.20$ & $\tau=0.40$ & $\tau=0.50$\\
+\midrule
+0.00 & $-1.976$ & $-3.952$ & $-7.905$ & $-9.881$\\
+0.25 & $-1.891$ & $-3.815$ & $-7.729$ & $-9.701$\\
+0.50 & $-1.805$ & $-3.677$ & $-7.553$ & $-9.521$\\
+1.00 & $-1.635$ & $-3.402$ & $-7.201$ & $-9.161$\\
+2.00 & $-1.293$ & $-2.853$ & $-6.496$ & $-8.440$\\
+4.00 & $-0.610$ & $-1.753$ & $-5.088$ & $-7.000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The differences move toward zero as future reward receives more weight.
+Competing remains preferred within this range. For a positive draft gain,
+we can derive a conversion value at which the two actions would tie:
+\[
+\eta^*=\frac{C_t}{\lambda G_t}.
+\]
+The symbol $\eta^*$ means the break-even utility per player Win Share,
+conditional on all other inputs. This follows by setting
+$-C_t+\lambda\eta G_t=0$. For example, when $\tau=0.10$,
+$\eta^*\approx1.9762/(0.90\cdot0.379600)\approx5.785$.
+That is beyond the maximum value of four used in this group's grid.
+It is a threshold implied by the assumed utility formula, not evidence
+that teams actually assign that weight.
+
+The runner holds $\lambda$ fixed because it enters this approximation
+only through the product $\lambda\eta$. Varying both independently
+would often repeat the same effective future reward weight. A richer
+model that discounts each career season separately could distinguish
+these effects more clearly.
+
+\section{How to reproduce and read the output}
+From the repository root, run
 \begin{verbatim}
-python3 level1/src/aggregate_data.py
 python3 level1/src/run_level1.py
-python3 level1/src/sensitivity.py
-python3 level1/src/plot_sensitivity.py
 \end{verbatim}
-The raw data snapshots are already present. The separate fetch script can
-download them again if needed.
+This reads \texttt{level1/config/model\_parameters.json}, rebuilds the
+historical inputs from the downloaded snapshots, and evaluates all cases.
+No interactive parameter input is required. Edit the baseline and the
+lists in \texttt{parameter\_groups} to change the run design.
+
+Each run creates a separate dated folder in \texttt{level1/results/}.
+Open that folder rather than the older CSV files directly under
+\texttt{level1/results/}. The saved tables have the following purposes:
+\begin{description}
+\item[\texttt{parameters.json}] Records the exact baseline, standings,
+horizon, and group definitions for the run.
+\item[\texttt{action\_comparison.csv}] Has one row per case. The
+columns \texttt{current\_utility\_lost} and \texttt{draft\_reward\_gain}
+represent $C_t$ and $G_t$. The column
+\texttt{difference\_tank\_minus\_compete} is $\Delta U_t^{2019}$.
+\item[\texttt{action\_values.csv}] Has one row for each action in each
+case. It reports expected wins, revenue, current utility, draft reward,
+discounted draft contribution, and total action value.
+\item[\texttt{win\_distribution.csv}] Reports each possible $W_t$ and
+its probability for each action and case.
+\item[\texttt{pick\_distribution.csv}] Reports each possible $P_t$,
+its probability, and its empirical value $d_p$.
+\item[\texttt{draft\_pick\_values.csv}] Records the pick-value estimates
+and observation counts used in the run.
+\item[\texttt{lottery\_probabilities\_2019.csv}] Records the lottery
+rank-by-pick probability input used in the run.
+\end{description}
+The identifier \texttt{case\_id} links probability rows with the parameter
+and action tables. Two actions appear for each case. The source functions
+are in \texttt{level1/src/aggregate\_data.py},
+\texttt{level1/src/model.py}, and \texttt{level1/src/run\_level1.py}.
+
+\section{What the results establish and what remains}
+The saved outputs show a consistent preference for competing under the
+specified fixed standings and tested parameter groups, with indifference
+when tanking does not change win probability. The arithmetic shows why.
+Current utility falls substantially, while the improvement in expected
+player production is comparatively small after scaling and discounting.
+
+This is a statement about expected utility in the specified model.
+Other teams have no strategic choices here. A dominant strategy requires
+checking an action against every possible opponent action, and a Nash
+equilibrium requires that no player gains by switching alone. Those
+claims require the two-team strategic extension.
+
+The next Level 1 refinements should be chosen for their effect on this
+comparison:
+\begin{enumerate}
+\item Justify the ranges of $\tau$ and $\eta$ with evidence or report
+them explicitly as assumed sensitivity ranges. The current grid is
+illustrative and does not provide statistical confidence intervals.
+\item Review the fixed standings and tie approximation. Real historical
+standings can supply alternative environments. A full schedule model
+would ensure each game produces one win and one loss across the league.
+\item Decide whether four-season aggregate reward is sufficient for the
+project. Separately discounting annual production would match the timing
+of future contributions more closely. The conversion from player
+production to team utility remains a separate assumption.
+\item Review whether postseason utility or a small revenue weight should
+be included. Their omission can matter for incentives, particularly for
+teams with meaningful playoff prospects.
+\item Once these choices are clear, add a second strategic team and
+calculate each team's payoff for the four compete/tank action profiles.
+\end{enumerate}
 
 \end{document}

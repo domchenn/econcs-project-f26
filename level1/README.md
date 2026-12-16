@@ -1,104 +1,111 @@
-# Level 1 — One strategic team
+# Level 1 — one strategic team
 
-This directory contains the new analysis. The original project files remain
-read-only inputs. Python 3's standard library is sufficient to run Level 1.
-
-## Run from the repository root
+Run the complete analysis from the repository root:
 
 ```bash
-python3 level1/src/fetch_data.py       # optional when raw snapshots are present
-python3 level1/src/aggregate_data.py
 python3 level1/src/run_level1.py
-python3 level1/src/sensitivity.py
-python3 level1/src/plot_sensitivity.py
 ```
 
-The fetch step requires internet access. All other steps use local files.
-Generated files are written inside `level1/`.
+The runner prepares data from local raw snapshots, evaluates competing and
+tanking for the saved baseline and each parameter group, and saves results
+in a new folder inside `level1/results/`. It needs Python's standard library.
+If raw data are absent, first run `python3 level1/src/fetch_data.py`.
 
-## Data and provenance
+## Model and notation
 
-* `data/raw/manifest.json` records pinned GitHub commits, URLs and SHA-256
-  checksums for the game log, lottery records, draft history and player stats.
-* `data/official_2026.csv` supplements the lottery history with the NBA's
-  [2026 tiebreaker records](https://pr.nba.com/2026-nba-draft-tiebreakers/)
-  and [lottery results](https://pr.nba.com/2026-nba-draft-lottery-results/).
-* `data/processed/historical_standings.csv` contains 30 teams per year for
-  2019–2026. The game source labels some Play-In and NBA Cup finals as
-  regular season. `aggregate_data.py` applies season end dates and excludes
-  Cup finals to reconstruct regular-season records. Shortened seasons use
-  actual games played. The top-pick records are checked against these standings.
-* `historical_weak_teams.csv` and `weak_team_summary.csv` contain the two
-  historical groups. The bottom three are selected by winning percentage,
-  with team ID breaking ties. The top-pick group uses the team whose record
-  the pick represents. These are descriptive benchmarks for observed wins.
-* `historical_draft_values.csv` contains each player's first four seasons of
-  Win Shares. Missing NBA seasons count as zero. Aggregate team rows prevent
-  double counting traded players. The first 16 pick means are checked against
-  the original project's `results/draft_pick_values.csv`.
-* `draft_values_30.csv` extends the first-round values through pick 30 so a
-  team that leaves the lottery still has a reward. Older drafts can lack
-  later picks, so each mean uses its available observations. For the extension,
-  the isotonic curve pools adjacent increases while keeping the original first
-  16 values fixed.
-* `draft_value_bootstrap.csv` contains 10,000 resampled draft-cohort means.
-  The seed is 42. The Python generator differs from the original project's
-  NumPy generator. The draws preserve dependence between picks in a cohort.
-* `lottery_probabilities.csv` and `lottery_rewards.csv` reorganize the existing
-  project's exact probability matrices and reward tables. The 2027 rows are
-  conditional on the original model's floor enforcement and absence of
-  binding historical restrictions.
+The notation for current-season outcomes follows `FinalProjectWriteup.tex`.
+The action indicator a_t equals 0 for competing and 1 for tanking. Strength
+s_t is the per-game win probability when competing. The proportional tanking
+reduction is tau. Thus p_t(s_t,a_t) = s_t(1 - tau*a_t).
 
-The game log and lottery file are community datasets. The latter can contain
-inconsistent labels or records outside the top three. Only the top-three
-records are used, and they are checked against the reconstructed standings.
-The 2026 supplement records the original franchises for the top three picks.
+W_t is total season wins, the sum of the independent game indicators
+Y_{t,g}. The code sums its Binomial(82,p_t) distribution. Fixed other-team
+records determine standings and eligibility for the 2019 lottery. The target
+is averaged uniformly over tied positions. Other tied teams keep a fixed
+label order. Teams outside the lottery receive a record-ordered pick.
 
-## Model
+P_t is the random pick received. d_p is estimated mean player Win Shares
+at pick p over the selected career horizon. `draft_value_seasons` chooses
+1 or 4 seasons after the draft, with 4 as the default. Missing NBA seasons
+count as zero. Traded-player aggregate rows avoid double counting. The sample
+uses draft classes 2000–2022. Pick values are not normalized.
 
-The configuration in `config/scenarios.json` contains synthetic fixed records
-for the other 29 teams. A scenario specifies wins so far, games remaining and
-the target team's competitive strength `s`. Actions are `C = 0` and `T = 1`.
+The expected draft reward for an action is
 
 ```text
-p(s,a) = s(1 - tau*a)
-W = wins_so_far + Binomial(games_remaining, p(s,a))
-U^M(a) = E[W|a] + lambda * eta * E[D_M|a]
-Delta U_M = U^M(T) - U^M(C)
+E[d_{P_t} | s_t,a_t] = sum over picks p of Pr(P_t=p | s_t,a_t) * d_p.
 ```
 
-`D_M` is four-year player Win Shares as a draft reward proxy. `eta` converts
-that proxy to win-equivalent utility. `lambda` discounts the aggregate future
-reward once. The model sums over every possible win total and averages over
-target-team ties. `critical_lambda` is the break-even discount factor when
-the draft gain and `eta` are positive. It may exceed one.
+The pick probabilities average over season wins, ties and lottery outcomes.
+The reward is measured in player Win Shares. eta converts it into team
+utility units. A player statistic does not directly estimate additional
+wins caused for the drafting team.
 
-The 2019 scenario assumes conference seeds 1–8 qualify for the playoffs.
-The 2027 scenario fixes the loser of each 7/8 Play-In game to seed 8. Other
-teams' tied records use a stable team ID order and the target is inserted
-uniformly among its ties. This is an approximation to official tie handling.
-The same underlying standings are used for both mechanisms. Outcomes outside
-the lottery use the inverse record order of the other first-round picks.
+Current utility follows the foundation writeup:
 
-The fixed standings, postseason outcomes, and win probabilities are scenario
-assumptions. The model omits postseason utility, second-round picks, trades,
-and discipline. It does not enforce league-wide game accounting as the
-target's record changes. The 2027 historical restrictions are nonbinding.
-The conversion and discount parameters are illustrative and need sensitivity
-analysis. Level 1 identifies the preferred action in a fixed environment.
-Dominance and Nash equilibrium require the strategic opponents in Level 2.
+```text
+R_t = r_0 + gamma_s*s_t + gamma_w*(W_t/82)
+u_t = alpha*W_t + beta*R_t
+```
 
-## Outputs
+R_t is a revenue index. r_0 is its baseline, gamma_s weights roster strength,
+and gamma_w weights realized win rate. alpha weights wins and beta weights
+revenue. The saved setting beta=0 excludes revenue from current utility.
 
-* `results/win_distributions.csv` and `eligibility_by_wins.csv` show the path
-  from wins to eligibility and rewards.
-* `results/action_comparison.csv` gives the two utilities and break-even factor.
-* `results/mechanism_comparison.csv` compares the change in `Delta U`.
-* `results/sensitivity_results.csv` varies strength, tanking effect, discount,
-  conversion and valuation specification.
-* `results/bootstrap_summary.csv` gives percentile intervals and the fraction
-  of cohort draws favoring each action at baseline parameters. These fractions
-  describe sensitivity to historical valuation estimates.
-* `figures/utility_difference.pdf` and `preferred_action.pdf` show the strength
-  and tanking-effect grid at the baseline preference parameters. SVG versions
-  are also generated.
+For Level 1, the conditional action value is
+
+```text
+E[u_t | s_t,a_t] + lambda*eta*E[d_{P_t} | s_t,a_t].
+```
+
+lambda discounts the aggregate future reward once. This is the simplified
+future-reward approximation described in the remaining-analysis plan of the
+foundation writeup. It does not solve the complete recursive V_t function
+or the next-season strength transition. q(P_t) remains the foundation
+writeup's normalized rookie contribution used for a possible strength
+transition. d_p names the empirical player-value measure used here.
+
+## Parameter groups
+
+Edit `config/model_parameters.json` to change the baseline or the groups.
+The runner preserves all baseline parameters except those listed in a group.
+Multiple lists in a group generate every combination of their values.
+
+* `tanking_effect` varies tau across 0, .05, .10, .20, .30, .40, .50, .60.
+  This asks how much sacrificing win probability changes incentives.
+* `team_strength` pairs s_t values .15, .20, .241, .30 with tau values
+  .10, .20, .40, .50. This checks how the result depends on baseline strength.
+* `future_reward_weight` pairs eta values 0, .25, .50, 1, 2, 4 with those
+  four tau values. eta is utility per player Win Share and can exceed 1.
+  This checks how strongly a team must value future player production.
+
+The baseline plus these groups produce 49 parameter cases. Some cases
+repeat across groups to support comparisons within each group. lambda
+stays at the saved baseline because lambda and eta enter only as their
+product in this approximation. Varying eta covers changes to that combined
+future-reward weight. These grid values are illustrative sensitivity choices.
+
+## Reading results
+
+Open the newest dated folder in `level1/results/`.
+
+* `parameters.json` records the baseline and group definitions for the run.
+* `action_comparison.csv` has one row per case. `current_utility_lost` is
+  competing's current utility minus tanking's. `draft_reward_gain` is
+  tanking's expected draft reward minus competing's, in player Win Shares.
+  `difference_tank_minus_compete` combines the two after conversion and
+  discounting. Positive favors tanking, negative favors competing.
+* `action_values.csv` gives expected wins, revenue index, current utility,
+  expected draft reward and total value for each action.
+* `win_distribution.csv` and `pick_distribution.csv` contain the underlying
+  probabilities. `case_id` links these rows to the parameter tables.
+* `draft_pick_values.csv` records d_p for every first-round pick.
+* `lottery_probabilities_2019.csv` records the lottery input used in that run.
+
+Historical benchmarks are prepared separately in `data/processed/`. The
+observed bottom-three mean win rate motivates s_t=.241. It does not identify
+strength absent tanking. The game-log reconstruction and source manifest
+are documented in `src/aggregate_data.py` and `data/raw/manifest.json`.
+
+The model finds a preferred action in a fixed environment. A dominant
+strategy or a Nash equilibrium requires opponents with strategic choices.

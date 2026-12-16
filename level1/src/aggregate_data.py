@@ -6,7 +6,6 @@ are read as reference data. Run fetch_data.py first if raw files are absent.
 
 import csv
 import math
-import random
 from collections import defaultdict
 from pathlib import Path
 
@@ -88,7 +87,7 @@ def historical_benchmarks():
     rows = []
     # Select the three weakest records from all 30 teams. Team IDs give a
     # deterministic order when records tie, which can affect membership.
-    for year in range(2019, 2027):
+    for year in range(2019, 2026 + 1):
         ordered = sorted((r for r in standings if r["year"] == year),
                          key=lambda r: (r["win_rate"], r["team"]))
         for position, entry in enumerate(ordered[:3], 1):
@@ -118,7 +117,7 @@ def historical_benchmarks():
 
     keys = {(r["year"], r["group"], r["position"]) for r in rows}
     # Require all three positions for both groups in each of the eight years.
-    expected = {(y, g, p) for y in range(2019, 2027)
+    expected = {(y, g, p) for y in range(2019, 2026 + 1)
                 for g in ("bottom_three", "top_pick") for p in range(1, 4)}
     if len(keys) != len(rows) or keys != expected:
         raise ValueError("Historical benchmark records are incomplete or duplicated")
@@ -148,8 +147,15 @@ def historical_benchmarks():
     return summary
 
 
-def draft_values():
-    """Reconstruct four-year player values and cohort bootstrap from raw data."""
+def draft_values(horizon=4):
+    """Estimate d_p as mean player Win Shares over horizon career seasons.
+
+    horizon=1 measures rookie-season production. horizon=4 measures the
+    first four seasons after the draft. Missing NBA seasons contribute zero.
+    The statistic is player production, not a causal increase in team wins.
+    """
+    if horizon not in (1, 4):
+        raise ValueError("draft_value_seasons must be 1 or 4")
     seasons = defaultdict(list)
     for row in read_csv(RAW / "player_advanced.csv"):
         if row["lg"] == "NBA":
@@ -169,8 +175,8 @@ def draft_values():
             raise ValueError(f"Duplicate team records for {player}, {year}")
         return sum(float(r["ws"]) for r in records)
 
-    cohorts = {}
     player_rows = []
+    observed_draft_picks = set()
     for row in read_csv(RAW / "draft_history.csv"):
         if row["lg"] != "NBA":
             continue
@@ -181,130 +187,57 @@ def draft_values():
         if not 1 <= pick <= 30:
             continue
         key = (year, pick)
-        if key in cohorts:
+        if key in observed_draft_picks:
             raise ValueError(f"Duplicate draft position {key}")
-        values = [season_ws(row["player_id"], year + k) for k in range(1, 5)]
-        cohorts[key] = sum(values)
+        observed_draft_picks.add(key)
+        # Each season is measured after the draft year. Aggregate rows
+        # prevent counting a traded player's production more than once.
+        total_ws = sum(season_ws(row["player_id"], year + k)
+                       for k in range(1, horizon + 1))
         player_rows.append(dict(year=year, pick=pick, player_id=row["player_id"],
-                                ws_1=values[0], ws_2=values[1], ws_3=values[2],
-                                ws_4=values[3], four_year_ws=sum(values)))
-    if any((year, pick) not in cohorts for year in range(2000, 2023)
-           for pick in range(1, 17)):
-        raise ValueError("Expected 23 complete draft cohorts for picks 1–16")
+                                career_seasons=horizon, player_ws=total_ws))
     write_csv("historical_draft_values.csv",
-              ["year", "pick", "player_id", "ws_1", "ws_2", "ws_3", "ws_4", "four_year_ws"],
+              ["year", "pick", "player_id", "career_seasons", "player_ws"],
               sorted(player_rows, key=lambda r: (r["year"], r["pick"])))
 
-    # Check the reconstructed means against the already published estimates.
-    reference = {int(r["Pick"]): float(r["Empirical_Mean"])
-                 for r in read_csv(REPO / "results" / "draft_pick_values.csv")}
-    for pick in range(1, 17):
-        mean = sum(cohorts[y, pick] for y in range(2000, 2023)) / 23
-        if not math.isclose(mean, reference[pick], abs_tol=1e-6):
-            raise ValueError(f"Reconstructed mean differs for pick {pick}: {mean}")
-
-    # Nonlottery finishes need values too. Some older drafts lack pick 30,
-    # so each additional position uses its available observations.
-    reference_rows = {int(r["Pick"]): r for r in read_csv(REPO / "results" / "draft_pick_values.csv")}
-    extended = []
+    # d_p is the historical mean for pick p in player Win Shares.
+    pick_rows = []
     for pick in range(1, 31):
-        observations = [(y, cohorts[y, pick]) for y in range(2000, 2023) if (y, pick) in cohorts]
+        observations = [row["player_ws"] for row in player_rows if row["pick"] == pick]
         if not observations:
-            raise ValueError(f"No historical observations for pick {pick}")
-        mean = sum(v for _, v in observations) / len(observations)
-        early = [v for y, v in observations if y <= 2010]
-        modern = [v for y, v in observations if y >= 2011]
-        if pick <= 16:
-            iso = float(reference_rows[pick]["Isotonic_Value"])
-        else:
-            iso = mean
-        extended.append(dict(pick=pick, observations=len(observations), empirical=mean,
-                             early_era=sum(early)/len(early), modern_era=sum(modern)/len(modern),
-                             isotonic=iso))
-
-    # Pool adjacent increasing blocks in the extension. Keep the published
-    # first 16 isotonic values fixed and cap the extension at pick 16.
-    ceiling = extended[15]["isotonic"]
-    blocks = []
-    for row in extended[16:]:
-        blocks.append([min(ceiling, row["empirical"]), 1])
-        while len(blocks) > 1 and blocks[-2][0] > blocks[-1][0]:
-            right, left = blocks.pop(), blocks.pop()
-            n = left[1] + right[1]
-            blocks.append([(left[0]*left[1] + right[0]*right[1])/n, n])
-    fitted = [value for value, count in blocks for _ in range(count)]
-    for row, value in zip(extended[16:], fitted):
-        row["isotonic"] = value
-    write_csv("draft_values_30.csv", ["pick", "observations", "empirical", "early_era",
-                                      "modern_era", "isotonic"], extended)
-
-    # Resample whole years to preserve dependence across picks. The Python
-    # random generator gives a new reproducible set of draws with the same
-    # bootstrap method as the original NumPy implementation.
-    rng = random.Random(42)
-    fields = [f"Pick_{p}" for p in range(1, 31)]
-    with (PROCESSED / "draft_value_bootstrap.csv").open("w", newline="", encoding="utf-8") as file:
-        writer = csv.writer(file)
-        writer.writerow(fields)
-        for _ in range(10000):
-            years = rng.choices(range(2000, 2023), k=23)
-            # Missing historical picks are omitted from that pick's mean.
-            writer.writerow([sum(cohorts[y, p] for y in years if (y, p) in cohorts) /
-                             sum((y, p) in cohorts for y in years)
-                             for p in range(1, 31)])
+            raise ValueError(f"No observations for pick {pick}")
+        pick_rows.append({"pick": pick, "observations": len(observations),
+                          "career_seasons": horizon,
+                          "d_p": sum(observations) / len(observations)})
+    write_csv("draft_pick_values.csv",
+              ["pick", "observations", "career_seasons", "d_p"], pick_rows)
 
 
 def lottery_inputs():
-    """Create a readable table of the existing mechanism rewards."""
-    rows = []
-    for mechanism in (2019, 2027):
-        for entry in read_csv(REPO / "results" / f"expected_draft_values_{mechanism}.csv"):
-            position = int(entry["Position"])
-            if mechanism == 2019:
-                state = f"record_rank_{position}"
-            elif position <= 3:
-                state = "bottom_three"
-            elif position <= 10:
-                state = "other_non_play_in"
-            elif position <= 14:
-                state = "play_in_9_10"
-            else:
-                state = "play_in_7_8_loser"
-            rows.append(dict(mechanism=mechanism, position=position, state=state,
-                             empirical=entry["Empirical"], early_era=entry["Early_Era"],
-                             modern_era=entry["Modern_Era"], isotonic=entry["Isotonic"],
-                             ci_lower=entry["CI_Lower"], ci_upper=entry["CI_Upper"]))
-    write_csv("lottery_rewards.csv", ["mechanism", "position", "state", "empirical",
-                                      "early_era", "modern_era", "isotonic",
-                                      "ci_lower", "ci_upper"], rows)
-
-    # Preserve the complete pick distributions in long form for later analysis.
+    """Prepare the 2019 rank-by-pick probability matrix for Level 1."""
+    matrix = read_csv(REPO / "results" / "lottery_2019_exact.csv")
+    if len(matrix) != 14:
+        raise ValueError("The 2019 lottery input must contain 14 rank rows")
     probabilities = []
-    for mechanism, count in ((2019, 14), (2027, 16)):
-        matrix = read_csv(REPO / "results" / f"lottery_{mechanism}_exact.csv")
-        if len(matrix) != count:
-            raise ValueError(f"Unexpected {mechanism} lottery size")
-        for position, row in enumerate(matrix, 1):
-            probs = [float(row[f"Pick_{p}"]) for p in range(1, count + 1)]
-            if not math.isclose(sum(probs), 1, abs_tol=1e-6):
-                raise ValueError(f"Invalid probability row {mechanism}, {position}")
-            for pick, probability in enumerate(probs, 1):
-                probabilities.append(dict(mechanism=mechanism, position=position,
-                                          pick=pick, probability=probability))
-    write_csv("lottery_probabilities.csv", ["mechanism", "position", "pick", "probability"],
-              probabilities)
-    write_csv("draft_pick_values.csv", list(read_csv(REPO / "results" / "draft_pick_values.csv")[0]),
-              read_csv(REPO / "results" / "draft_pick_values.csv"))
+    for rank, row in enumerate(matrix, start=1):
+        values = [float(row[f"Pick_{pick}"]) for pick in range(1, 15)]
+        if not math.isclose(sum(values), 1.0, abs_tol=1e-6):
+            raise ValueError(f"Pick probabilities for lottery rank {rank} do not sum to one")
+        for pick, probability in enumerate(values, start=1):
+            probabilities.append({"lottery_rank": rank, "pick": pick,
+                                  "probability": probability})
+    write_csv("lottery_probabilities_2019.csv",
+              ["lottery_rank", "pick", "probability"], probabilities)
 
 
-def main():
+def main(horizon=4):
     PROCESSED.mkdir(parents=True, exist_ok=True)
     summary = historical_benchmarks()
-    draft_values()
+    draft_values(horizon)
     lottery_inputs()
     for row in summary:
         print(f"{row['group']}: {row['mean_win_rate']:.4f} ({row['observations']} records)")
-    print(f"Prepared inputs in {PROCESSED}")
+    print(f"Prepared historical benchmarks and Level 1 inputs in {PROCESSED}")
 
 
 if __name__ == "__main__":

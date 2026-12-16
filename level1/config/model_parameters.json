@@ -1,0 +1,119 @@
+{
+  "description": "One team at the start of an 82-game season. Edit the parameters before running Level 1.",
+  "season": {
+    "games_in_season": 82,
+    "wins_so_far": 0,
+    "games_remaining": 82
+  },
+  "parameters": {
+    "s_t": 0.241,
+    "tau": 0.5,
+    "lambda": 0.9,
+    "eta": 0.5,
+    "alpha": 1.0,
+    "beta": 0.0,
+    "r_0": 0.0,
+    "gamma_s": 0.0,
+    "gamma_w": 0.0
+  },
+  "target_conference": "East",
+  "playoff_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "other_team_wins": {
+    "East": [
+      59,
+      55,
+      50,
+      48,
+      45,
+      42,
+      40,
+      39,
+      37,
+      33,
+      29,
+      25,
+      22,
+      19
+    ],
+    "West": [
+      62,
+      56,
+      51,
+      49,
+      46,
+      43,
+      41,
+      40,
+      38,
+      34,
+      30,
+      26,
+      23,
+      20,
+      16
+    ]
+  },
+  "draft_value_seasons": 4,
+  "parameter_groups": [
+    {
+      "name": "tanking_effect",
+      "vary": {
+        "tau": [
+          0,
+          0.05,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6
+        ]
+      }
+    },
+    {
+      "name": "team_strength",
+      "vary": {
+        "s_t": [
+          0.15,
+          0.2,
+          0.241,
+          0.3
+        ],
+        "tau": [
+          0.1,
+          0.2,
+          0.4,
+          0.5
+        ]
+      }
+    },
+    {
+      "name": "future_reward_weight",
+      "vary": {
+        "eta": [
+          0,
+          0.25,
+          0.5,
+          1,
+          2,
+          4
+        ],
+        "tau": [
+          0.1,
+          0.2,
+          0.4,
+          0.5
+        ]
+      }
+    }
+  ]
+}
