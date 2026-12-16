@@ -85,6 +85,5 @@ fig.text(.08,.025,'Top: Western Conference ordered by projected wins, not a real
          'Bottom: pick probabilities averaged over all modeled season and Play-In outcomes, not a single lottery draw.',
          fontsize=9, color='#485463')
 fig.subplots_adjust(left=.08,right=.98,top=.88,bottom=.12,wspace=.25,hspace=.45)
-for suffix in ('png','pdf'):
-    fig.savefig(ROOT/f'figures/season/warriors_standings_and_draft.{suffix}', dpi=180, facecolor='white')
+fig.savefig(ROOT/'figures/season/warriors_standings_and_draft.pdf', dpi=180, facecolor='white')
 print(json.dumps(outlooks, indent=2))

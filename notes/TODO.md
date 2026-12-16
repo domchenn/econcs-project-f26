@@ -19,8 +19,8 @@ until Dominic explicitly asks. Historical single-game work is a separate model.
 - [x] Calculate playoff probabilities, all 30 pick probabilities and draft rewards.
 - [x] Calculate break-even eta and illustrative utility comparisons.
 - [x] Explain the 72.9% playoff calculation and assumptions.
-- [x] Generate full pick-distribution plots (PDF and PNG).
-- [x] Generate projected-standings and draft-outlook plots (PDF and PNG).
+- [x] Generate full pick-distribution plots (PDF).
+- [x] Generate projected-standings and draft-outlook plots (PDF).
 - [x] Document sources, input hashes, validation and limitations in note 06.
 
 ## Team-Strength One-Team Base Model — Completed
@@ -29,7 +29,7 @@ until Dominic explicitly asks. Historical single-game work is a separate model.
 - [x] Export all 12 payoff comparisons and underlying pick distributions.
 - [x] Validate thresholds and reproduce the Warriors case at 43 wins.
 - [x] Document changing implied tau and the small action difference at 25 wins/p_T=.30.
-- [x] Generate playoff-probability and break-even-threshold plots (PDF and PNG).
+- [x] Generate playoff-probability and break-even-threshold plots (PDF).
 - [x] Document results and conditional interpretation in note 07.
 
 ## Current Writeup and Review

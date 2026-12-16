@@ -195,8 +195,8 @@ Inputs and their hashes are recorded in `data/processed/season/provenance.json`.
 - `results/season/projected_standings.csv`: ranking-at-mean illustrations.
 - `results/season/draft_outlook.csv`: mean picks, modal picks and rewards.
 - `results/season/validation.json`: numerical checks.
-- `figures/season/warriors_pick_distributions.pdf` and `.png`.
-- `figures/season/warriors_standings_and_draft.pdf` and `.png`.
+- `figures/season/warriors_pick_distributions.pdf`.
+- `figures/season/warriors_standings_and_draft.pdf`.
 
 Copy the figure PDFs into the Overleaf figures folder when needed. The current
 Overleaf writeup is separate from the older LaTeX foundation files in this repo.

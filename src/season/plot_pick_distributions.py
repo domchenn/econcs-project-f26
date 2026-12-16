@@ -50,6 +50,5 @@ fig.text(.08, .025, 'Assumed tanking scenarios; other 29 teams fixed at preseaso
 fig.subplots_adjust(left=.08, right=.98, top=.89, bottom=.11, hspace=.42)
 output = ROOT/'figures/season'
 output.mkdir(exist_ok=True)
-for suffix in ('png', 'pdf'):
-    fig.savefig(output/f'warriors_pick_distributions.{suffix}', dpi=180, facecolor='white')
-print(output/'warriors_pick_distributions.png')
+fig.savefig(output/'warriors_pick_distributions.pdf', dpi=180, facecolor='white')
+print(output/'warriors_pick_distributions.pdf')

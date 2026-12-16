@@ -92,7 +92,7 @@ python3 -m src.season.run_strength_sensitivity
 - `results/season/strength_pick_distributions.csv`: full pick exposures per comparison.
 - `results/season/strength_summary.md`: generated readable table.
 - `results/season/strength_validation.json`: check report.
-- `figures/season/team_strength_sensitivity.pdf` and `.png`: competing playoff
+- `figures/season/team_strength_sensitivity.pdf`: competing playoff
   probabilities and a heatmap of the twelve break-even weights.
 
 Generate the figure after the computation:

@@ -41,7 +41,7 @@ python3 -m src.season.plot_strength_sensitivity
 | `config/season/` | Forecast inputs and assumed sensitivity grids |
 | `data/processed/season/` | Snapshot of the existing 30-pick valuation input and provenance |
 | `results/season/` | Action comparisons, all pick probabilities, standings illustrations and validation reports |
-| `figures/season/` | PDF and PNG figures for the working writeup |
+| `figures/season/` | PDF figures for the working writeup |
 | `notes/06_preseason_season_model.md` | One-team model and Warriors example |
 | `notes/07_team_strength_sensitivity.md` | Twelve hypothetical strength comparisons |
 
@@ -62,5 +62,3 @@ not overwrite `FinalProjectWriteup.tex` or `level1results.tex`.
 - Warriors: [pick distributions](figures/season/warriors_pick_distributions.pdf)
   and [standings and draft outlook](figures/season/warriors_standings_and_draft.pdf).
 - Hypothetical team strengths: [playoff opportunities and break-even weights](figures/season/team_strength_sensitivity.pdf).
-
-PNG previews accompany each PDF in `figures/season/`.

@@ -4,8 +4,8 @@
 
 | Note | Scope | Results and plots |
 |---|---|---|
-| [06: Warriors one-team base model](06_preseason_season_model.md) | Preseason 43-win calibration, assumed p_T values, playoff/draft utility | `results/season/preseason_comparison.csv`; `figures/season/warriors_pick_distributions.*`; `figures/season/warriors_standings_and_draft.*` |
-| [07: Team-strength one-team base model](07_team_strength_sensitivity.md) | Twelve hypothetical comparisons with fixed opponents | `results/season/strength_sensitivity.csv`; `figures/season/team_strength_sensitivity.*` |
+| [06: Warriors one-team base model](06_preseason_season_model.md) | Preseason 43-win calibration, assumed p_T values, playoff/draft utility | `results/season/preseason_comparison.csv`; `figures/season/warriors_pick_distributions.pdf`; `figures/season/warriors_standings_and_draft.pdf` |
+| [07: Team-strength one-team base model](07_team_strength_sensitivity.md) | Twelve hypothetical comparisons with fixed opponents | `results/season/strength_sensitivity.csv`; `figures/season/team_strength_sensitivity.pdf` |
 
 These are the current season-model findings. Their utility is playoff
 probability plus eta times expected draft player WS. Both are one-team

@@ -48,6 +48,5 @@ fig.text(.08,.035,'Tanking is preferred above the threshold; competing below it.
 fig.subplots_adjust(left=.08,right=.95,top=.80,bottom=.23,wspace=.42)
 output=ROOT/'figures/season'
 output.mkdir(parents=True,exist_ok=True)
-for suffix in ('pdf','png'):
-    fig.savefig(output/f'team_strength_sensitivity.{suffix}',dpi=180,facecolor='white')
-print(output/'team_strength_sensitivity.png')
+fig.savefig(output/'team_strength_sensitivity.pdf',dpi=180,facecolor='white')
+print(output/'team_strength_sensitivity.pdf')
