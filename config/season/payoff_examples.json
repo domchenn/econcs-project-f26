@@ -1,0 +1,5 @@
+{
+  "strength_pairs": [[43,43],[35,43]],
+  "eta": 0.10,
+  "description": "Illustrative payoff matrices using the existing same/different conference backgrounds; both teams have tanking probability .20. Strength labels calibrate background win probabilities, not exact season means."
+}

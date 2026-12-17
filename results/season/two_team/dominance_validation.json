@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "team_grid_cases": 3216,
+  "threshold_ranges": 16,
+  "checks": [
+    "payoff differences match saved best responses",
+    "strictly dominant actions appear in every saved pure equilibrium",
+    "range formulas restricted to positive draft gains"
+  ],
+  "payoff_source_sha256": "3fadfb0bd9f992f2ba390711536ef4d52796db97caee57c05c28f4dfe310b1db",
+  "tolerance": 1e-10
+}

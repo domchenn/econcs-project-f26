@@ -1,5 +1,6 @@
 # Remaining Project Tasks
 
+
 ## Current Scope
 
 The completed revised analysis consists of two one-team preseason studies:
@@ -8,8 +9,7 @@ The completed revised analysis consists of two one-team preseason studies:
 2. The hypothetical team-strength base model with 25, 35, 43 and 50 expected competing wins.
 
 Both use the eta-only playoff/draft utility and counterfactual 2019 lottery rules.
-The revised two-team season model has NOT been implemented. Do not start it
-until Dominic explicitly asks. Historical single-game work is a separate model.
+The revised two-team season model is now completed as an additional extension; see note 08. Historical single-game work remains a separate model.
 
 ## Warriors One-Team Base Model — Completed
 
@@ -32,6 +32,18 @@ until Dominic explicitly asks. Historical single-game work is a separate model.
 - [x] Generate playoff-probability and break-even-threshold plots (PDF).
 - [x] Document results and conditional interpretation in note 07.
 
+## Dominant Strategies — Completed
+
+- [x] Classify strict/weak dominance, indifference and opponent-dependent responses.
+- [x] Export both payoff gaps and exact conditional threshold ranges.
+- [x] Generate the dominance plot and explain existing two-team plots in note 09.
+- [ ] Integrate dominant-strategy interpretation into the working writeup.
+
+## Worked Matrices — Completed
+
+- [x] Equal 43/43 and unequal 35/43 examples in both conference settings at eta=.10.
+- [x] Export payoff components, mark best responses and Nash cells, and document in note 10.
+
 ## Current Writeup and Review
 
 - [ ] Incorporate the strength results and its new figure into the working Overleaf draft.
@@ -40,10 +52,18 @@ until Dominic explicitly asks. Historical single-game work is a separate model.
 - [ ] Verify citations and acknowledge assumptions and generative AI assistance.
 - [ ] Keep the final paper within the assignment's page limit.
 
-## Deferred — Await Explicit Instruction
+## Completed Two-Team Extension
 
-- [ ] Revised two-team season model, including shared games and joint standings.
-- [ ] Payoff profiles, best responses and Nash equilibria under the revised utility.
+- [x] Same/different conference cases at all four matched strengths.
+- [x] Four/two shared games with complementary outcomes and joint records.
+- [x] Consistent joint Play-In and lottery exposure.
+- [x] Four payoff profiles, conditional best responses, pure and interior mixed equilibria.
+- [x] Export results, reproduce figures, document assumptions and validation in note 08.
+
+## Remaining Extensions
+
+- [x] Revised two-team season model, including shared games and joint standings.
+- [x] Payoff profiles, best responses and Nash equilibria under the revised utility.
 - [ ] Season-level 2027 mechanism comparison.
 - [ ] Valuation uncertainty, matched-tau experiments and other robustness extensions.
 

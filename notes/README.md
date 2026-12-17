@@ -1,5 +1,6 @@
 # Notes and Current Model Status
 
+
 ## Completed Current One-Team Analysis
 
 | Note | Scope | Results and plots |
@@ -22,12 +23,23 @@ decision problems; neither computes strategic-opponent best responses or equilib
 | [05: Historical single-game model](05_two_team_game.md) | Earlier final-game utility and notation; not the revised two-team season model |
 | [Brain dump](brain_dump.md) | Historical brainstorming, not a completion checklist or settled specification |
 
+## Completed Two-Team Extension
+
+[08: Two-team preseason model](08_two_team_season_model.md) documents same/different
+conference environments, all four strength levels, joint records, best responses,
+pure and interior mixed equilibria, validation and plots. Results are in
+`results/season/two_team/`. The original note 05 remains the historical final-game model.
+
+[09: Dominant strategies and graph interpretation](09_dominant_strategies.md)
+adds payoff-based dominance classifications and explains the threshold and
+pick-distribution figures.
+
+[10: Worked payoff matrices](10_worked_payoff_matrices.md) compares equal-strength
+43/43 and unequal-strength 35/43 pairs in both conference settings, with
+best-response and Nash markers.
+
 ## Pending Work
 
-The revised two-team season model is **not implemented**. Do not start it
-until Dominic explicitly requests it. No season-level two-team equilibria
-or 2027 comparison have been produced under the revised utility.
-
-[TODO.md](TODO.md) is the current checklist. The prior mixed checklist is
-preserved under `archive/` for reference. Existing foundation LaTeX and Level 1
-files describe earlier specifications; the working Overleaf draft is updated separately.
+Season-level 2027 comparisons and additional robustness experiments remain pending.
+[TODO.md](TODO.md) records current status. Existing foundation LaTeX files and the
+working Overleaf draft are maintained separately.

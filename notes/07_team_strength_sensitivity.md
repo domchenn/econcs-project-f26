@@ -1,5 +1,7 @@
 # One-Team Sensitivity to Competitive Strength
 
+> Current update: the revised two-team preseason model is now implemented, alongside both completed one-team studies. See [note 08](08_two_team_season_model.md). Earlier statements below deferring the two-team model describe its previous status. No season-level 2027 comparison is completed.
+
 ## Objective
 
 Broaden the Warriors worked example to hypothetical teams with different

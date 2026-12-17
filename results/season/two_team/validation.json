@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "environments": 8,
+  "action_profiles": 32,
+  "team_outcomes": 64,
+  "equilibrium_grid_cases": 1608,
+  "checks": [
+    "conference counts 15/15",
+    "joint record normalization",
+    "analytic expected wins and covariance -h*q*(1-q)",
+    "conditional and unconditional pick normalization",
+    "16 playoff and 14 lottery teams per postseason outcome",
+    "seed qualification cross-check",
+    "joint playoff state consistency",
+    "same-conference label symmetry and CT/TC reversal",
+    "conditional threshold indifference",
+    "pure equilibria checked against unilateral deviations",
+    "interior mixed indifference"
+  ],
+  "limitations": [
+    "fixed opponent projections",
+    "approximate lottery tie treatment",
+    "assumed matchup and tanking effects",
+    "equal eta grid only; boundary mixed continua not enumerated",
+    "conditional on raw historical WS values"
+  ]
+}

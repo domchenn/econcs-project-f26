@@ -1,5 +1,7 @@
 # Notes
 
+> Current update: the revised two-team preseason model is now implemented, alongside both completed one-team studies. See [note 08](08_two_team_season_model.md). Earlier statements below deferring the two-team model describe its previous status. No season-level 2027 comparison is completed.
+
 Historical brainstorming and proposed extensions, not the current model
 specification or completion record. The completed work is the Warriors
 one-team base model and hypothetical team-strength one-team base model;

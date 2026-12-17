@@ -1,0 +1,5 @@
+case,pure_equilibria,interior_mixed_A_competes,interior_mixed_B_competes
+same_A43_B43,CC,,
+same_A35_B43,TC,,
+different_A43_B43,CT,,
+different_A35_B43,TT,,

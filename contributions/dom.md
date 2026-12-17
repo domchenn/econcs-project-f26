@@ -1,12 +1,12 @@
 # Dominic Chen — Individual Contributions
 
+
 ## Current Model Status
 
 Completed revised season work: the Warriors one-team preseason base model
 and the hypothetical team-strength one-team base model, including results,
-plots and notes. The revised two-team season game is not implemented and
-will begin only when explicitly requested. Contributions below concerning
-two-team equilibria refer to the earlier single-game model, not this revision.
+plots and notes. The revised two-team season game is now implemented (note 08). Earlier single-game
+contributions below are historical; the new two-team implementation has its own entry.
 
 ## Research and Project Development
 
@@ -109,3 +109,25 @@ two-team equilibria refer to the earlier single-game model, not this revision.
 - Validated probability mass, postseason/draft consistency, threshold indifference and reproduction of the initial Warriors results.
 - Organized reproducible code, inputs, results, figures and numbered methodology notes in the repository.
 - Developed the implementation and documentation with Codex assistance; the numerical results remain conditional on the stated assumptions.
+
+### Revised Two-Team Preseason Implementation
+
+- Implemented eight matched-strength conference environments and 32 joint action profiles.
+- Modeled shared wins consistently with four/two head-to-head games and an assumed odds-based matchup rule.
+- Integrated joint standings, tie permutations, fair Play-In outcomes and complete pick exposures.
+- Exported conditional thresholds, payoff matrices, best responses, pure equilibria and strict interior mixed equilibria on an equal-preference grid.
+- Generated three two-team result figures and note 08, preserving prior one-team results.
+- Validated analytic record moments, symmetry, postseason consistency and equilibrium logic with runtime checks and five independent tests.
+- Developed implementation and documentation with Codex assistance; results remain conditional on stated assumptions.
+
+### Two-Team Dominant-Strategy Analysis
+
+- Classified 3,216 team/grid cases from both unilateral payoff comparisons, distinguishing strict/weak dominance, indifference and opponent-dependent actions.
+- Exported sixteen threshold-range summaries, added a dominance figure and note 09 explaining all strategic plots.
+- Validated agreement with saved best responses and pure equilibria, and tested all dominance categories with Codex assistance.
+
+### Worked Two-Team Payoff Matrices
+
+- Computed four equal/unequal-strength conference examples at eta=.10 using the existing exact joint engine.
+- Exported payoff components, individual best responses and Nash classifications; reproduced earlier equal-strength results.
+- Created annotated payoff-matrix figures and note 10 with a worked numerical utility calculation, with Codex assistance.
