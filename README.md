@@ -168,3 +168,19 @@ Outputs are in `results/season/mechanism_unequal/`; earlier outputs are unchange
 python3 -m src.season.mechanism_unequal
 python3 -m src.season.plot_mechanism_unequal
 ```
+
+## Tanking-Probability Sensitivity
+
+[Note 14](notes/14_tanking_probability_sensitivity.md) repeats 43/43 and 35/43
+with p_T=.10/.20/.30 in both conference settings. All 48 paired conditional
+comparisons have smaller draft gains and higher thresholds under modeled 2027;
+exact high-eta equilibrium profiles can still vary. See the
+[equilibrium sensitivity figure](figures/season/mechanism_tank_sensitivity_equilibria.pdf).
+
+```bash
+python3 -m src.season.mechanism_tank_sensitivity
+python3 -m src.season.plot_mechanism_tank_sensitivity
+```
+
+Separate outputs: `results/season/mechanism_tank_sensitivity/`. Tanking probabilities
+are assumed scenarios rather than empirical estimates.

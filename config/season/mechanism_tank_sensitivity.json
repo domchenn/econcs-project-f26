@@ -1,0 +1,21 @@
+{
+  "strength_pairs": [
+    [
+      43,
+      43
+    ],
+    [
+      35,
+      43
+    ]
+  ],
+  "tank_probabilities": [
+    0.1,
+    0.2,
+    0.3
+  ],
+  "eta_start": 0,
+  "eta_stop": 0.3,
+  "eta_step": 0.001,
+  "scope": "Matched tanking-probability sensitivity; both teams share each assumed p_T"
+}

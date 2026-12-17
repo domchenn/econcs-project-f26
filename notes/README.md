@@ -57,3 +57,7 @@ working Overleaf draft are maintained separately.
 [13: Unequal-strength mechanism comparison](13_unequal_strength_mechanisms.md)
 adds 35/43 and 43/50 pairs, the corresponding equilibrium figure and a worked
 Nash check in which the stronger team tanks while the weaker team competes.
+
+[14: Tanking-probability sensitivity](14_tanking_probability_sensitivity.md)
+repeats 43/43 and 35/43 at p_T=.10, .20 and .30 in both settings. It distinguishes
+the stable direction of the reform effect from changes in exact equilibria.

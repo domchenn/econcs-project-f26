@@ -154,3 +154,10 @@ contributions below are historical; the new two-team implementation has its own 
 - Exported 64 team outcomes, 2,408 equilibrium cases, full payoffs, dominance, category and pick probabilities without replacing earlier results.
 - Reproduced prior 2019 35/43 outcomes and verified unilateral deviation inequalities for saved pure equilibria.
 - Created the unequal-strength equilibrium figure, note 13 with a worked CT equilibrium, and presentation backup guidance, with Codex assistance.
+
+### Tanking-Probability Robustness
+
+- Repeated 43/43 and 35/43 comparisons at p_T=.10/.20/.30 under both mechanisms and conference settings.
+- Exported 192 team outcomes, 7,224 equilibrium cases, full payoff and dominance outputs and 48 paired conditional threshold comparisons.
+- Verified that the .20 results reproduce previous studies and documented stable reform effects alongside p_T-sensitive high-eta equilibria.
+- Created note 14, the sensitivity figure and presentation backup guidance, with Codex assistance.

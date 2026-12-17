@@ -7,6 +7,7 @@ Presentation: tomorrow morning. Paper: Friday (updated by the user).
 - [x] Extend matched mechanism comparison to all four strength pairs and eta through .30.
 - [x] Prepare readable comparison figures and a presentation speaking outline.
 - [x] Compare unequal-strength 35/43 and 43/50 pairs under both mechanisms and settings (note 13).
+- [x] Test p_T=.10/.20/.30 for 43/43 and 35/43 under both mechanisms and settings (note 14).
 - [ ] Assemble the actual slide deck and rehearse with the partner.
 - [ ] Integrate the expanded results into the working LaTeX after the presentation.
 

@@ -87,3 +87,25 @@ For same-conference 35/43 at eta=.25, modeled 2027 yields CT: the weaker A compe
 and stronger B tanks. Note 13 has the payoff matrix and both deviation checks.
 This is a useful backup if asked whether equal strengths drive the findings.
 Do not add more experiments before assembling and rehearsing the presentation.
+
+## Tanking-probability robustness check
+
+[Note 14](14_tanking_probability_sensitivity.md) and the
+[sensitivity figure](../figures/season/mechanism_tank_sensitivity_equilibria.pdf)
+repeat 43/43 and 35/43 at p_T=.10/.20/.30 in both settings. Every one of the
+48 fixed team/opponent comparisons has a smaller draft gain and higher positive-gain
+break-even eta under modeled 2027. At eta=.15, all twelve scenarios still switch
+from 2019 TT to modeled 2027 CC. Exact equilibria at higher eta can change with p_T.
+
+If asked whether .20 was arbitrary, explain: it is an assumption, and these
+additional scenarios show the direction of the reform effect survives alternatives.
+They do not establish which p_T actual teams would achieve. Keep the figure as
+backup if speaking time is limited.
+
+## Simpler sensitivity visuals
+
+If the detailed six-color sensitivity figure is difficult to read, use
+`figures/season/mechanism_tank_sensitivity_selected_equilibria.pdf` to show
+selected Nash outcomes directly. The alternative dominance-limit dot chart
+explains how far both teams strictly prefer competing, but is a different
+summary from the full equilibrium graph (see note 14).
