@@ -48,7 +48,8 @@ python3 -m src.season.plot_strength_sensitivity
 The 2019 lottery matrix is reused from `results/lottery_2019_exact.csv`.
 Only the 43-win case is calibrated to the Warriors forecast. Tanking effects
 are assumed scenarios. The 2019 rules are applied counterfactually to
-2026--27 expectations; there is no season-level 2027 comparison yet.
+2026--27 expectations. A selected matched modeled-2027 comparison is now
+completed for the 43/43 pair; see note 11.
 
 The existing [Level 1 workflow](level1/README.md) and the earlier
 [single-game strategic analysis](notes/05_two_team_game.md) remain separate
@@ -113,3 +114,57 @@ Full utility components and best responses are in
 Preference interpretation: [hypothetical eta examples](figures/season/eta_hypothetical_examples.pdf).
 Regenerate with `python3 -m src.season.plot_eta_examples`. Values and team stories
 are illustrative preferences, not fitted parameters or strategic classifications.
+
+## Matched 2019 versus Modeled 2027 Comparison
+
+[Note 11](notes/11_mechanism_comparison.md) documents the 43/43 comparison in
+both conference settings, including eligibility overlap, full Play-In paths,
+conditional thresholds and equilibria. Season outcomes and playoff opportunities
+are matched across mechanisms. Results are in `results/season/mechanism_comparison/`.
+
+```bash
+python3 -m src.season.mechanism_comparison
+python3 -m unittest src.season.test_two_team src.season.test_mechanism_comparison
+python3 -m src.season.plot_mechanism_comparison
+```
+
+Plots: [equilibria](figures/season/mechanism_comparison_equilibria.pdf),
+[thresholds](figures/season/mechanism_comparison_thresholds.pdf), and
+[draft rewards](figures/season/mechanism_comparison_draft_rewards.pdf).
+The 2027 matrix retains the repo's modeled top-12 procedure and nonbinding
+historical restrictions. Results apply to these selected cases and eta grid,
+not a universal conclusion that tanking is eliminated.
+
+## Mechanism Robustness and Presentation
+
+[Note 12](notes/12_mechanism_strength_robustness.md) compares both mechanisms at
+25/25, 35/35, 43/43 and 50/50, with p_T=.20 and eta through .30. The modeled
+reform reduces tanking incentives in these cases, but does not eliminate them:
+at eta=.25 the 50-strength pairs have TT in both conference settings.
+
+```bash
+python3 -m src.season.mechanism_robustness
+python3 -m src.season.check_2027_published_odds
+python3 -m src.season.plot_mechanism_robustness
+```
+
+Plots: [expanded equilibria](figures/season/mechanism_robustness_equilibria.pdf)
+and [draft gains](figures/season/mechanism_robustness_draft_gains.pdf).
+Outputs are separate in `results/season/mechanism_robustness/`; earlier results
+are preserved. Sixteen rounded category probabilities match published NBA values;
+this coarse check does not verify the full drawing procedure or historical restrictions.
+
+The [presentation brief](notes/presentation_brief.md) prioritizes tomorrow morning's
+presentation; the paper is now due Friday. It is an outline, not a completed deck.
+
+## Unequal-Strength Mechanism Comparison
+
+[Note 13](notes/13_unequal_strength_mechanisms.md) compares 35/43 and 43/50 in
+both settings under both mechanisms, with a worked payoff/deviation example.
+See the [equilibrium figure](figures/season/mechanism_unequal_equilibria.pdf).
+Outputs are in `results/season/mechanism_unequal/`; earlier outputs are unchanged.
+
+```bash
+python3 -m src.season.mechanism_unequal
+python3 -m src.season.plot_mechanism_unequal
+```

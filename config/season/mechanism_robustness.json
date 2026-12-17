@@ -1,0 +1,8 @@
+{
+  "strength_wins": [25,35,43,50],
+  "eta_start": 0,
+  "eta_stop": 0.30,
+  "eta_step": 0.001,
+  "tank_probability": 0.20,
+  "scope": "Matched equal-strength pairs in both existing conference environments; reuse paired exposure and retain original 43/43 outputs"
+}

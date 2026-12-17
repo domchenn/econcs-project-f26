@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "comparisons": 16,
+  "source": "https://www.nba.com/news/what-nba-had-in-mind-with-draft-lottery-reform",
+  "scope": "Matches published rounded category marginals only; does not verify every pick probability, historical restrictions or the official drawing procedure"
+}

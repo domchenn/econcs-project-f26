@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "team_outcomes": 64,
+  "equilibrium_cases": 2408,
+  "checks": [
+    "paired exposure normalization and eligibility checks",
+    "same physical outcomes across mechanisms",
+    "2019 35/43 outcomes reproduce prior worked examples",
+    "each pure equilibrium satisfies both unilateral deviation inequalities",
+    "positive and negative draft gains handled via direct utilities",
+    "joint expected wins and covariance checks",
+    "pure equilibrium deviations and interior mixed indifference"
+  ]
+}

@@ -38,8 +38,22 @@ pick-distribution figures.
 43/43 and unequal-strength 35/43 pairs in both conference settings, with
 best-response and Nash markers.
 
+[11: Matched mechanism comparison](11_mechanism_comparison.md) applies the
+2019 and modeled 2027 rules to identical 43/43 season and Play-In outcomes
+in both conference settings.
+
 ## Pending Work
 
-Season-level 2027 comparisons and additional robustness experiments remain pending.
+[12: Mechanism comparison across strengths](12_mechanism_strength_robustness.md)
+extends both mechanisms to 25/25, 35/35, 43/43 and 50/50, with eta through .30.
+[Presentation brief](presentation_brief.md) gives the story, selected figures and
+likely questions for tomorrow morning. The paper is now due Friday.
+
+The matched strength comparison is complete; valuation uncertainty and
+history-dependent restrictions remain possible robustness work.
 [TODO.md](TODO.md) records current status. Existing foundation LaTeX files and the
 working Overleaf draft are maintained separately.
+
+[13: Unequal-strength mechanism comparison](13_unequal_strength_mechanisms.md)
+adds 35/43 and 43/50 pairs, the corresponding equilibrium figure and a worked
+Nash check in which the stronger team tanks while the weaker team competes.

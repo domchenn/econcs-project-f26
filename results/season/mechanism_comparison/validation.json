@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "action_profiles_per_mechanism": 8,
+  "team_outcomes": 32,
+  "equilibrium_cases": 804,
+  "checks": [
+    "identical joint season records and full Play-In paths",
+    "2019 outcomes and pure equilibria reproduce original study",
+    "2027 category counts 3/7/4/2; 16 lottery and 14 outside",
+    "16 playoff qualifiers and exactly two playoff/lottery overlaps per path",
+    "2027 outside-lottery teams all qualify",
+    "correct pick probability mass and playoff/lottery overlap identity",
+    "category probability normalization",
+    "baseline within-category symmetry and top-12 floor",
+    "pure/mixed unilateral payoff tests from existing solver"
+  ],
+  "limitations": [
+    "modeled 2027 drawing procedure",
+    "historical restrictions nonbinding",
+    "own picks retained",
+    "simplified ties and fixed backgrounds",
+    "equal eta grid, no full boundary mixed enumeration"
+  ]
+}

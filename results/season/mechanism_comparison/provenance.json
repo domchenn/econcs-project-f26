@@ -1,0 +1,22 @@
+[
+  {
+    "path": "config/season/two_team.json",
+    "sha256": "df1df2cdcba9259b2748890857578ce3c78f19554728948d57ebd36717aa2a0b"
+  },
+  {
+    "path": "config/season/warriors_preseason.json",
+    "sha256": "a6bcc5c2c45debf26b480b82897b10c4376ea615cb65bca8a8ceaa728ac2058a"
+  },
+  {
+    "path": "results/lottery_2019_exact.csv",
+    "sha256": "c596520ef40ee38d3f84d5e97957bff35c6c69c67f590878f305e1c0fd92f66e"
+  },
+  {
+    "path": "results/lottery_2027_exact.csv",
+    "sha256": "a910785f6ee3ebd8ebeee74c3141fc4596ea4d599a661ff43bdbb1526f27a688"
+  },
+  {
+    "path": "data/processed/season/draft_pick_values.csv",
+    "sha256": "11b5c2b51f97fc6ea3d40690772378890ed33c88f5102d8fe361947181972b95"
+  }
+]

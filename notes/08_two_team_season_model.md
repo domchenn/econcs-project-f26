@@ -127,3 +127,10 @@ Plots in `figures/season/`: two_team_equilibria.pdf, two_team_thresholds.pdf and
 Fixed background forecasts, assumed tanking and odds-based matchup effects, fair Play-In games, approximate ties, raw historical valuations, and no independent value of wins/seeding/championships remain material assumptions. Initial strengths are equal and preferences move along the equal-eta diagonal. The model has no switching, trades, protections, multi-season development or 2027 season comparison. A matched-schedule/background control, unequal-strength pairs, heterogeneous eta grid and uncertainty analysis would be additional experiments.
 
 Implementation and documentation developed with Codex assistance. No actual-team tanking effect or preference weight is identified.
+
+## Subsequent Extension
+
+Note 11 now completes the selected 43/43 matched 2019 versus modeled 2027
+comparison in both conference settings. Its distinct eligibility logic preserves
+opening 7/8 outcomes and permits playoff/lottery overlap. The original 2019
+results in this note are unchanged.

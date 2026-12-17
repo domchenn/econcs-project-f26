@@ -131,3 +131,26 @@ contributions below are historical; the new two-team implementation has its own 
 - Computed four equal/unequal-strength conference examples at eta=.10 using the existing exact joint engine.
 - Exported payoff components, individual best responses and Nash classifications; reproduced earlier equal-strength results.
 - Created annotated payoff-matrix figures and note 10 with a worked numerical utility calculation, with Codex assistance.
+
+### Selected Lottery-Mechanism Comparison
+
+- Applied the 2019 and modeled 2027 matrices to identical 43/43 joint-season and full Play-In outcomes in both conference settings.
+- Implemented category mapping with opening 7/8 losers, seed-9/10 entrants and simultaneous playoff/lottery eligibility.
+- Compared draft rewards, preference thresholds, dominance and Nash equilibria while holding playoff opportunities fixed.
+- Reproduced existing 2019 outcomes, exported provenance and three comparison figures, and documented conditional findings in note 11.
+- Added four independent eligibility-path tests; all ten tests and runtime checks passed. Work developed with Codex assistance.
+
+### Mechanism Strength Robustness and Presentation Preparation
+
+- Extended the paired 2019/modeled 2027 comparison to four equal-strength pairs, both conference settings and eta through .30, preserving the original outputs.
+- Exported 128 team outcomes and 4,816 equilibrium cases, with dominance and payoff checks including negative draft gains.
+- Generated two summary figures and documented the weak-team incentive reversal and the return of TT at higher preferences for stronger teams.
+- Checked sixteen rounded category probabilities against published NBA values, retaining explicit limits on this external check.
+- Prepared note 12 and a presentation speaking outline for the revised deadlines, with Codex assistance.
+
+### Unequal-Strength Mechanism Comparison
+
+- Extended both mechanisms to 35/43 and 43/50 pairs in both conference settings and a common eta grid through .30.
+- Exported 64 team outcomes, 2,408 equilibrium cases, full payoffs, dominance, category and pick probabilities without replacing earlier results.
+- Reproduced prior 2019 35/43 outcomes and verified unilateral deviation inequalities for saved pure equilibria.
+- Created the unequal-strength equilibrium figure, note 13 with a worked CT equilibrium, and presentation backup guidance, with Codex assistance.

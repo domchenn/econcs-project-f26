@@ -1,5 +1,18 @@
 # Remaining Project Tasks
 
+## Deadline Priorities
+
+Presentation: tomorrow morning. Paper: Friday (updated by the user).
+
+- [x] Extend matched mechanism comparison to all four strength pairs and eta through .30.
+- [x] Prepare readable comparison figures and a presentation speaking outline.
+- [x] Compare unequal-strength 35/43 and 43/50 pairs under both mechanisms and settings (note 13).
+- [ ] Assemble the actual slide deck and rehearse with the partner.
+- [ ] Integrate the expanded results into the working LaTeX after the presentation.
+
+See [presentation brief](presentation_brief.md) and [note 12](12_mechanism_strength_robustness.md).
+
+
 
 ## Current Scope
 
@@ -44,6 +57,15 @@ The revised two-team season model is now completed as an additional extension; s
 - [x] Equal 43/43 and unequal 35/43 examples in both conference settings at eta=.10.
 - [x] Export payoff components, mark best responses and Nash cells, and document in note 10.
 
+## Matched Mechanism Comparison — Completed
+
+- [x] Preserve opening 7/8 losers and joint postseason paths for 2027 categories.
+- [x] Match physical outcomes and reproduce the existing 2019 results.
+- [x] Compare 43/43 draft rewards, thresholds, best responses, dominance and equilibria.
+- [x] Export category probabilities and playoff/lottery overlaps, figures and note 11.
+- [x] Validate rule assignments and run all ten unit tests.
+- [ ] Add the selected mechanism comparison to the working LaTeX writeup.
+
 ## Current Writeup and Review
 
 - [ ] Incorporate the strength results and its new figure into the working Overleaf draft.
@@ -64,7 +86,9 @@ The revised two-team season model is now completed as an additional extension; s
 
 - [x] Revised two-team season model, including shared games and joint standings.
 - [x] Payoff profiles, best responses and Nash equilibria under the revised utility.
-- [ ] Season-level 2027 mechanism comparison.
+- [x] Selected 43/43 season-level modeled 2027 comparison in both conference settings.
+- [x] Other strengths and wider preference grid for the mechanism comparison.
+- [ ] History-dependent restriction robustness for the mechanism comparison.
 - [ ] Valuation uncertainty, matched-tau experiments and other robustness extensions.
 
 These are pending work, not completed results or authorization to implement them.

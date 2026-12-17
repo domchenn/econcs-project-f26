@@ -1,0 +1,17 @@
+category,top_k,model_percent,published_percent,published_decimal_places,matches_at_published_precision,source
+worst_three,1,5.405405,5.4,1,True,https://www.nba.com/news/what-nba-had-in-mind-with-draft-lottery-reform
+worst_three,3,16.483012,16,0,True,https://www.nba.com/news/what-nba-had-in-mind-with-draft-lottery-reform
+worst_three,5,27.96323,28,0,True,https://www.nba.com/news/what-nba-had-in-mind-with-draft-lottery-reform
+worst_three,10,60.530006,61,0,True,https://www.nba.com/news/what-nba-had-in-mind-with-draft-lottery-reform
+other_non_playin,1,8.108108,8.1,1,True,https://www.nba.com/news/what-nba-had-in-mind-with-draft-lottery-reform
+other_non_playin,3,23.948007999999998,24,0,True,https://www.nba.com/news/what-nba-had-in-mind-with-draft-lottery-reform
+other_non_playin,5,39.205845000000004,39,0,True,https://www.nba.com/news/what-nba-had-in-mind-with-draft-lottery-reform
+other_non_playin,10,73.43612499999999,73,0,True,https://www.nba.com/news/what-nba-had-in-mind-with-draft-lottery-reform
+seed_9_10,1,5.405405,5.4,1,True,https://www.nba.com/news/what-nba-had-in-mind-with-draft-lottery-reform
+seed_9_10,3,16.483012,16,0,True,https://www.nba.com/news/what-nba-had-in-mind-with-draft-lottery-reform
+seed_9_10,5,27.96323,28,0,True,https://www.nba.com/news/what-nba-had-in-mind-with-draft-lottery-reform
+seed_9_10,10,58.555803000000004,59,0,True,https://www.nba.com/news/what-nba-had-in-mind-with-draft-lottery-reform
+loser_7_8,1,2.702703,2.7,1,True,https://www.nba.com/news/what-nba-had-in-mind-with-draft-lottery-reform
+loser_7_8,3,8.491432,8,0,True,https://www.nba.com/news/what-nba-had-in-mind-with-draft-lottery-reform
+loser_7_8,5,14.908237,15,0,True,https://www.nba.com/news/what-nba-had-in-mind-with-draft-lottery-reform
+loser_7_8,10,35.066949,35,0,True,https://www.nba.com/news/what-nba-had-in-mind-with-draft-lottery-reform

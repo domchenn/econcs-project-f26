@@ -1,0 +1,17 @@
+{
+  "strength_pairs": [
+    [
+      35,
+      43
+    ],
+    [
+      43,
+      50
+    ]
+  ],
+  "eta_start": 0,
+  "eta_stop": 0.3,
+  "eta_step": 0.001,
+  "tank_probability": 0.2,
+  "scope": "Unequal background strengths, same and different conferences, paired mechanisms"
+}

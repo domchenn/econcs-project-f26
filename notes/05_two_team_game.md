@@ -1,6 +1,6 @@
 # Two-Team Single-Game Strategic Analysis
 
-> Current update: the revised two-team preseason model is now implemented, alongside both completed one-team studies. See [note 08](08_two_team_season_model.md). Earlier statements below deferring the two-team model describe its previous status. No season-level 2027 comparison is completed.
+> Current update: the revised two-team preseason model is now implemented, alongside both completed one-team studies. See [note 08](08_two_team_season_model.md). Earlier statements below deferring the two-team model describe its previous status. The selected matched 43/43 modeled-2027 comparison is now completed in note 11.
 
 This note records the earlier final-game model and its original notation.
 The revised preseason playoff/draft utility and current one-team results are
