@@ -1,0 +1,18 @@
+[
+  {
+    "path": "config/season/heterogeneous_preferences.json",
+    "sha256": "998969558857b14c36520374a265b11744c463429d2473c9b5f0d81f4b3e9fd0"
+  },
+  {
+    "path": "results/season/mechanism_tank_sensitivity/action_outcomes.csv",
+    "sha256": "ffce60e5837d8080d9f42ee84026db40ad4e2ecd593f33d09bdd4d6a459e2095"
+  },
+  {
+    "path": "results/season/mechanism_tank_sensitivity/equilibria.csv",
+    "sha256": "8e08bd775147c0d8985539237f742a52af4fe57ea5ddc137aad88f574db2a6e3"
+  },
+  {
+    "path": "src/season/two_team.py",
+    "sha256": "09426673166595c1901f692728f7a747319f245e410ca22461d0307d490f0bcd"
+  }
+]

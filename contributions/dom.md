@@ -161,3 +161,12 @@ contributions below are historical; the new two-team implementation has its own 
 - Exported 192 team outcomes, 7,224 equilibrium cases, full payoff and dominance outputs and 48 paired conditional threshold comparisons.
 - Verified that the .20 results reproduce previous studies and documented stable reform effects alongside p_T-sensitive high-eta equilibria.
 - Created note 14, the sensitivity figure and presentation backup guidance, with Codex assistance.
+
+### Independent Team Preferences
+
+- Extended the solver to optional separate team weights while preserving scalar callers.
+- Evaluated 724,808 preference-pair cases using saved season outcomes for two strength pairs, both mechanisms and both settings.
+- Reproduced all 2,408 diagonal pure/mixed results, checked deviations and mixed indifference, and added two analytical unit tests.
+- Exported compressed grid results, dominance, selected examples, two-dimensional maps and note 15, with Codex assistance.
+
+- Added equilibrium-efficiency and league-objective analysis with Codex assistance: pure and interior mixed Nash comparisons, Pareto improvements over feasible lotteries, combined two-team utility benchmarks, separate competition/assistance proxies, conditional bottom-three allocation, reproducible CSVs and PDF figures. See note 16; this is not an estimate of actual NBA welfare.

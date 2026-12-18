@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "score_rows": 16160,
+  "definition": "lambda*C/2+(1-lambda)*D/S; S=max assistance across both rules and all four profiles in the same physical scenario",
+  "scope": "Selected team preferences, all 40 saved mechanism-specific physical games. All returned pure and strict interior mixed Nash; boundary mixed continua omitted."
+}

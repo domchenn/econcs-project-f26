@@ -102,3 +102,13 @@ The previous mixed task list is preserved in
 [archive/TODO_before_one_team_cleanup.md](archive/TODO_before_one_team_cleanup.md).
 It contains prior proposals and single-game milestones and is not the current checklist.
 See [README.md](README.md) for the note index and model-status distinctions.
+
+## Independent preferences
+
+- [x] Separate eta_A/eta_B grids for 43/43 and 35/43 under both rules and settings.
+- [x] Validate the diagonal against prior grids and export maps, dominance and mixed outcomes.
+- [ ] Integrate a selected preference-heterogeneity example into the paper/presentation (existing ZIPs are unchanged).
+
+- [x] Evaluate existing season equilibria for team efficiency and separate league objectives (note 16).
+- [ ] Incorporate verified efficiency/objective findings into the paper after reviewing results; keep static conditional allocation distinct from equilibrium outcomes.
+- [ ] Extend valuation and lottery-implementation robustness before interpreting these policy proxies as a general mechanism ranking.

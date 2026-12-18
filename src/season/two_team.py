@@ -108,8 +108,10 @@ class Exposure:
         assert abs(sum(aggregate[60:])-1)<1e-9
         return outcomes,aggregate[60:]
 
-def solve(payoffs,eta,tolerance=1e-10):
-    u={p:[x['playoff_probability']+eta*x['draft_ws'] for x in pair] for p,pair in payoffs.items()}
+def solve(payoffs,eta,tolerance=1e-10,*,eta_b=None):
+    """Solve with A weight eta and optional B weight; common-weight calls unchanged."""
+    weights=(eta,eta if eta_b is None else eta_b)
+    u={p:[x['playoff_probability']+weights[i]*x['draft_ws'] for i,x in enumerate(pair)] for p,pair in payoffs.items()}
     responses=[]
     for team in range(2):
         for opponent in 'CT':

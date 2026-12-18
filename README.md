@@ -184,3 +184,26 @@ python3 -m src.season.plot_mechanism_tank_sensitivity
 
 Separate outputs: `results/season/mechanism_tank_sensitivity/`. Tanking probabilities
 are assumed scenarios rather than empirical estimates.
+
+## Independent Preference Weights
+
+[Note 15](notes/15_heterogeneous_preferences.md) varies eta_A and eta_B independently
+for 43/43 and 35/43 in both conference settings and under both mechanisms (p_T=.20).
+All 2,408 diagonal cases reproduce the previous common-weight results.
+
+```bash
+python3 -m src.season.heterogeneous_preferences
+python3 -m src.season.plot_heterogeneous_preferences
+python3 -m unittest src.season.test_two_team src.season.test_mechanism_comparison src.season.test_heterogeneous_preferences
+```
+
+[43/43 map](figures/season/heterogeneous_preferences_A43_B43.pdf),
+[35/43 map](figures/season/heterogeneous_preferences_A35_B43.pdf).
+Outputs: `results/season/heterogeneous_preferences/`; the complete grid is gzip
+compressed and pure-equilibrium runs provide a compact lossless alternative.
+
+### Equilibrium efficiency and league objectives
+
+Run `python3 -m src.season.equilibrium_efficiency` followed by `python3 -m src.season.plot_equilibrium_efficiency`. Saved season games are evaluated for Pareto improvements, combined two-team utility, and separate competition/draft-assistance objectives. Outputs are in `results/season/equilibrium_efficiency/`; methodology and limits are in [note 16](notes/16_equilibrium_efficiency_and_league_objectives.md). These policy proxies do not estimate comprehensive NBA welfare. PDF-only figures are `figures/season/equilibrium_efficiency.pdf` and `figures/season/league_draft_assistance.pdf`.
+
+Matched league policy sensitivity: `python3 -m src.season.league_objectives`; see [note 17](notes/17_matched_league_objectives.md). Competition and fixed-target draft assistance are scored at the same Nash outcomes, retaining equilibrium-selection bounds. League weights are assumptions, not revenue estimates.

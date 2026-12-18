@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "physical_games": 40,
+  "preference_cases": 12200,
+  "equilibrium_records": 12540,
+  "checks": [
+    "overlapping saved physical outcomes agree",
+    "every game has a returned Nash equilibrium",
+    "lottery Pareto gain bounded by utilitarian optimum gap",
+    "allocation row probability normalization"
+  ],
+  "scope": "Pure and strict interior mixed Nash; boundary mixed continua not enumerated. Pareto lotteries are planner benchmarks, not necessarily incentive compatible."
+}

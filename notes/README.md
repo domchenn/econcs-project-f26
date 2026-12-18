@@ -61,3 +61,8 @@ Nash check in which the stronger team tanks while the weaker team competes.
 [14: Tanking-probability sensitivity](14_tanking_probability_sensitivity.md)
 repeats 43/43 and 35/43 at p_T=.10, .20 and .30 in both settings. It distinguishes
 the stable direction of the reform effect from changes in exact equilibria.
+
+[15: Independent preferences](15_heterogeneous_preferences.md) extends both mechanisms to separate eta_A and eta_B for 43/43 and 35/43, including diagonal regression checks and two-dimensional Nash maps.
+
+- [16: Equilibrium efficiency and league objectives](16_equilibrium_efficiency_and_league_objectives.md): Pareto and utilitarian benchmarks, all returned Nash outcomes, separate competition/assistance proxies and conditional bottom-three allocation.
+- [17: Matched league objectives](17_matched_league_objectives.md): competition/assistance scores in identical scenarios, league preference sensitivity and equilibrium-selection bounds.

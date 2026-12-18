@@ -1,0 +1,17 @@
+{
+  "strength_pairs": [
+    [
+      43,
+      43
+    ],
+    [
+      35,
+      43
+    ]
+  ],
+  "tank_probability": 0.2,
+  "eta_start": 0,
+  "eta_stop": 0.3,
+  "eta_step": 0.001,
+  "scope": "Independent preference weights; reuse saved physical outcomes under both mechanisms and conference settings"
+}
