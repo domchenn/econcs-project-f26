@@ -1,219 +1,428 @@
-# CSCI3369 Economics and Computation Final Project
+# When Is Tanking Worthwhile?
 
+### Team Incentives, Nash Equilibria, and NBA Draft Lottery Reform
 
-## Current preseason analysis
+CSCI 3369 — Economics and Computation  
+Boston College | Fall 2026
 
-**Completed:** Warriors one-team base model, hypothetical team-strength one-team
-analysis, and the revised two-team preseason model in both conference settings.
+## Overview
 
-See the [note index and model status](notes/README.md) for current versus
-historical work. Earlier single-game equilibria are not results of this season model.
+The NBA draft lottery is designed to promote competitive balance by
+providing weaker franchises with opportunities to acquire emerging talent.
+However, this mechanism can create incentives for teams to sacrifice
+current competitiveness in exchange for future benefits, a strategy
+commonly referred to as tanking.
 
-The current one-team experiment compares current-season playoff opportunity
-with future draft production:
+This project investigates the strategic and economic incentives created
+by NBA draft lottery mechanisms. We combine historical draft-pick
+valuations, exact probability calculations, season models, and game theory
+to evaluate when tanking becomes individually rational and how changes
+to lottery design affect strategic behavior.
 
-```text
-U(a) = Pr(current-season playoffs | a) + eta * E[draft player WS | a]
+We compare the 2019 NBA draft lottery mechanism with a modeled version
+of the 2027 reform.
+
+## Research Question
+
+Under what conditions is tanking a rational strategy for NBA teams,
+and how do changes to the draft lottery mechanism affect strategic
+behavior and the league's broader objectives?
+
+## Research Objectives
+
+- Compute complete draft-pick probability distributions under the
+  2019 and modeled 2027 lottery mechanisms.
+- Estimate historical draft-pick values using NBA player performance.
+- Model the trade-off between current playoff qualification and
+  future draft-player production.
+- Characterize best responses, dominant strategies, and Nash equilibria.
+- Evaluate robustness across team strengths, preferences, tanking
+  probabilities, and draft-pick valuation specifications.
+- Examine Pareto efficiency and the league's competing objectives
+  of competitive effort and draft assistance.
+
+## Methodology
+
+### Lottery Probability Calculations
+
+The 2019 lottery probabilities are calculated through exact enumeration
+of all 24,024 ordered outcomes of the first four lottery selections.
+
+The modeled 2027 lottery probabilities are calculated using subset
+dynamic programming over the sixteen lottery entrants.
+
+Both implementations are validated against Monte Carlo simulations.
+
+### Historical Draft-Pick Valuation
+
+Draft-pick values are estimated using historical NBA draft cohorts
+from 2000 through 2022 and cumulative player Win Shares over the
+first four calendar seasons following each draft.
+
+The final analysis considers all thirty first-round draft positions
+and evaluates several valuation specifications:
+
+- Full-sample empirical means
+- Monotone isotonic valuations
+- Early-era valuations (2000–2010)
+- Modern-era valuations (2011–2022)
+- Mean-matched valuation specifications
+
+These alternatives allow us to examine whether the strategic results
+depend on historical sample selection, overall draft value, or
+relative differences between draft positions.
+
+### Game-Theoretic Season Models
+
+Teams choose between two preseason strategies:
+
+- **Compete (C):** Prioritize current competitive success.
+- **Tank (T):** Reduce current competitiveness to pursue greater
+  expected draft rewards.
+
+The team utility function combines current playoff qualification
+probability with expected future draft-player value:
+
+$$
+U_i^M(a) =
+\Pr(Q_i=1 \mid a) + \eta_i D_i^M(a)
+$$
+
+where:
+
+- $M$ is the lottery mechanism.
+- $a$ is the strategic action profile.
+- $Q_i$ indicates playoff qualification.
+- $D_i^M(a)$ is expected draft-player Win Shares.
+- $\eta_i$ represents the relative value assigned to future
+  draft-player production.
+
+The analysis begins with an individual team's optimization problem
+and extends to a simultaneous two-team season game with dependent
+records arising from shared games.
+
+### League Objectives
+
+We distinguish individual team utility, Nash equilibrium,
+Pareto efficiency, and league-level policy objectives.
+
+The league analysis evaluates the trade-off between encouraging
+competitive effort and directing draft assistance toward weaker
+franchises.
+
+## Key Findings
+
+### Baseline Mechanism Comparison
+
+Under full-sample historical draft valuations, a common preference
+weight of 0.15, and a tanking win probability of 0.20, all twelve
+selected strength-pair and conference comparisons transition from
+mutual tanking under the 2019 mechanism to mutual competition under
+the modeled 2027 mechanism.
+
+Across forty-eight selected conditional comparisons involving
+alternative tanking probabilities, the modeled reform reduces
+draft gains from tanking and raises the corresponding preference
+thresholds under baseline valuations.
+
+### Valuation Robustness
+
+The baseline equilibrium comparison is sensitive to the historical
+draft-pick valuation specification.
+
+| Valuation specification | Mutual tanking to mutual competition |
+|-------------------------|--------------------------------------:|
+| Full-sample empirical | 12/12 |
+| Full-sample isotonic | 12/12 |
+| Early era (2000–2010) | 12/12 |
+| Modern era (2011–2022) | 1/12 |
+| Modern era matched to baseline mean | 2/12 |
+| Baseline matched to modern-era mean | 12/12 |
+
+The modern-era valuations reverse the baseline mechanism comparison
+for the weakest team pair in both conference settings.
+
+Matching average draft values does not substantially restore the
+baseline contrast, demonstrating the importance of relative
+draft-pick valuations.
+
+### Heterogeneous Preferences
+
+Teams with identical competitive strengths may choose different
+strategies when they assign different values to future draft
+opportunities.
+
+Consequently, team strength alone is insufficient to determine
+whether tanking is individually rational.
+
+### League-Level Trade-offs
+
+Discouraging tanking can improve competitive effort while reducing
+draft assistance to weaker franchises.
+
+The preferred mechanism therefore depends on how the league values
+competition relative to targeted rebuilding opportunities.
+
+These findings are conditional on the modeled scenarios and
+assumptions, rather than predictions of actual franchise behavior
+or estimates of comprehensive NBA welfare.
+
+## Repository Structure
+
+| Directory | Description |
+|-----------|-------------|
+| `src/lottery/` | Lottery simulations and exact probability calculations |
+| `src/valuation/` | Historical draft-pick valuation |
+| `src/game/` | Earlier single-game strategic models |
+| `src/analysis/` | Expected draft rewards and strategic incentive analysis |
+| `src/season/` | Final preseason season models and mechanism comparisons |
+| `src/visualization/` | Research visualization scripts |
+| `config/season/` | Season-model parameters and scenario configurations |
+| `data/` | Data and processed valuation inputs |
+| `level1/` | Earlier season-model implementation and historical data |
+| `results/` | Generated computational results |
+| `figures/` | Research figures |
+| `notes/` | Research methodology, findings, assumptions, and development history |
+| `contributions/` | Individual contribution records |
+| `scripts/` | Data preparation and research validation utilities |
+
+The final paper primarily uses the season-model implementation in
+`src/season/`. Earlier single-game and Level 1 models are retained
+as part of the project's development history but use different
+utility specifications.
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/domchenn/econcs-project-f26.git
+cd econcs-project-f26
 ```
 
-Start with [the season-model notes](notes/06_preseason_season_model.md), then
-[the team-strength sensitivity](notes/07_team_strength_sensitivity.md).
-These document the parameter choices, calculations, results and limitations.
+Create a virtual environment:
 
-Run from the repository root with Python's standard library:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install the Python dependencies used across the project:
+
+```bash
+python3 -m pip install numpy scipy matplotlib scikit-learn
+```
+
+Run the following commands from the repository root.
+
+## Reproducing Results
+
+### 1. Lottery Probability Calculations
+
+```bash
+python3 src/lottery/lottery_2019.py
+python3 src/lottery/lottery_2019_exact.py
+
+python3 src/lottery/lottery_2027.py
+python3 src/lottery/lottery_2027_exact.py
+```
+
+Probability matrices are stored in `results/`.
+
+### 2. One-Team Season Analysis
 
 ```bash
 python3 -m src.season.run_warriors
 python3 -m src.season.run_strength_sensitivity
 ```
 
-To regenerate the figures, install Matplotlib in your Python environment and run:
-
-```bash
-python3 -m src.season.plot_pick_distributions
-python3 -m src.season.plot_standings_comparison
-python3 -m src.season.plot_strength_sensitivity
-```
-
-| Location | Contents |
-|---|---|
-| `src/season/` | Preseason computation, payoff and plots |
-| `config/season/` | Forecast inputs and assumed sensitivity grids |
-| `data/processed/season/` | Snapshot of the existing 30-pick valuation input and provenance |
-| `results/season/` | Action comparisons, all pick probabilities, standings illustrations and validation reports |
-| `figures/season/` | PDF figures for the working writeup |
-| `notes/06_preseason_season_model.md` | One-team model and Warriors example |
-| `notes/07_team_strength_sensitivity.md` | Twelve hypothetical strength comparisons |
-
-The 2019 lottery matrix is reused from `results/lottery_2019_exact.csv`.
-Only the 43-win case is calibrated to the Warriors forecast. Tanking effects
-are assumed scenarios. The 2019 rules are applied counterfactually to
-2026--27 expectations. A selected matched modeled-2027 comparison is now
-completed for the 43/43 pair; see note 11.
-
-The existing [Level 1 workflow](level1/README.md) and the earlier
-[single-game strategic analysis](notes/05_two_team_game.md) remain separate
-implementations with different utility specifications. Their numerical
-results should not be presented as results of the revised playoff utility.
-The current Overleaf working draft is edited separately; this update does
-not overwrite `FinalProjectWriteup.tex` or `level1results.tex`.
-
-## Completed One-Team Plots
-
-- Warriors: [pick distributions](figures/season/warriors_pick_distributions.pdf)
-  and [standings and draft outlook](figures/season/warriors_standings_and_draft.pdf).
-- Hypothetical team strengths: [playoff opportunities and break-even weights](figures/season/team_strength_sensitivity.pdf).
-
-## Two-Team Preseason Extension
-
-Read [note 08](notes/08_two_team_season_model.md). Eight environments cover four
-matched strength levels in same/different conferences, all four action profiles,
-conditional best responses and Nash equilibria. Results are in
-`results/season/two_team/`; configs in `config/season/two_team.json`.
+### 3. Two-Team Season Analysis
 
 ```bash
 python3 -m src.season.run_two_team
-python3 -m unittest src.season.test_two_team
-python3 -m src.season.plot_two_team
-```
-
-Plots: [equilibria](figures/season/two_team_equilibria.pdf),
-[conditional thresholds](figures/season/two_team_thresholds.pdf),
-[pick distributions](figures/season/two_team_pick_distributions.pdf).
-The comparison changes conference backgrounds and shared-game counts together;
-it does not isolate a causal conference effect. Computation is standard-library;
-figures require Matplotlib. One-team outputs and legacy code are unchanged.
-
-## Dominant Strategies
-
-[Note 09](notes/09_dominant_strategies.md) distinguishes dominance from Nash
-best responses and explains the two-team threshold and pick-distribution plots.
-
-```bash
 python3 -m src.season.dominant_strategies
-python3 -m src.season.plot_dominant_strategies
-```
-
-See [the dominance plot](figures/season/two_team_dominant_strategies.pdf) and
-`results/season/two_team/dominance_summary.md`. These are derived from the
-existing payoff matrices; rerun them if those matrices change.
-
-## Worked Payoff Matrices
-
-[Note 10](notes/10_worked_payoff_matrices.md) explains four example matrices,
-including unequal-strength teams. See [the annotated matrices](figures/season/two_team_payoff_examples.pdf).
-
-```bash
 python3 -m src.season.payoff_examples
-python3 -m src.season.plot_payoff_examples
 ```
 
-Full utility components and best responses are in
-`results/season/two_team/payoff_examples.csv`.
-
-Preference interpretation: [hypothetical eta examples](figures/season/eta_hypothetical_examples.pdf).
-Regenerate with `python3 -m src.season.plot_eta_examples`. Values and team stories
-are illustrative preferences, not fitted parameters or strategic classifications.
-
-## Matched 2019 versus Modeled 2027 Comparison
-
-[Note 11](notes/11_mechanism_comparison.md) documents the 43/43 comparison in
-both conference settings, including eligibility overlap, full Play-In paths,
-conditional thresholds and equilibria. Season outcomes and playoff opportunities
-are matched across mechanisms. Results are in `results/season/mechanism_comparison/`.
+### 4. Lottery Mechanism Comparison
 
 ```bash
 python3 -m src.season.mechanism_comparison
-python3 -m unittest src.season.test_two_team src.season.test_mechanism_comparison
-python3 -m src.season.plot_mechanism_comparison
-```
-
-Plots: [equilibria](figures/season/mechanism_comparison_equilibria.pdf),
-[thresholds](figures/season/mechanism_comparison_thresholds.pdf), and
-[draft rewards](figures/season/mechanism_comparison_draft_rewards.pdf).
-The 2027 matrix retains the repo's modeled top-12 procedure and nonbinding
-historical restrictions. Results apply to these selected cases and eta grid,
-not a universal conclusion that tanking is eliminated.
-
-## Mechanism Robustness and Presentation
-
-[Note 12](notes/12_mechanism_strength_robustness.md) compares both mechanisms at
-25/25, 35/35, 43/43 and 50/50, with p_T=.20 and eta through .30. The modeled
-reform reduces tanking incentives in these cases, but does not eliminate them:
-at eta=.25 the 50-strength pairs have TT in both conference settings.
-
-```bash
 python3 -m src.season.mechanism_robustness
-python3 -m src.season.check_2027_published_odds
-python3 -m src.season.plot_mechanism_robustness
-```
-
-Plots: [expanded equilibria](figures/season/mechanism_robustness_equilibria.pdf)
-and [draft gains](figures/season/mechanism_robustness_draft_gains.pdf).
-Outputs are separate in `results/season/mechanism_robustness/`; earlier results
-are preserved. Sixteen rounded category probabilities match published NBA values;
-this coarse check does not verify the full drawing procedure or historical restrictions.
-
-The [presentation brief](notes/presentation_brief.md) prioritizes tomorrow morning's
-presentation; the paper is now due Friday. It is an outline, not a completed deck.
-
-## Unequal-Strength Mechanism Comparison
-
-[Note 13](notes/13_unequal_strength_mechanisms.md) compares 35/43 and 43/50 in
-both settings under both mechanisms, with a worked payoff/deviation example.
-See the [equilibrium figure](figures/season/mechanism_unequal_equilibria.pdf).
-Outputs are in `results/season/mechanism_unequal/`; earlier outputs are unchanged.
-
-```bash
 python3 -m src.season.mechanism_unequal
-python3 -m src.season.plot_mechanism_unequal
-```
-
-## Tanking-Probability Sensitivity
-
-[Note 14](notes/14_tanking_probability_sensitivity.md) repeats 43/43 and 35/43
-with p_T=.10/.20/.30 in both conference settings. All 48 paired conditional
-comparisons, using the full-sample baseline valuation, have smaller draft gains and higher thresholds under modeled 2027;
-exact high-eta equilibrium profiles can still vary. See the
-[equilibrium sensitivity figure](figures/season/mechanism_tank_sensitivity_equilibria.pdf).
-
-```bash
 python3 -m src.season.mechanism_tank_sensitivity
-python3 -m src.season.plot_mechanism_tank_sensitivity
 ```
 
-Separate outputs: `results/season/mechanism_tank_sensitivity/`. Tanking probabilities
-are assumed scenarios rather than empirical estimates.
-
-## Independent Preference Weights
-
-[Note 15](notes/15_heterogeneous_preferences.md) varies eta_A and eta_B independently
-for 43/43 and 35/43 in both conference settings and under both mechanisms (p_T=.20).
-All 2,408 diagonal cases reproduce the previous common-weight results.
+### 5. Heterogeneous Preferences
 
 ```bash
 python3 -m src.season.heterogeneous_preferences
 python3 -m src.season.plot_heterogeneous_preferences
-python3 -m unittest src.season.test_two_team src.season.test_mechanism_comparison src.season.test_heterogeneous_preferences
 ```
 
-[43/43 map](figures/season/heterogeneous_preferences_A43_B43.pdf),
-[35/43 map](figures/season/heterogeneous_preferences_A35_B43.pdf).
-Outputs: `results/season/heterogeneous_preferences/`; the complete grid is gzip
-compressed and pure-equilibrium runs provide a compact lossless alternative.
+### 6. Efficiency and League Objectives
 
-### Equilibrium efficiency and league objectives
+```bash
+python3 -m src.season.equilibrium_efficiency
+python3 -m src.season.plot_equilibrium_efficiency
+python3 -m src.season.league_objectives
+python3 -m src.season.league_normalization
+```
 
-Run `python3 -m src.season.equilibrium_efficiency` followed by `python3 -m src.season.plot_equilibrium_efficiency`. Saved season games are evaluated for Pareto improvements, combined two-team utility, and separate competition/draft-assistance objectives. Outputs are in `results/season/equilibrium_efficiency/`; methodology and limits are in [note 16](notes/16_equilibrium_efficiency_and_league_objectives.md). These policy proxies do not estimate comprehensive NBA welfare. PDF-only figures are `figures/season/equilibrium_efficiency.pdf` and `figures/season/league_draft_assistance.pdf`.
+### 7. Draft Valuation Robustness
 
-Matched league policy sensitivity: `python3 -m src.season.league_objectives`; see [note 17](notes/17_matched_league_objectives.md). Competition and fixed-target draft assistance are scored at the same Nash outcomes, retaining equilibrium-selection bounds. League weights are assumptions, not revenue estimates.
+```bash
+python3 -m src.season.valuation_robustness
+python3 -m src.season.plot_valuation_robustness
+python3 -m src.season.plot_valuation_level_shape
+```
 
-Normalization check: `python3 -m src.season.league_normalization` computes analytical crossings and selection-aware ranking intervals under scenario-specific and fixed pick-value assistance scales. See note 17 and `figures/season/league_normalization_sensitivity.pdf`; numerical league-weight thresholds depend on scale.
+The robustness analysis reuses saved season outcomes and draft-pick
+probability distributions while varying the historical valuation
+vectors.
 
-Draft valuation sensitivity: `python3 -m src.season.valuation_robustness` and `python3 -m src.season.plot_valuation_robustness`. See [note18](notes/18_draft_valuation_robustness.md). Full-sample smoothing and early-era values retain the baseline contrast; modern-era values do not. Baseline findings must not be described as universal across valuations.
+### 8. Final Input and Mechanism Audit
 
-## Final paper handoff
+```bash
+python3 -m src.season.final_input_audit
+```
 
-Use [note19](notes/19_final_paper_handoff.md) for consolidated findings, replacement abstract/conclusion, modeling choices and claims audit; [note20](notes/20_related_work.md) for sourced related work; and [note21](notes/21_submission_readiness.md) for reproduction and remaining author tasks. Run `python3 scripts/check_final_research.py` for a read-only audit. Existing LaTeX and working-paper ZIPs are not updated final submissions.
+This audit reconstructs historical player valuations from saved
+data and examines the contribution of individual draft positions
+to marginal draft rewards.
 
-Final input audit: `python3 -m src.season.final_input_audit`; [note22](notes/22_final_input_and_mechanism_audit.md) documents raw reconstruction, official-rule verification boundaries and pickwise draft-gain explanations. Figure: `figures/season/valuation_gain_decomposition.pdf`. Detailed official constraint enforcement and external data completeness remain limitations.
+For more detailed reproduction instructions, see
+[Submission Readiness and Reproduction](notes/21_submission_readiness.md).
+
+## Computational Validation
+
+Run the final research audit:
+
+```bash
+python3 scripts/check_final_research.py
+```
+
+Final validation output:
+
+```text
+Ran 19 tests
+
+OK
+PASS: headline counts, all30 mean matching, analytical crossings,
+five final PDF assets, and season test suite.
+Final LaTeX/page compliance not evaluated.
+```
+
+The audit verifies:
+
+- Headline equilibrium comparison results
+- Mean matching across thirty draft positions
+- Analytical league-objective crossings
+- Selected generated PDF assets
+- Season-model unit tests
+
+Additional validation includes probability normalization,
+Monte Carlo comparisons, historical data reconstruction,
+unilateral deviation checks, and draft-gain decomposition
+identities.
+
+These checks establish internal computational consistency under
+the model assumptions. They do not establish empirical validity
+or independently verify every institutional assumption.
+
+## Research Documentation
+
+Detailed methodology and findings are documented in the
+[research notes](notes/README.md).
+
+Key documents include:
+
+- [Preseason Season Model](notes/06_preseason_season_model.md)
+- [Two-Team Season Model](notes/08_two_team_season_model.md)
+- [Lottery Mechanism Comparison](notes/11_mechanism_comparison.md)
+- [Mechanism Strength Robustness](notes/12_mechanism_strength_robustness.md)
+- [Tanking Probability Sensitivity](notes/14_tanking_probability_sensitivity.md)
+- [Heterogeneous Preferences](notes/15_heterogeneous_preferences.md)
+- [Equilibrium Efficiency and League Objectives](notes/16_equilibrium_efficiency_and_league_objectives.md)
+- [Matched League Objectives](notes/17_matched_league_objectives.md)
+- [Draft Valuation Robustness](notes/18_draft_valuation_robustness.md)
+- [Final Research Findings](notes/19_final_paper_handoff.md)
+- [Related Work](notes/20_related_work.md)
+- [Submission Readiness and Reproduction](notes/21_submission_readiness.md)
+- [Final Input and Mechanism Audit](notes/22_final_input_and_mechanism_audit.md)
+
+## Selected Research Figures
+
+- [Mechanism Comparison](figures/season/mechanism_robustness_equilibria.pdf)
+- [Heterogeneous Preferences](figures/season/heterogeneous_preferences_A43_B43.pdf)
+- [Equilibrium Efficiency](figures/season/equilibrium_efficiency.pdf)
+- [League Normalization Sensitivity](figures/season/league_normalization_sensitivity.pdf)
+- [Draft Valuation Robustness](figures/season/valuation_robustness.pdf)
+- [Valuation Level and Shape](figures/season/valuation_level_shape.pdf)
+- [Draft-Gain Decomposition](figures/season/valuation_gain_decomposition.pdf)
+
+## Data Sources
+
+Historical draft and player-performance data are obtained from
+the Basketball Reference datasets maintained by Sumitro Datta.
+
+- [Basketball Reference Datasets](https://github.com/sumitrodatta/bball-reference-datasets)
+- [Basketball Reference Win Shares Methodology](https://www.basketball-reference.com/about/ws.html)
+
+Lottery rules are informed by official NBA publications:
+
+- [2019 Draft Lottery Reform](https://pr.nba.com/nba-draft-lottery-reform-player-rest-rules/)
+- [2027 Draft Lottery Reform](https://pr.nba.com/nba-board-of-governors-approves-new-draft-lottery-system-to-address-tanking/)
+
+Additional academic references and institutional sources are documented
+in the research paper and related-work notes.
+
+## Modeling Assumptions and Limitations
+
+- Teams select binary preseason strategies rather than dynamically
+  adjusting effort throughout the season.
+- Team preferences and tanking win probabilities are illustrative
+  parameters rather than empirically calibrated franchise preferences.
+- Current competitive success is represented by playoff qualification.
+- Background standings and simplified Play-In probabilities are
+  assumed in the season models.
+- The 2027 lottery is a modeled implementation of the published
+  framework, including an assumed method of enforcing bottom-three
+  pick protection.
+- Historical draft eligibility restrictions are assumed nonbinding
+  in the primary mechanism comparisons.
+- Trades, free agency, revenue, and championship probabilities are
+  not explicitly incorporated.
+- Historical player Win Shares serve as a proxy for draft-pick value
+  rather than a causal estimate of additional franchise wins.
+- Historical valuation uncertainty is not propagated through the
+  complete season equilibrium analysis.
+
+The project evaluates conditional strategic incentives and mechanism
+trade-offs. It does not identify actual intentional losing or
+establish a universally optimal lottery policy.
+
+## Generative AI Assistance
+
+We directed the research, formulated the research question, selected
+the modeling assumptions, and determined the methodological and
+experimental direction of the study.
+
+We used generative AI tools, including ChatGPT and Codex, extensively
+to assist with computational implementation, debugging, validation,
+visualization, literature exploration, interpretation of results,
+and manuscript preparation.
+
+We evaluated AI-generated suggestions, made the final research and
+modeling decisions, and take responsibility for the accuracy,
+interpretation, and conclusions of our work.
+
+## Citation
+
+Chen, D., Cho, J., and Wright, C. (2026).
+*When Is Tanking Worthwhile? Team Incentives, Nash Equilibria,
+and NBA Draft Lottery Reform.*
+
+CSCI 3369: Economics and Computation. Boston College.
+
+https://github.com/domchenn/econcs-project-f26
