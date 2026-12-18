@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "scenario_pairs": 160,
+  "pairwise_crossings_checked": 324,
+  "fixed_scale_ws": 21.66521739130435,
+  "scope": "Analytical roots on saved floating-point inputs, not statistical confidence or exact rational arithmetic; all returned pure/interior mixed equilibria; boundary mixed continua omitted",
+  "provenance": [
+    {
+      "path": "src/season/league_normalization.py",
+      "sha256": "cf6e972e8b50ef26e5ba02575919e294a08c4c20c15f33d41f9e3a9ad77dd6a4"
+    },
+    {
+      "path": "results/season/equilibrium_efficiency/profiles.csv",
+      "sha256": "329e1d2f36fce1550b1c1510147e1281db6e7f0291ad83634a0566d5d09a439b"
+    },
+    {
+      "path": "results/season/equilibrium_efficiency/equilibria.csv",
+      "sha256": "6d37bd349296cb2cab079a1315143687ce0890fb5d4dcd24d66092b39ab4fd7f"
+    },
+    {
+      "path": "data/processed/season/draft_pick_values.csv",
+      "sha256": "11b5c2b51f97fc6ea3d40690772378890ed33c88f5102d8fe361947181972b95"
+    }
+  ]
+}

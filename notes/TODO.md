@@ -112,3 +112,19 @@ See [README.md](README.md) for the note index and model-status distinctions.
 - [x] Evaluate existing season equilibria for team efficiency and separate league objectives (note 16).
 - [ ] Incorporate verified efficiency/objective findings into the paper after reviewing results; keep static conditional allocation distinct from equilibrium outcomes.
 - [ ] Extend valuation and lottery-implementation robustness before interpreting these policy proxies as a general mechanism ranking.
+- [x] Compute analytical crossings and alternative league-objective normalization (note 17). Baseline crossing shifts from .299936 to .226020; numerical league weights depend on scaling.
+- [ ] Update paper Section 15 with normalization sensitivity and exact baseline crossings; distinguish pairwise roots from robust-ranking transitions.
+- [x] Audit all30-pick valuation coverage and rerun saved outcomes under raw, monotone and era means (note18).
+- [ ] Update paper to report modern-era exceptions and qualify baseline equilibrium/league-objective conclusions. No LaTeX changes yet.
+- [x] Separate valuation level from relative shape using paired mean-matching controls (note18).
+- [ ] Revise paper robustness section with level/shape diagnostic and historical-sample uncertainty; baseline contrast is not universally robust.
+
+## Finalization status (supersedes exploratory extension priorities)
+
+- [x] Consolidate final findings and model-choice rationale in note19.
+- [x] Flag earlier baseline claims against valuation exceptions.
+- [x] Prepare focused sourced related-work discussion (note20).
+- [x] Run19-test season suite and independent headline/artifact audit (note21).
+- [ ] Authors integrate final LaTeX, confirm requirements/contributions/disclosure, compile and inspect the submission. No further expansion planned.
+- [x] Check institutional descriptions, reconstruct historical values from saved raw data and decompose exceptions (note22). Detailed official protection algorithm and external raw-data completeness remain explicitly unverified.
+- [ ] Use 'first four post-draft seasons' rather than 'first four played seasons'; integrate note22's decomposition and validation boundaries into the final paper.

@@ -1,3 +1,5 @@
+> Final-paper qualification (December18): numerical claims below use the full-sample baseline valuation unless explicitly stated otherwise. Modern-era values materially change and can reverse equilibrium contrasts; see [note18](18_draft_valuation_robustness.md) and [final handoff](19_final_paper_handoff.md). Earlier presentation wording is historical.
+
 # 12. Mechanism Comparison Across Team Strengths
 
 ## Question and experiment

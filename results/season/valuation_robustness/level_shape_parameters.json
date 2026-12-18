@@ -1,0 +1,7 @@
+{
+  "baseline_mean_ws": 9.279979296066251,
+  "modern_mean_ws": 8.768333333333334,
+  "modern_rescaling_factor": 1.0583515638927485,
+  "mean_definition": "Equal-weight mean over picks1\u201330, not observation-weighted or equilibrium-weighted",
+  "scope": "Multiplicative level-shape diagnostic; no causal era attribution"
+}

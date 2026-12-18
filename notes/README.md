@@ -66,3 +66,13 @@ the stable direction of the reform effect from changes in exact equilibria.
 
 - [16: Equilibrium efficiency and league objectives](16_equilibrium_efficiency_and_league_objectives.md): Pareto and utilitarian benchmarks, all returned Nash outcomes, separate competition/assistance proxies and conditional bottom-three allocation.
 - [17: Matched league objectives](17_matched_league_objectives.md): competition/assistance scores in identical scenarios, league preference sensitivity and equilibrium-selection bounds.
+- Note 17 now includes analytical league-weight crossings, a fixed pick-value normalization check, interval rankings and equilibrium-selection bounds; run `python3 -m src.season.league_normalization`.
+- [18: Draft valuation robustness](18_draft_valuation_robustness.md): full30-pick curve audit and revaluation; smoothing/early sample retain the main contrast, modern sample materially changes it.
+- Note18 now includes multiplicative level/shape diagnostics: restoring the modern mean yields2/12 baseline contrasts; lowering only baseline level retains12/12.
+
+## Final write-up handoff
+
+- [19: Final paper handoff](19_final_paper_handoff.md): central contribution, draft abstract/conclusion, verified findings, modeling rationale and claim corrections.
+- [20: Related work](20_related_work.md): focused sourced discussion and bibliography; not a comprehensive review.
+- [21: Submission readiness](21_submission_readiness.md): reproducibility commands, audit evidence, remaining author/LaTeX tasks and stop rule.
+- [22: Final input and mechanism audit](22_final_input_and_mechanism_audit.md): official-source scope, independent688-observation raw reconstruction, and pickwise explanations of modern valuation exceptions.

@@ -170,3 +170,7 @@ contributions below are historical; the new two-team implementation has its own 
 - Exported compressed grid results, dominance, selected examples, two-dimensional maps and note 15, with Codex assistance.
 
 - Added equilibrium-efficiency and league-objective analysis with Codex assistance: pure and interior mixed Nash comparisons, Pareto improvements over feasible lotteries, combined two-team utility benchmarks, separate competition/assistance proxies, conditional bottom-three allocation, reproducible CSVs and PDF figures. See note 16; this is not an estimate of actual NBA welfare.
+- Extended matched league-objective analysis with analytical score crossings, fixed pick-value normalization, selection-aware ranking intervals, tests and a PDF sensitivity plot (Codex-assisted; note 17).
+- Added Codex-assisted full30-pick valuation robustness, provenance/coverage audit, saved-exposure reweighting, equilibrium/threshold and league-crossing exports, PDF and independent monotone-fit check. Modern-era sample changes the headline result (note18).
+- Extended valuation robustness with paired multiplicative mean-matching diagnostics, exported factors/selected equilibria, and a PDF explaining why lower modern mean alone does not explain changed incentives (Codex-assisted).
+- Prepared Codex-assisted final research handoff: consolidated conditional findings and modeling rationale, baseline claim audit, focused sourced related work, read-only19-test audit and submission checklist. Final author contribution approval and LaTeX integration remain pending.

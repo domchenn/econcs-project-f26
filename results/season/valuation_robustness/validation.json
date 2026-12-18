@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "curves": 6,
+  "physical_games": 40,
+  "raw_value_error": 0.0,
+  "raw_reward_error": 0,
+  "provenance": [
+    {
+      "path": "results/season/mechanism_robustness/action_outcomes.csv",
+      "sha256": "b407e6bd4005c64747ca1ec5b30298f1007169898a40d703d6afe58d1205127f"
+    },
+    {
+      "path": "results/season/mechanism_robustness/pick_distributions.csv",
+      "sha256": "c56d76bd9416f55c0f2734273a1018b29408a95d7631c5dfbd55d2cf5379c434"
+    },
+    {
+      "path": "results/season/mechanism_unequal/action_outcomes.csv",
+      "sha256": "bb44e22cd99e37341cf3ac1e5be962be2a260ab0353876a3e0d5375b0942a0f3"
+    },
+    {
+      "path": "results/season/mechanism_unequal/pick_distributions.csv",
+      "sha256": "638b2f0acb441ee78171827652e20e0b7d4664c70b9abc5ae83b9e36bd9c1cb3"
+    },
+    {
+      "path": "results/season/mechanism_tank_sensitivity/action_outcomes.csv",
+      "sha256": "ffce60e5837d8080d9f42ee84026db40ad4e2ecd593f33d09bdd4d6a459e2095"
+    },
+    {
+      "path": "results/season/mechanism_tank_sensitivity/pick_distributions.csv",
+      "sha256": "ca68dc9f2b1efb8ce6e2fdcc42ec089fec018467258b50a3695823bea1efbb23"
+    },
+    {
+      "path": "level1/data/processed/historical_draft_values.csv",
+      "sha256": "5edeeec0051f4e17089a100b8685181b292c8554be8f30d07ce185c9084ed5be"
+    },
+    {
+      "path": "data/processed/season/draft_pick_values.csv",
+      "sha256": "11b5c2b51f97fc6ea3d40690772378890ed33c88f5102d8fe361947181972b95"
+    },
+    {
+      "path": "src/season/valuation_robustness.py",
+      "sha256": "f1933880bea7521edc987cfdeda0f2ffe85728d7fe52503c708847edaaa9f9f3"
+    }
+  ]
+}

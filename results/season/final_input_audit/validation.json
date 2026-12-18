@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "reconstructed_observations": 688,
+  "expected_rectangular_positions": 690,
+  "absent_positions": [
+    {
+      "year": 2001,
+      "pick": 29
+    },
+    {
+      "year": 2002,
+      "pick": 29
+    }
+  ],
+  "zero_appearance_player_seasons": 233,
+  "aggregate_rows_used": 245,
+  "multi_team_sum_fallbacks": 0,
+  "max_reconstruction_error": 7.105427357601002e-15,
+  "decomposition_checks": 24,
+  "scope": "Internal reconstruction from saved raw data; absent appearance is zero by assumption, not externally verified nonappearance; season coverage does not prove source completeness",
+  "provenance": [
+    {
+      "path": "level1/data/raw/draft_history.csv",
+      "sha256": "2730ea9ca01bb2b06e43a1cf21326d784c44d892c3bc05565b9c27f75407a464"
+    },
+    {
+      "path": "level1/data/raw/player_advanced.csv",
+      "sha256": "e84b8ac8ddb8ab75395bef890a73bb9dc8e27f56bcebb713b785818e50114fbb"
+    },
+    {
+      "path": "level1/data/processed/historical_draft_values.csv",
+      "sha256": "5edeeec0051f4e17089a100b8685181b292c8554be8f30d07ce185c9084ed5be"
+    },
+    {
+      "path": "src/season/final_input_audit.py",
+      "sha256": "f3148d806c8cdb8d73e0d1feb09a3157355702ebcda61f6622844d3ee56baedf"
+    }
+  ]
+}

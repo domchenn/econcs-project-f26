@@ -173,7 +173,7 @@ python3 -m src.season.plot_mechanism_unequal
 
 [Note 14](notes/14_tanking_probability_sensitivity.md) repeats 43/43 and 35/43
 with p_T=.10/.20/.30 in both conference settings. All 48 paired conditional
-comparisons have smaller draft gains and higher thresholds under modeled 2027;
+comparisons, using the full-sample baseline valuation, have smaller draft gains and higher thresholds under modeled 2027;
 exact high-eta equilibrium profiles can still vary. See the
 [equilibrium sensitivity figure](figures/season/mechanism_tank_sensitivity_equilibria.pdf).
 
@@ -207,3 +207,13 @@ compressed and pure-equilibrium runs provide a compact lossless alternative.
 Run `python3 -m src.season.equilibrium_efficiency` followed by `python3 -m src.season.plot_equilibrium_efficiency`. Saved season games are evaluated for Pareto improvements, combined two-team utility, and separate competition/draft-assistance objectives. Outputs are in `results/season/equilibrium_efficiency/`; methodology and limits are in [note 16](notes/16_equilibrium_efficiency_and_league_objectives.md). These policy proxies do not estimate comprehensive NBA welfare. PDF-only figures are `figures/season/equilibrium_efficiency.pdf` and `figures/season/league_draft_assistance.pdf`.
 
 Matched league policy sensitivity: `python3 -m src.season.league_objectives`; see [note 17](notes/17_matched_league_objectives.md). Competition and fixed-target draft assistance are scored at the same Nash outcomes, retaining equilibrium-selection bounds. League weights are assumptions, not revenue estimates.
+
+Normalization check: `python3 -m src.season.league_normalization` computes analytical crossings and selection-aware ranking intervals under scenario-specific and fixed pick-value assistance scales. See note 17 and `figures/season/league_normalization_sensitivity.pdf`; numerical league-weight thresholds depend on scale.
+
+Draft valuation sensitivity: `python3 -m src.season.valuation_robustness` and `python3 -m src.season.plot_valuation_robustness`. See [note18](notes/18_draft_valuation_robustness.md). Full-sample smoothing and early-era values retain the baseline contrast; modern-era values do not. Baseline findings must not be described as universal across valuations.
+
+## Final paper handoff
+
+Use [note19](notes/19_final_paper_handoff.md) for consolidated findings, replacement abstract/conclusion, modeling choices and claims audit; [note20](notes/20_related_work.md) for sourced related work; and [note21](notes/21_submission_readiness.md) for reproduction and remaining author tasks. Run `python3 scripts/check_final_research.py` for a read-only audit. Existing LaTeX and working-paper ZIPs are not updated final submissions.
+
+Final input audit: `python3 -m src.season.final_input_audit`; [note22](notes/22_final_input_and_mechanism_audit.md) documents raw reconstruction, official-rule verification boundaries and pickwise draft-gain explanations. Figure: `figures/season/valuation_gain_decomposition.pdf`. Detailed official constraint enforcement and external data completeness remain limitations.

@@ -1,0 +1,3 @@
+environment,strength_A,strength_B,tank_probability,eta_A,eta_B,normalization,assistance_scale_ws,equilibrium_2019,equilibrium_2027,competition_difference,assistance_difference_ws,crossing_lambda,identical_score_lines
+same,43,43,0.2,0.15,0.15,scenario_max,14.766887588544442,TT,CC,1.0,-6.326746502500708,0.2999362971403108,False
+same,43,43,0.2,0.15,0.15,fixed_pick_max,21.66521739130435,TT,CC,1.0,-6.326746502500708,0.22602010085833563,False
